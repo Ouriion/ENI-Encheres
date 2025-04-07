@@ -29,6 +29,9 @@ public class ArticleVendu {
         this.enchere = enchere;
     }
 
+    public ArticleVendu() {
+    }
+
     public long getNoArticle() {
         return noArticle;
     }

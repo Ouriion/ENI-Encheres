@@ -11,6 +11,9 @@ public class Retrait {
         this.ville = ville;
     }
 
+    public Retrait() {
+    }
+
     public String getRue() {
         return rue;
     }

@@ -29,6 +29,9 @@ public class Utilisateur {
         this.administrateur = administrateur;
     }
 
+    public Utilisateur() {
+    }
+
     public long getNoUtilisateur() {
         return noUtilisateur;
     }
