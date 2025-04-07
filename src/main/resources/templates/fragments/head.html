@@ -1,0 +1,12 @@
+<!-- head.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"></html>
+<head th:fragment="head">
+    <html lang="fr">
+        <meta charset="UTF-8">
+        <title data-th-replace="${pageTitle} ?: ~{}">Layout</title>
+        <link th:href="@{/css/main.css}" rel="stylesheet" />
+        <link th:href="@{/css/encheres.css}" rel="stylesheet" />
+        <link th:href="@{/css/utilisateurs.css}" rel="stylesheet" />
+    </html>
+</head>
