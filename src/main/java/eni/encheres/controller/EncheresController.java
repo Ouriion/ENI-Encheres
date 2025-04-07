@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Controller
+@SessionAttributes({"utilisateurConnecte"})
 public class EncheresController {
 
     @GetMapping()

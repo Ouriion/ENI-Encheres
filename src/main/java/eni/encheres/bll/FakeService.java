@@ -1,4 +1,4 @@
 package eni.encheres.bll;
 
-public class FakeBLL {
+public class FakeService {
 }
