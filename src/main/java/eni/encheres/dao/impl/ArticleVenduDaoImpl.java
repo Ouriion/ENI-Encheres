@@ -6,6 +6,7 @@ import eni.encheres.bo.Enchere;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.ArticleVenduDao;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;

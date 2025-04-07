@@ -2,6 +2,9 @@ package eni.encheres.bll.impl;
 
 import eni.encheres.bll.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
+import eni.encheres.bo.Categorie;
+import eni.encheres.dao.ArticleVenduDao;
+import eni.encheres.dao.CategorieDao;
 import eni.encheres.dao.impl.ArticleVenduDaoImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,7 +17,10 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
 //    BusinessException businessException = new BusinessException();
 
     @Autowired
-    private ArticleVenduDaoImpl articleVenduDao;
+    private ArticleVenduDao articleVenduDao;
+
+    @Autowired
+    private CategorieDao categorieDao;
 
     @Override
     public List<ArticleVendu> consulterArticles() {
@@ -29,6 +35,11 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     @Override
     public void creerArticleVendu(ArticleVendu articleVendu) {
 
+    }
+
+    @Override
+    public List<Categorie> consulterCategories() {
+        return categorieDao.findAll();
     }
 
 //    @Override
