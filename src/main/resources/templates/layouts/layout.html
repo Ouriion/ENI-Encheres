@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  lang="fr"
+  data-th-fragment="layout(pageContent, pageTitle)"
+>
+<head th:replace="~{fragments/head :: head}">
+</head>
+<body>
+  <header th:replace="~{fragments/header :: header}"> </header>
+  <!-- Si pas de contenu alors la page est vide -->
+  <main data-th-insert="${pageContent} ?: ~{}">
+    Contenu de la page
+  </main>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
