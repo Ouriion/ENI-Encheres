@@ -1,9 +1,7 @@
 package eni.encheres.bo;
 
-import java.util.Objects;
-
 public class Utilisateur {
-    private int noUtilisateur;
+    private long noUtilisateur;
     private String pseudo;
     private String nom;
     private String prenom;
@@ -13,11 +11,10 @@ public class Utilisateur {
     private int codePostal;
     private String ville;
     private String motDePasse;
-    private int credit;
+    private float credit;
     private boolean administrateur;
-    private Enchere enchere;
 
-    public Utilisateur(int noUtilisateur, String pseudo, String nom, String prenom, String email, int telephone, String rue, int codePostal, String ville, String motDePasse, int credit, boolean administrateur) {
+    public Utilisateur(long noUtilisateur, String pseudo, String nom, String prenom, String email, int telephone, String rue, int codePostal, String ville, String motDePasse, float credit, boolean administrateur) {
         this.noUtilisateur = noUtilisateur;
         this.pseudo = pseudo;
         this.nom = nom;
@@ -32,11 +29,11 @@ public class Utilisateur {
         this.administrateur = administrateur;
     }
 
-    public int getNoUtilisateur() {
+    public long getNoUtilisateur() {
         return noUtilisateur;
     }
 
-    public void setNoUtilisateur(int noUtilisateur) {
+    public void setNoUtilisateur(long noUtilisateur) {
         this.noUtilisateur = noUtilisateur;
     }
 
@@ -112,11 +109,11 @@ public class Utilisateur {
         this.motDePasse = motDePasse;
     }
 
-    public int getCredit() {
+    public float getCredit() {
         return credit;
     }
 
-    public void setCredit(int credit) {
+    public void setCredit(float credit) {
         this.credit = credit;
     }
 
@@ -126,13 +123,5 @@ public class Utilisateur {
 
     public void setAdministrateur(boolean administrateur) {
         this.administrateur = administrateur;
-    }
-
-    public Enchere getEnchere() {
-        return enchere;
-    }
-
-    public void setEnchere(Enchere enchere) {
-        this.enchere = enchere;
     }
 }
