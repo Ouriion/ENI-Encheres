@@ -18,9 +18,9 @@ import java.util.List;
 @Repository
 public class ArticleVenduDaoImpl implements ArticleVenduDao {
     private static final String SELECT_ALL =
-            "SELECT *" +
+            "SELECT * " +
                     "FROM ARTICLES_VENDUS A " +
-                    "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur" +
+                    "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie";
     private static final String SELECT_BY_ID =
             "SELECT f.id, f.titre, f.annee,f.duree,f.synopsis, id_genre, id_realisateur, r.prenom, r.nom, g.titre as genre " +

@@ -21,8 +21,8 @@ public class EncheresController {
 
     @GetMapping()
     public String getIndex(Model model) {
-        List<ArticleVendu> films = articleVenduService.consulterArticles();
-        model.addAttribute("films", films);
+        List<ArticleVendu> articles = articleVenduService.consulterArticles();
+        model.addAttribute("articles", articles);
         return "index";
     }
 
