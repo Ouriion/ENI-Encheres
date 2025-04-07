@@ -12,11 +12,23 @@ public class ArticleVendu {
     private int miseAPrix;
     private int prixVente;
     private String etatVente;
-    private int noCategorie;
     private Retrait retrait;
     private Enchere enchere;
+    private Categorie categorie;
+    private Utilisateur vendeur;
 
-    public ArticleVendu(int noArticle, String nomArticle, String description, LocalDate dateDebutEncheres, LocalDate dateFinEncheres, int miseAPrix, int prixVente, String etatVente, int noCategorie, Retrait retrait) {
+    public ArticleVendu(
+            int noArticle,
+            String nomArticle,
+            String description,
+            LocalDate dateDebutEncheres,
+            LocalDate dateFinEncheres,
+            int miseAPrix,
+            int prixVente,
+            String etatVente,
+            Categorie categorie,
+            Retrait retrait,
+            Utilisateur vendeur) {
         this.noArticle = noArticle;
         this.nomArticle = nomArticle;
         this.description = description;
@@ -25,8 +37,42 @@ public class ArticleVendu {
         this.miseAPrix = miseAPrix;
         this.prixVente = prixVente;
         this.etatVente = etatVente;
-        this.noCategorie = noCategorie;
+        this.categorie = categorie;
         this.retrait = retrait;
+    }
+
+    public ArticleVendu(){};
+
+    public Retrait getRetrait() {
+        return retrait;
+    }
+
+    public void setRetrait(Retrait retrait) {
+        this.retrait = retrait;
+    }
+
+    public Enchere getEnchere() {
+        return enchere;
+    }
+
+    public void setEnchere(Enchere enchere) {
+        this.enchere = enchere;
+    }
+
+    public Categorie getCategorie() {
+        return categorie;
+    }
+
+    public void setCategorie(Categorie categorie) {
+        this.categorie = categorie;
+    }
+
+    public Utilisateur getVendeur() {
+        return vendeur;
+    }
+
+    public void setVendeur(Utilisateur vendeur) {
+        this.vendeur = vendeur;
     }
 
     public int getNoArticle() {
@@ -91,14 +137,6 @@ public class ArticleVendu {
 
     public void setEtatVente(String etatVente) {
         this.etatVente = etatVente;
-    }
-
-    public int getNoCategorie() {
-        return noCategorie;
-    }
-
-    public void setNoCategorie(int noCategorie) {
-        this.noCategorie = noCategorie;
     }
 
 }

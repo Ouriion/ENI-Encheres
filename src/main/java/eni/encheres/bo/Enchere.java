@@ -15,6 +15,10 @@ public class Enchere {
         this.noArticle = noArticle;
     }
 
+    public Enchere() {
+
+    }
+
     public LocalDate getDateEnchere() {
         return dateEnchere;
     }
