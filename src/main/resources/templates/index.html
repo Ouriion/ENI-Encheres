@@ -7,14 +7,25 @@
 <title>Accueil</title>
 <main>
 <h1>Accueil</h1>
-    <div class="alert alert-success" role="alert">
-        <ul>
-            <li th:each="article: ${articles}">
-                <span th:text="${today + ' ' + article.getDateFinEncheres()}"></span>
-                <span th:text="${today.isBefore(article.getDateFinEncheres()) || today.isEqual(article.getDateFinEncheres())}"></span>
-            </li>
-        </ul>
+    <div class="row">
+        
+        <p>Categorie : </p>
+        <select class="form-select" aria-label="Tous">
+            <option selected>Tous</option>
+            <option th:each="categorie: ${categoriesSession}"
+                    th:value="${categorie.getNoCategorie()}"
+                    th:text="${categorie.getLibelle()}"></option>
+        </select>
+        <button>Rechercher</button>
     </div>
+<!--    <div class="alert alert-success" role="alert">-->
+<!--        <ul>-->
+<!--            <li th:each="article: ${articles}">-->
+<!--                <span th:text="${article.getDateFinEncheres()}"></span>-->
+<!--                <span th:text="${today.isBefore(article.getDateFinEncheres()) || today.isEqual(article.getDateFinEncheres())}"></span>-->
+<!--            </li>-->
+<!--        </ul>-->
+<!--    </div>-->
     <div class="row">
         <div class="col-6" th:each="article: ${articles}">
             <div th:if="${today.isBefore(article.getDateFinEncheres()) || today.isEqual(article.getDateFinEncheres())}" class="card" style="width: 22rem; margin: 1rem">
@@ -22,7 +33,7 @@
                 <div class="card-body">
                     <h5 class="card-title" th:text="${article.getNomArticle()}"></h5>
                     <ul class="card-text">
-                        <li>Prix : <span th:text="${article.getMiseAPrix()}"></span></li>
+                        <li>Prix : <span th:text="${article.getMiseAPrix()}"></span> points</li>
                         <li>Fin de l'enchère : <span th:text="${article.getDateFinEncheres()}"></span></li>
                         <li>Vendeur : <span th:text="${article.getVendeur().getPseudo()}"></span></li>
                     </ul>
