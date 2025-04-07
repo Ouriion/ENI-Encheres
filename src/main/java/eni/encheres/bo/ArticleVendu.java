@@ -1,22 +1,21 @@
 package eni.encheres.bo;
 
 import java.time.LocalDate;
-import java.util.Objects;
 
 public class ArticleVendu {
-    private int noArticle;
+    private long noArticle;
     private String nomArticle;
     private String description;
     private LocalDate dateDebutEncheres;
     private LocalDate dateFinEncheres;
-    private int miseAPrix;
-    private int prixVente;
+    private float miseAPrix;
+    private float prixVente;
     private String etatVente;
-    private int noCategorie;
+    private Categorie categorie;
     private Retrait retrait;
     private Enchere enchere;
 
-    public ArticleVendu(int noArticle, String nomArticle, String description, LocalDate dateDebutEncheres, LocalDate dateFinEncheres, int miseAPrix, int prixVente, String etatVente, int noCategorie, Retrait retrait) {
+    public ArticleVendu(long noArticle, String nomArticle, String description, LocalDate dateDebutEncheres, LocalDate dateFinEncheres, float miseAPrix, float prixVente, String etatVente, Categorie categorie, Retrait retrait, Enchere enchere) {
         this.noArticle = noArticle;
         this.nomArticle = nomArticle;
         this.description = description;
@@ -25,15 +24,16 @@ public class ArticleVendu {
         this.miseAPrix = miseAPrix;
         this.prixVente = prixVente;
         this.etatVente = etatVente;
-        this.noCategorie = noCategorie;
+        this.categorie = categorie;
         this.retrait = retrait;
+        this.enchere = enchere;
     }
 
-    public int getNoArticle() {
+    public long getNoArticle() {
         return noArticle;
     }
 
-    public void setNoArticle(int noArticle) {
+    public void setNoArticle(long noArticle) {
         this.noArticle = noArticle;
     }
 
@@ -69,19 +69,19 @@ public class ArticleVendu {
         this.dateFinEncheres = dateFinEncheres;
     }
 
-    public int getMiseAPrix() {
+    public float getMiseAPrix() {
         return miseAPrix;
     }
 
-    public void setMiseAPrix(int miseAPrix) {
+    public void setMiseAPrix(float miseAPrix) {
         this.miseAPrix = miseAPrix;
     }
 
-    public int getPrixVente() {
+    public float getPrixVente() {
         return prixVente;
     }
 
-    public void setPrixVente(int prixVente) {
+    public void setPrixVente(float prixVente) {
         this.prixVente = prixVente;
     }
 
@@ -93,12 +93,27 @@ public class ArticleVendu {
         this.etatVente = etatVente;
     }
 
-    public int getNoCategorie() {
-        return noCategorie;
+    public Categorie getCategorie() {
+        return categorie;
     }
 
-    public void setNoCategorie(int noCategorie) {
-        this.noCategorie = noCategorie;
+    public void setCategorie(Categorie categorie) {
+        this.categorie = categorie;
     }
 
+    public Retrait getRetrait() {
+        return retrait;
+    }
+
+    public void setRetrait(Retrait retrait) {
+        this.retrait = retrait;
+    }
+
+    public Enchere getEnchere() {
+        return enchere;
+    }
+
+    public void setEnchere(Enchere enchere) {
+        this.enchere = enchere;
+    }
 }
