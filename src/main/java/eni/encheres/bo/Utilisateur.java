@@ -6,15 +6,15 @@ public class Utilisateur {
     private String nom;
     private String prenom;
     private String email;
-    private int telephone;
+    private String telephone;
     private String rue;
-    private int codePostal;
+    private String codePostal;
     private String ville;
     private String motDePasse;
     private float credit;
     private boolean administrateur;
 
-    public Utilisateur(long noUtilisateur, String pseudo, String nom, String prenom, String email, int telephone, String rue, int codePostal, String ville, String motDePasse, float credit, boolean administrateur) {
+    public Utilisateur(long noUtilisateur, String pseudo, String nom, String prenom, String email, String telephone, String rue, String codePostal, String ville, String motDePasse, float credit, boolean administrateur) {
         this.noUtilisateur = noUtilisateur;
         this.pseudo = pseudo;
         this.nom = nom;
@@ -27,6 +27,9 @@ public class Utilisateur {
         this.motDePasse = motDePasse;
         this.credit = credit;
         this.administrateur = administrateur;
+    }
+
+    public Utilisateur() {
     }
 
     public long getNoUtilisateur() {
@@ -69,11 +72,11 @@ public class Utilisateur {
         this.email = email;
     }
 
-    public int getTelephone() {
+    public String getTelephone() {
         return telephone;
     }
 
-    public void setTelephone(int telephone) {
+    public void setTelephone(String telephone) {
         this.telephone = telephone;
     }
 
@@ -85,11 +88,11 @@ public class Utilisateur {
         this.rue = rue;
     }
 
-    public int getCodePostal() {
+    public String getCodePostal() {
         return codePostal;
     }
 
-    public void setCodePostal(int codePostal) {
+    public void setCodePostal(String codePostal) {
         this.codePostal = codePostal;
     }
 

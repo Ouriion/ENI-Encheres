@@ -14,8 +14,9 @@ public class ArticleVendu {
     private Categorie categorie;
     private Retrait retrait;
     private Enchere enchere;
+    private Utilisateur utilisateur;
 
-    public ArticleVendu(long noArticle, String nomArticle, String description, LocalDate dateDebutEncheres, LocalDate dateFinEncheres, float miseAPrix, float prixVente, String etatVente, Categorie categorie, Retrait retrait, Enchere enchere) {
+    public ArticleVendu(long noArticle, String nomArticle, String description, LocalDate dateDebutEncheres, LocalDate dateFinEncheres, float miseAPrix, float prixVente, String etatVente, Categorie categorie, Retrait retrait, Enchere enchere, Utilisateur utilisateur) {
         this.noArticle = noArticle;
         this.nomArticle = nomArticle;
         this.description = description;
@@ -27,6 +28,10 @@ public class ArticleVendu {
         this.categorie = categorie;
         this.retrait = retrait;
         this.enchere = enchere;
+        this.utilisateur = utilisateur;
+    }
+
+    public ArticleVendu() {
     }
 
     public long getNoArticle() {
@@ -115,5 +120,13 @@ public class ArticleVendu {
 
     public void setEnchere(Enchere enchere) {
         this.enchere = enchere;
+    }
+
+    public Utilisateur getUtilisateur() {
+        return utilisateur;
+    }
+
+    public void setUtilisateur(Utilisateur utilisateur) {
+        this.utilisateur = utilisateur;
     }
 }

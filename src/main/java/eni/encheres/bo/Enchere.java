@@ -15,6 +15,9 @@ public class Enchere {
         this.articleVendu = articleVendu;
     }
 
+    public Enchere() {
+    }
+
     public LocalDate getDateEnchere() {
         return dateEnchere;
     }
