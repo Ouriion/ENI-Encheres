@@ -73,7 +73,7 @@ public class UtilisateurController {
             try {
                 utilisateur.setCredit(10);
                 utilisateur.setAdministrateur(false);
-                utilisateurService.createUtilisateur(utilisateur, confirmationMdp);
+                utilisateurService.createUser(utilisateur, confirmationMdp);
                 return "redirect:/";
             } catch (BusinessException e) {
                 e.getKeys().forEach(key -> {
@@ -93,6 +93,14 @@ public class UtilisateurController {
         Utilisateur user = utilisateurService.getUser(utilisateurConnecte.getPseudo());
         model.addAttribute("utilisateur", user);
         return "utilisateur/displayProfile";
+    }
+
+    @GetMapping("/deleteUser")
+    String deleteUser(
+            @ModelAttribute("idUtilisateur") Long idUtilisateur
+    ) {
+        utilisateurService.deleteUser(idUtilisateur);
+        return "redirect:/";
     }
 
 }
