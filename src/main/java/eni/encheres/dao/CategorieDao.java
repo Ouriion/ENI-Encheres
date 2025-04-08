@@ -4,5 +4,7 @@ import eni.encheres.bo.Categorie;
 
 import java.util.List;
 
-public interface CategorieDao extends Dao<Categorie> {
+public interface CategorieDAO {
+    Categorie read(int id);
+    List<Categorie> findAll();
 }

@@ -2,21 +2,22 @@ package eni.encheres.dao.impl;
 
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
-import eni.encheres.bo.Enchere;
 import eni.encheres.bo.Utilisateur;
-import eni.encheres.dao.ArticleVenduDao;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
+import eni.encheres.dao.ArticleVenduDAO;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
 @Repository
-public class ArticleVenduDaoImpl implements ArticleVenduDao {
+public class ArticleVenduDaoImpl implements ArticleVenduDAO {
     private static final String SELECT_ALL =
             "SELECT * " +
                     "FROM ARTICLES_VENDUS A " +
@@ -41,6 +42,28 @@ public class ArticleVenduDaoImpl implements ArticleVenduDao {
     @Override
     public ArticleVendu read(long id) {
         return null;
+    }
+
+    @Override
+    public void creer(ArticleVendu articleVendu) {
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("nomArticle", articleVendu.getNomArticle());
+        namedParameters.addValue("description", articleVendu.getDescription());
+        namedParameters.addValue("dateDebutEncheres", articleVendu.getDateDebutEncheres());
+        namedParameters.addValue("dateFinEncheres", articleVendu.getDateFinEncheres());
+        namedParameters.addValue("miseAPrix", articleVendu.getMiseAPrix());
+        namedParameters.addValue("prixVente", articleVendu.getPrixVente());
+        namedParameters.addValue("noUtilisateur", articleVendu.getUtilisateur());
+        namedParameters.addValue("noCategorie", articleVendu.getCategorie());
+
+        jdbcTemplate.update(INSERT, namedParameters, keyHolder);
+
+        if (keyHolder != null && keyHolder.getKey() != null) {
+            // Mise à jour de l'identifiant du film auto-généré par la base
+            articleVendu.setNoArticle(keyHolder.getKey().longValue());
+        }
     }
 
     @Override
@@ -70,12 +93,12 @@ class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
         utilisateur.setEmail(rs.getString("email"));
         utilisateur.setTelephone(rs.getString("telephone"));
         utilisateur.setRue(rs.getString("rue"));
-        utilisateur.setCodePostal(rs.getInt("code_postal"));
+        utilisateur.setCodePostal(rs.getString("code_postal"));
         utilisateur.setVille(rs.getString("ville"));
         utilisateur.setAdministrateur(rs.getBoolean("administrateur"));
         utilisateur.setCredit(rs.getInt("credit"));
 
-        articleVendu.setVendeur(utilisateur);
+        articleVendu.setUtilisateur(utilisateur);
 
         Categorie categorie = new Categorie();
         categorie.setNoCategorie(rs.getInt("no_categorie"));

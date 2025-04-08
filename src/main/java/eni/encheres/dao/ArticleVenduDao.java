@@ -1,9 +1,11 @@
 package eni.encheres.dao;
 
 import eni.encheres.bo.ArticleVendu;
-import eni.encheres.bo.Categorie;
 
 import java.util.List;
 
-public interface ArticleVenduDao extends Dao<ArticleVendu> {
+public interface ArticleVenduDAO {
+    List<ArticleVendu> findAll();
+    ArticleVendu read(long id);
+    void creer(ArticleVendu articleVendu);
 }
