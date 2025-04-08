@@ -8,6 +8,7 @@ import eni.encheres.dao.ArticleVenduDAO;
 import eni.encheres.dao.CategorieDAO;
 import eni.encheres.dao.impl.ArticleVenduDaoImpl;
 import eni.encheres.dao.impl.CategorieDAOImpl;
+import eni.encheres.dao.impl.ArticleVenduDaoImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +24,6 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         this.articleVenduDAO = articleVenduDAO;
         this.categorieDAO = categorieDAO;
     }
-//    BusinessException businessException = new BusinessException();
 
     @Autowired
     private ArticleVenduDaoImpl articleVenduDao;
@@ -48,6 +48,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         return categorieDAO.findAll();
     }
 
+    }
 
 //    @Override
 //    public ArticleVendu consulterArticleVenduParId(long id) {

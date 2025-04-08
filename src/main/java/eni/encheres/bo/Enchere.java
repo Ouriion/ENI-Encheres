@@ -18,6 +18,10 @@ public class Enchere {
     public Enchere() {
     }
 
+    public Enchere() {
+
+    }
+
     public LocalDate getDateEnchere() {
         return dateEnchere;
     }
