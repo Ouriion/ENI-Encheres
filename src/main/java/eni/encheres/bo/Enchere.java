@@ -4,15 +4,18 @@ import java.time.LocalDate;
 
 public class Enchere {
     private LocalDate dateEnchere;
-    private int montant_enchere;
-    private int noUtilisateur;
-    private int noArticle;
+    private float montant_enchere;
+    private Utilisateur utilisateur;
+    private ArticleVendu articleVendu;
 
-    public Enchere(LocalDate dateEnchere, int montant_enchere, int noUtilisateur, int noArticle) {
+    public Enchere(LocalDate dateEnchere, float montant_enchere, Utilisateur utilisateur, ArticleVendu articleVendu) {
         this.dateEnchere = dateEnchere;
         this.montant_enchere = montant_enchere;
-        this.noUtilisateur = noUtilisateur;
-        this.noArticle = noArticle;
+        this.utilisateur = utilisateur;
+        this.articleVendu = articleVendu;
+    }
+
+    public Enchere() {
     }
 
     public Enchere() {
@@ -27,27 +30,27 @@ public class Enchere {
         this.dateEnchere = dateEnchere;
     }
 
-    public int getMontant_enchere() {
+    public float getMontant_enchere() {
         return montant_enchere;
     }
 
-    public void setMontant_enchere(int montant_enchere) {
+    public void setMontant_enchere(float montant_enchere) {
         this.montant_enchere = montant_enchere;
     }
 
-    public int getNoUtilisateur() {
-        return noUtilisateur;
+    public Utilisateur getUtilisateur() {
+        return utilisateur;
     }
 
-    public void setNoUtilisateur(int noUtilisateur) {
-        this.noUtilisateur = noUtilisateur;
+    public void setUtilisateur(Utilisateur utilisateur) {
+        this.utilisateur = utilisateur;
     }
 
-    public int getNoArticle() {
-        return noArticle;
+    public ArticleVendu getArticleVendu() {
+        return articleVendu;
     }
 
-    public void setNoArticle(int noArticle) {
-        this.noArticle = noArticle;
+    public void setArticleVendu(ArticleVendu articleVendu) {
+        this.articleVendu = articleVendu;
     }
 }

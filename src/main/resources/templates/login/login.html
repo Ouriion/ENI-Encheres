@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{layouts/layout :: layout(pageContent=~{:: .main-content}, pageTitle=~{:: title})}"
+>
+<head>
+    <meta charset="UTF-8">
+    <title data-th-text="Connexion"></title>
+</head>
+<main class="main-content">
+    <form class="d-flex flex-column w-50 justify-content-center m-auto" data-th-action="@{/login}" method="POST">
+        <div class="d-flex justify-content-center"><h2 data-th-text="Connexion"></h2></div>
+        <div class="d-flex py-2">
+            <label for="username" class="flex-fill">Identifiant</label>
+            <input id="username" class="flex-fill" type="text" name="username">
+        </div>
+        <div class="d-flex  py-2">
+            <label for="password" class="flex-fill">Mot de passe</label>
+            <input id="password" class="flex-fill" type="password" name="password">
+        </div>
+        <!-- Afficher un message d'erreur si les identifiants sont incorrects -->
+        <div>
+            <th:block th:if="${param.error}">
+                <p style="color: red;">Nom d'utilisateur ou mot de passe incorrect.</p>
+            </th:block>
+        </div>
+
+        <div class="d-flex justify-content-center py-2">
+            <button class="btn btn-primary" type="submit" data-th-text="Connexion"></button>
+        </div>
+    </form>
+    <div class="d-flex justify-content-center">
+        <a data-th-href="@{/signin}" data-th-text="'Vous n\'avez pas de compte ? Inscrivez-vous'"></a>
+    </div>
+</main>
+
+</html>

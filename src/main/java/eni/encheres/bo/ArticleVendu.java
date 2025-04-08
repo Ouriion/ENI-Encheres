@@ -1,34 +1,22 @@
 package eni.encheres.bo;
 
 import java.time.LocalDate;
-import java.util.Objects;
 
 public class ArticleVendu {
-    private int noArticle;
+    private long noArticle;
     private String nomArticle;
     private String description;
     private LocalDate dateDebutEncheres;
     private LocalDate dateFinEncheres;
-    private int miseAPrix;
-    private int prixVente;
+    private float miseAPrix;
+    private float prixVente;
     private String etatVente;
+    private Categorie categorie;
     private Retrait retrait;
     private Enchere enchere;
-    private Categorie categorie;
-    private Utilisateur vendeur;
+    private Utilisateur utilisateur;
 
-    public ArticleVendu(
-            int noArticle,
-            String nomArticle,
-            String description,
-            LocalDate dateDebutEncheres,
-            LocalDate dateFinEncheres,
-            int miseAPrix,
-            int prixVente,
-            String etatVente,
-            Categorie categorie,
-            Retrait retrait,
-            Utilisateur vendeur) {
+    public ArticleVendu(long noArticle, String nomArticle, String description, LocalDate dateDebutEncheres, LocalDate dateFinEncheres, float miseAPrix, float prixVente, String etatVente, Categorie categorie, Retrait retrait, Enchere enchere, Utilisateur utilisateur) {
         this.noArticle = noArticle;
         this.nomArticle = nomArticle;
         this.description = description;
@@ -39,47 +27,18 @@ public class ArticleVendu {
         this.etatVente = etatVente;
         this.categorie = categorie;
         this.retrait = retrait;
-    }
-
-    public ArticleVendu(){};
-
-    public Retrait getRetrait() {
-        return retrait;
-    }
-
-    public void setRetrait(Retrait retrait) {
-        this.retrait = retrait;
-    }
-
-    public Enchere getEnchere() {
-        return enchere;
-    }
-
-    public void setEnchere(Enchere enchere) {
         this.enchere = enchere;
+        this.utilisateur = utilisateur;
     }
 
-    public Categorie getCategorie() {
-        return categorie;
+    public ArticleVendu() {
     }
 
-    public void setCategorie(Categorie categorie) {
-        this.categorie = categorie;
-    }
-
-    public Utilisateur getVendeur() {
-        return vendeur;
-    }
-
-    public void setVendeur(Utilisateur vendeur) {
-        this.vendeur = vendeur;
-    }
-
-    public int getNoArticle() {
+    public long getNoArticle() {
         return noArticle;
     }
 
-    public void setNoArticle(int noArticle) {
+    public void setNoArticle(long noArticle) {
         this.noArticle = noArticle;
     }
 
@@ -115,19 +74,19 @@ public class ArticleVendu {
         this.dateFinEncheres = dateFinEncheres;
     }
 
-    public int getMiseAPrix() {
+    public float getMiseAPrix() {
         return miseAPrix;
     }
 
-    public void setMiseAPrix(int miseAPrix) {
+    public void setMiseAPrix(float miseAPrix) {
         this.miseAPrix = miseAPrix;
     }
 
-    public int getPrixVente() {
+    public float getPrixVente() {
         return prixVente;
     }
 
-    public void setPrixVente(int prixVente) {
+    public void setPrixVente(float prixVente) {
         this.prixVente = prixVente;
     }
 
@@ -139,4 +98,35 @@ public class ArticleVendu {
         this.etatVente = etatVente;
     }
 
+    public Categorie getCategorie() {
+        return categorie;
+    }
+
+    public void setCategorie(Categorie categorie) {
+        this.categorie = categorie;
+    }
+
+    public Retrait getRetrait() {
+        return retrait;
+    }
+
+    public void setRetrait(Retrait retrait) {
+        this.retrait = retrait;
+    }
+
+    public Enchere getEnchere() {
+        return enchere;
+    }
+
+    public void setEnchere(Enchere enchere) {
+        this.enchere = enchere;
+    }
+
+    public Utilisateur getUtilisateur() {
+        return utilisateur;
+    }
+
+    public void setUtilisateur(Utilisateur utilisateur) {
+        this.utilisateur = utilisateur;
+    }
 }
