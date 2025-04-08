@@ -19,10 +19,7 @@ public class LoginController {
         this.utilisateurService = utilisateurService;
     }
 
-    @ModelAttribute("utilisateurConnecte")
-    public Utilisateur utilisateurConnecte() {
-        return new Utilisateur();
-    }
+
 
     @GetMapping("/login")
     String displayLoginForm() {
