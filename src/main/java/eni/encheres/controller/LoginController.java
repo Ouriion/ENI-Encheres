@@ -71,6 +71,8 @@ public class LoginController {
             return "login/register";
         } else {
             try {
+                utilisateur.setCredit(10);
+                utilisateur.setAdministrateur(false);
                 utilisateurService.createUtilisateur(utilisateur, confirmationMdp);
                 return "redirect:/";
             } catch (BusinessException e) {
