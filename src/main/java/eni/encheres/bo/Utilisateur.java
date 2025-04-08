@@ -32,7 +32,7 @@ public class Utilisateur {
     public Utilisateur() {
     }
 
-    public int getNoUtilisateur() {
+    public long getNoUtilisateur() {
         return noUtilisateur;
     }
 

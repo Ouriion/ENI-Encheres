@@ -46,7 +46,7 @@
                                         + '-' + (article.getDateFinEncheres().getMonthValue() <= 9 ? '0'+article.getDateFinEncheres().getMonthValue() : article.getDateFinEncheres().getMonthValue())
                                         + '-' + article.getDateFinEncheres().getYear()}"></span>
                             </li>
-                            <li>Vendeur : <span th:text="${article.getVendeur().getPseudo()}"></span></li>
+                            <li>Vendeur : <span th:text="${article.getUtilisateur().getPseudo()}"></span></li>
                         </ul>
                         <a href="#" class="btn btn-primary">Enchérir</a>
                     </div>
