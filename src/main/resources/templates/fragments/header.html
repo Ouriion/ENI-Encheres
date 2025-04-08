@@ -5,34 +5,24 @@
     <div id="title">
         <a
             th:href="'/'">
-            <h1>ENI - Enchères</h1>
+            <h1 data-th-text="#{eni-encheres.navigation.title}"></h1>
         </a>
     </div>
     <ul>
         <li th:if="${#authorization.expression('isAuthenticated()')}">
-            <a th:href="'/'">
-                Enchères
-            </a>
+            <a th:href="'/'" data-th-text="#{eni-encheres.navigation.encheres}"></a>
         </li>
         <li th:if="${#authorization.expression('isAuthenticated()')}">
-            <a th:href="'/'">
-                Vendre un article
-            </a>
+            <a th:href="'/'" data-th-text="#{eni-encheres.navigation.vendre}"></a>
         </li>
         <li th:if="${#authorization.expression('isAuthenticated()')}">
-            <a th:href="'/'">
-                Mon profil
-            </a>
+            <a th:href="'/'" data-th-text="#{eni-encheres.navigation.profil}"></a>
         </li>
         <li th:if="${#authorization.expression('isAuthenticated()')}">
-            <a th:href="'/logout'">
-                Déconnexion
-            </a>
+            <a th:href="'/logout'" data-th-text="#{eni-encheres.navigation.deconnexion}"></a>
         </li>
         <li th:if="${!#authorization.expression('isAuthenticated()')}">
-            <a th:href="'/login'">
-                S'inscrire - Se connecter
-            </a>
+            <a th:href="'/login'" data-th-text="#{eni-encheres.navigation.connexion-inscription}"></a>
         </li>
     </ul>
 </nav>
