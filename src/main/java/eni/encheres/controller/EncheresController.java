@@ -24,10 +24,36 @@ public class EncheresController {
     ArticleVenduService articleVenduService;
 
     @GetMapping()
-    public String getIndex(Model model) {
+    public String getListEncheres(Model model) {
         List<ArticleVendu> articles = articleVenduService.consulterArticles();
         model.addAttribute("articles", articles);
         model.addAttribute("today", LocalDate.now());
+        model.addAttribute("categorieSearch", null);
+        model.addAttribute("recherche", null);
+        return "index";
+    }
+
+    @PostMapping()
+    public String searchEncheres(
+            Model model,
+            @RequestParam("categorieSearchNo") String categorieSearchNo,
+            @RequestParam("recherche") String recherche
+    ) {
+        System.out.println(categorieSearchNo + " :: " + recherche);
+        List<ArticleVendu> articles = articleVenduService.consulterArticles();
+        if(recherche != null || !recherche.isEmpty()) {
+            articles = articles.stream().filter(articleVendu -> articleVendu.getNomArticle().contains(recherche)).toList();
+        }
+        if(categorieSearchNo != null) {
+            int numeroCategorie = Integer.parseInt(categorieSearchNo);
+             if(numeroCategorie != 0) {
+                articles = articles.stream().filter(articleVendu -> articleVendu.getCategorie().getNoCategorie() == numeroCategorie).toList();
+             }
+        }
+        model.addAttribute("articles", articles);
+        model.addAttribute("today", LocalDate.now());
+        model.addAttribute("categorieSearch", categorieSearchNo);
+        model.addAttribute("recherche", recherche);
         return "index";
     }
 
