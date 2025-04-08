@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{layouts/layout :: layout(pageContent=~{:: .main-content}, pageTitle=~{:: title})}"
+>
+<head>
+    <meta charset="UTF-8">
+    <title data-th-text="Inscription"></title>
+</head>
+<main class="main-content">
+    <form
+            class="d-flex flex-column w-50 justify-content-center m-auto mb-3"
+            data-th-action="@{/register}"
+            method="POST"
+            data-th-object="${utilisateur}"
+    >
+        <div data-th-replace="~{fragments/errors :: frag-errors}"></div>
+        <div class="d-flex justify-content-center mb-3"><h2>Mon Profil</h2></div>
+        <div class="d-flex mb-3">
+            <div class="col-md-6 px-2">
+                <label for="nom" class="flex-fill form-label">Nom *</label>
+                <input id="nom" class="flex-fill form-control" type="text" name="nom" data-th-field="*{nom}" required>
+            </div>
+            <div class="col-md-6 px-2">
+                <label for="prenom" class="flex-fill form-label">Prénom *</label>
+                <input id="prenom" class="flex-fill form-control" type="text" name="prenom" data-th-field="*{prenom}" required>
+            </div>
+        </div>
+        <div class="d-flex mb-3">
+            <div class="col-md-6 px-2">
+                <label for="pseudo" class="flex-fill form-label">Pseudo *</label>
+                <input id="pseudo" class="flex-fill form-control" type="text" name="pseudo" data-th-field="*{pseudo}" required>
+            </div>
+            <div class="col-md-6 px-2">
+                <label for="email" class="flex-fill form-label">Email *</label>
+                <input id="email" class="flex-fill form-control" type="email" name="email" data-th-field="*{email}" required>
+            </div>
+        </div>
+        <div class="d-flex mb-3">
+            <div class="col-md-6 px-2">
+                <label for="motDePasse" class="flex-fill form-label">Mot de passe *</label>
+                <input id="motDePasse" class="flex-fill form-control" type="password" name="motDePasse" data-th-field="*{motDePasse}" required>
+            </div>
+            <div class="col-md-6 px-2">
+                <label for="confirmationMdp" class="flex-fill form-label">Confirmation du mot de passe *</label>
+                <input id="confirmationMdp" class="flex-fill form-control" type="password" name="confirmationMdp" required>
+            </div>
+        </div>
+        <div class="d-flex mb-3">
+            <div class="col-md-6 px-2">
+                <label for="telephone" class="flex-fill form-label">Téléphone *</label>
+                <input id="telephone" class="flex-fill form-control" type="text" name="telephone" data-th-field="*{telephone}" required>
+            </div>
+            <div class="col-md-6 px-2">
+                <label for="rue" class="flex-fill form-label">Rue *</label>
+                <input id="rue" class="flex-fill form-control" type="text" name="rue" data-th-field="*{rue}" required>
+            </div>
+        </div>
+        <div class="d-flex mb-3">
+            <div class="col-md-6 px-2">
+                <label for="codePostal" class="flex-fill form-label">Code postal *</label>
+                <input id="codePostal" class="flex-fill form-control" type="text" name="codePostal" data-th-field="*{codePostal}" required>
+            </div>
+            <div class="col-md-6 px-2">
+                <label for="ville" class="flex-fill form-label">Ville *</label>
+                <input id="ville" class="flex-fill form-control" type="text" name="ville" data-th-field="*{ville}" required>
+            </div>
+        </div>
+        <div class="d-flex justify-content-center py-2">
+            <button class="btn btn-primary m-2" type="submit" data-th-text="Créer"></button>
+            <a class="btn btn-primary m-2" data-th-href="@{/}" data-th-text="Annuler"></a>
+        </div>
+    </form>
+    <div class="d-flex justify-content-center">
+        <a data-th-href="@{/login}" data-th-text="'Vous avez déjà un compte ? Connectez-vous'"></a>
+    </div>
+</main>
+
+</html>
