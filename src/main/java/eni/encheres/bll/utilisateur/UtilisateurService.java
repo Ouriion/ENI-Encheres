@@ -1,9 +1,10 @@
 package eni.encheres.bll.utilisateur;
 
 import eni.encheres.bo.Utilisateur;
+import eni.encheres.exception.BusinessException;
 
 public interface UtilisateurService {
 
     Utilisateur getUser(String pseudo);
-
+    void createUtilisateur(Utilisateur utilisateur, String confirmationMdp) throws BusinessException;
 }

@@ -9,11 +9,15 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.List;
 
 @Repository
 public class UtilisateurDAOImpl implements UtilisateurDAO {
 
     private final static String SELECT_USER_BY_USERNAME = "SELECT * FROM UTILISATEURS WHERE pseudo=:pseudo";
+    private final static String SELECT_ALL_USERNAMES = "SELECT pseudo FROM UTILISATEURS";
+    private final static String SELECT_ALL_EMAILS = "SELECT email FROM UTILISATEURS";
+    private final static String INSERT_USER = "INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur)";
 
     private NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -26,6 +30,34 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("pseudo", pseudo);
         return jdbcTemplate.queryForObject(SELECT_USER_BY_USERNAME, params, new UtilisateurRowMapper());
+    }
+
+    @Override
+    public List<String> getAllUsernames() {
+        return jdbcTemplate.query(SELECT_ALL_USERNAMES, (rs, rowNum) -> rs.getString("pseudo"));
+    }
+
+    @Override
+    public List<String> getAllEmails() {
+        return jdbcTemplate.query(SELECT_ALL_EMAILS, (rs, rowNum) -> rs.getString("email"));
+    }
+
+    @Override
+    public void insertUser(Utilisateur utilisateur) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("pseudo", utilisateur.getPseudo());
+        params.addValue("nom", utilisateur.getNom());
+        params.addValue("prenom", utilisateur.getPrenom());
+        params.addValue("email", utilisateur.getEmail());
+        params.addValue("telephone", utilisateur.getTelephone());
+        params.addValue("rue", utilisateur.getRue());
+        params.addValue("code_postal", utilisateur.getCodePostal());
+        params.addValue("ville", utilisateur.getVille());
+        params.addValue("mot_de_passe", utilisateur.getMotDePasse());
+        params.addValue("credit", utilisateur.getCredit());
+        params.addValue("administrateur", utilisateur.isAdministrateur());
+
+        jdbcTemplate.update(INSERT_USER, params);
     }
 
     static class UtilisateurRowMapper implements RowMapper<Utilisateur> {
