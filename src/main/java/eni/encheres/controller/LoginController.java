@@ -2,9 +2,14 @@ package eni.encheres.controller;
 
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.Utilisateur;
+import eni.encheres.exception.BusinessException;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.SessionAttributes;
 
 import java.security.Principal;
@@ -17,11 +22,6 @@ public class LoginController {
 
     public LoginController(UtilisateurService utilisateurService) {
         this.utilisateurService = utilisateurService;
-    }
-
-    @ModelAttribute("utilisateurConnecte")
-    public Utilisateur utilisateurConnecte() {
-        return new Utilisateur();
     }
 
     @GetMapping("/login")
@@ -55,6 +55,32 @@ public class LoginController {
         return "redirect:/";
     }
 
+    @GetMapping("/register")
+    String displayRegisterForm(Model model) {
+        model.addAttribute("utilisateur", new Utilisateur());
+        return "login/register";
+    }
 
+    @PostMapping("/register")
+    String registerUser(
+            @ModelAttribute("confirmationMdp") String confirmationMdp,
+            @ModelAttribute("utilisateur") Utilisateur utilisateur,
+            BindingResult result
+    ) {
+        if(result.hasErrors()) {
+            return "login/register";
+        } else {
+            try {
+                utilisateurService.createUtilisateur(utilisateur, confirmationMdp);
+                return "redirect:/";
+            } catch (BusinessException e) {
+                e.getKeys().forEach(key -> {
+                    ObjectError objectError = new ObjectError("globalError", key);
+                    result.addError(objectError);
+                });
+                return "login/register";
+            }
+        }
+    }
 
 }
