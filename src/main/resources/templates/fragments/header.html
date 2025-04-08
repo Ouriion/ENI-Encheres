@@ -9,9 +9,28 @@
         </a>
     </div>
     <ul>
-        <li>
-            <a
-                    th:href="'/login'">
+        <li th:if="${#authorization.expression('isAuthenticated()')}">
+            <a th:href="'/'">
+                Enchères
+            </a>
+        </li>
+        <li th:if="${#authorization.expression('isAuthenticated()')}">
+            <a th:href="'/'">
+                Vendre un article
+            </a>
+        </li>
+        <li th:if="${#authorization.expression('isAuthenticated()')}">
+            <a th:href="'/'">
+                Mon profil
+            </a>
+        </li>
+        <li th:if="${#authorization.expression('isAuthenticated()')}">
+            <a th:href="'/logout'">
+                Déconnexion
+            </a>
+        </li>
+        <li th:if="${!#authorization.expression('isAuthenticated()')}">
+            <a th:href="'/login'">
                 S'inscrire - Se connecter
             </a>
         </li>
