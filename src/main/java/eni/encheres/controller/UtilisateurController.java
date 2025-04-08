@@ -16,11 +16,11 @@ import java.security.Principal;
 
 @Controller
 @SessionAttributes({"utilisateurConnecte"})
-public class LoginController {
+public class UtilisateurController {
 
     private final UtilisateurService utilisateurService;
 
-    public LoginController(UtilisateurService utilisateurService) {
+    public UtilisateurController(UtilisateurService utilisateurService) {
         this.utilisateurService = utilisateurService;
     }
 
@@ -73,7 +73,7 @@ public class LoginController {
             try {
                 utilisateur.setCredit(10);
                 utilisateur.setAdministrateur(false);
-                utilisateurService.createUtilisateur(utilisateur, confirmationMdp);
+                utilisateurService.createUser(utilisateur, confirmationMdp);
                 return "redirect:/";
             } catch (BusinessException e) {
                 e.getKeys().forEach(key -> {
@@ -83,6 +83,14 @@ public class LoginController {
                 return "login/register";
             }
         }
+    }
+
+    @GetMapping("/deleteUser")
+    String deleteUser(
+            @ModelAttribute("idUtilisateur") Long idUtilisateur
+    ) {
+        utilisateurService.deleteUser(idUtilisateur);
+        return "redirect:/";
     }
 
 }
