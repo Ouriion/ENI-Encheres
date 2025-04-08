@@ -4,9 +4,54 @@
         lang="fr"
         th:replace="~{layouts/layout :: layout(pageContent=~{:: main}, pageTitle=~{:: title})}"
 >
-<title>Accueil</title>
+<title>Liste des enchères en cours</title>
 <main>
-<h1>Accueil</h1>
-
-    <p data-th-text="${utilisateurConnecte.nom}"></p>
+    <div class="container mt-5">
+        <h1>Les enchères en cours</h1>
+        <form
+                th:action="'/'"
+                method="POST">
+            <div class="row">
+                <div class="form-group col-md-5 col-sm-12" style="margin: 1rem;">
+                    <label for="searchInput">Recherche : </label>
+                    <input type="search" th:value="${recherche == null ? '' : recherche}" name="recherche" class="form-control" id="searchInput" placeholder="Le nom de l'article contient...">
+                </div>
+                <div class="form-group col-md-5 col-sm-12" style="margin: 1rem;">
+                    <label for="categorieSearchNo">Categorie : </label>
+                    <select class="form-select" id="categorieSearchNo" name="categorieSearchNo">
+                        <option
+                                th:value="0">Tous</option>
+                        <option th:each="categorie: ${categoriesSession}"
+                                th:value="${categorie.getNoCategorie()}"
+                                th:text="${categorie.getLibelle()}"
+                                th:selected="${categorieSearch == categorie.getNoCategorie() + ''}"></option>
+                    </select>
+                </div>
+                <button type="submit" style="margin: 1rem;" class="btn btn-lg btn-primary">Rechercher</button>
+            </div>
+        </form>
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-sm-12 align-self-center"
+                 th:each="article: ${articles}"
+                 th:if="${today.isBefore(article.getDateFinEncheres()) || today.isEqual(article.getDateFinEncheres())}">
+                <div class="card" style="margin: 1rem">
+    <!--                <img class="card-img-top" src="..." alt="Card image cap">-->
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${article.getNomArticle()}"></h5>
+                        <ul class="card-text">
+                            <li>Prix : <span th:text="${article.getMiseAPrix()}"></span> points</li>
+                            <li>Fin de l'enchère :
+                                <span
+                                        th:text="${(article.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+article.getDateFinEncheres().getDayOfMonth() : article.getDateFinEncheres().getDayOfMonth())
+                                        + '-' + (article.getDateFinEncheres().getMonthValue() <= 9 ? '0'+article.getDateFinEncheres().getMonthValue() : article.getDateFinEncheres().getMonthValue())
+                                        + '-' + article.getDateFinEncheres().getYear()}"></span>
+                            </li>
+                            <li>Vendeur : <span th:text="${article.getVendeur().getPseudo()}"></span></li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Enchérir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </main>
