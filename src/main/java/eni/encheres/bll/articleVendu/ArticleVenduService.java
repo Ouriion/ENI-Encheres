@@ -1,4 +1,4 @@
-package eni.encheres.bll;
+package eni.encheres.bll.articleVendu;
 
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;

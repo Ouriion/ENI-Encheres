@@ -1,6 +1,6 @@
 package eni.encheres.controller;
 
-import eni.encheres.bll.ArticleVenduService;
+import eni.encheres.bll.articleVendu.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
 import eni.encheres.bo.Retrait;
@@ -26,7 +26,7 @@ public class ArticleVenduController {
     public String creerVente(Model model) {
         model.addAttribute("articleVendu", new ArticleVendu());
         model.addAttribute("retrait", new Retrait());
-            return "view-creer-vente";
+            return "vente/view-creer-vente";
 
     }
 

@@ -1,4 +1,4 @@
-package eni.encheres.dao;
+package eni.encheres.dao.categorie;
 
 import eni.encheres.bo.Categorie;
 

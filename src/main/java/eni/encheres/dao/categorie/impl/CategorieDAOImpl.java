@@ -1,7 +1,7 @@
-package eni.encheres.dao.impl;
+package eni.encheres.dao.categorie.impl;
 
 import eni.encheres.bo.Categorie;
-import eni.encheres.dao.CategorieDAO;
+import eni.encheres.dao.categorie.CategorieDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;

@@ -1,11 +1,9 @@
-package eni.encheres.bll.impl;
+package eni.encheres.bll.articleVendu.impl;
 
-import eni.encheres.bll.ArticleVenduService;
+import eni.encheres.bll.articleVendu.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
-import eni.encheres.dao.ArticleVenduDAO;
-import eni.encheres.dao.CategorieDAO;
-import eni.encheres.dao.impl.ArticleVenduDaoImpl;
-import org.springframework.beans.factory.annotation.Autowired;
+import eni.encheres.dao.articleVendu.ArticleVenduDAO;
+import eni.encheres.dao.categorie.CategorieDAO;
 import org.springframework.stereotype.Service;
 import eni.encheres.bo.Categorie;
 
