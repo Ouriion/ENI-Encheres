@@ -7,15 +7,13 @@ import eni.encheres.bo.Enchere;
 import org.springframework.beans.factory.annotation.Autowired;
 import eni.encheres.bo.Utilisateur;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
+
 
 @Controller
 @SessionAttributes({"categoriesSession", "utilisateurConnecte"})
@@ -60,6 +58,7 @@ public class EncheresController {
         model.addAttribute("today", LocalDate.now());
         model.addAttribute("categorieSearch", categorieSearchNo);
         model.addAttribute("recherche", recherche);
+
         return "index";
     }
 

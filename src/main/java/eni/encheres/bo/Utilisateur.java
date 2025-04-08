@@ -1,6 +1,7 @@
 package eni.encheres.bo;
 
 public class Utilisateur {
+
     private long noUtilisateur;
     private String pseudo;
     private String nom;
@@ -25,8 +26,8 @@ public class Utilisateur {
         this.codePostal = codePostal;
         this.ville = ville;
         this.motDePasse = motDePasse;
-        this.credit = credit;
-        this.administrateur = administrateur;
+        this.credit = 10;
+        this.administrateur = false;
     }
 
     public Utilisateur() {
