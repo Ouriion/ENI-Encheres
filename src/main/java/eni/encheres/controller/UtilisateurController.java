@@ -16,11 +16,11 @@ import java.security.Principal;
 
 @Controller
 @SessionAttributes({"utilisateurConnecte"})
-public class LoginController {
+public class UtilisateurController {
 
     private final UtilisateurService utilisateurService;
 
-    public LoginController(UtilisateurService utilisateurService) {
+    public UtilisateurController(UtilisateurService utilisateurService) {
         this.utilisateurService = utilisateurService;
     }
 
