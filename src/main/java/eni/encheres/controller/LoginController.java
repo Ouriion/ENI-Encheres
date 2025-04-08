@@ -26,7 +26,7 @@ public class LoginController {
 
     @GetMapping("/login")
     String displayLoginForm() {
-         return "login/login";
+         return "utilisateur/login";
     }
 
     @GetMapping("/loginSuccess")
@@ -58,7 +58,7 @@ public class LoginController {
     @GetMapping("/register")
     String displayRegisterForm(Model model) {
         model.addAttribute("utilisateur", new Utilisateur());
-        return "login/register";
+        return "utilisateur/register";
     }
 
     @PostMapping("/register")
@@ -68,7 +68,7 @@ public class LoginController {
             BindingResult result
     ) {
         if(result.hasErrors()) {
-            return "login/register";
+            return "utilisateur/register";
         } else {
             try {
                 utilisateur.setCredit(10);
@@ -80,7 +80,7 @@ public class LoginController {
                     ObjectError objectError = new ObjectError("globalError", key);
                     result.addError(objectError);
                 });
-                return "login/register";
+                return "utilisateur/register";
             }
         }
     }
