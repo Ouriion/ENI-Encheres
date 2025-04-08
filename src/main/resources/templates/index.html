@@ -8,6 +8,7 @@
 <main>
 <h1>Accueil</h1>
     <div class="row">
+        <div class="col-6" th:each="film: ${films}"></div>
         <div class="col-6" th:each="article: ${articles}">
             <div class="card" style="width: 22rem; margin: 1rem">
 <!--                <img class="card-img-top" src="..." alt="Card image cap">-->
