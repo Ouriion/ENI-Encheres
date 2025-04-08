@@ -1,12 +1,10 @@
-package eni.encheres.dao.impl;
+package eni.encheres.dao.articlevendu.impl;
 
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
-import eni.encheres.bo.Enchere;
 import eni.encheres.bo.Utilisateur;
-import eni.encheres.dao.ArticleVenduDao;
+import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -17,25 +15,27 @@ import java.sql.SQLException;
 import java.util.List;
 
 @Repository
-public class ArticleVenduDaoImpl implements ArticleVenduDao {
+public class ArticleVenduDAOImpl implements ArticleVenduDAO {
+    private static final String SELECTED = "A.no_article, nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, C.no_categorie, C.libelle, U.no_utilisateur, pseudo, nom, prenom, email, telephone, rue, code_postal, ville, U.credit, administrateur";
     private static final String SELECT_ALL =
-            "SELECT * " +
+            "SELECT " + SELECTED + " " +
                     "FROM ARTICLES_VENDUS A " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie";
-    private static final String SELECT_BY_ID =
-            "SELECT f.id, f.titre, f.annee,f.duree,f.synopsis, id_genre, id_realisateur, r.prenom, r.nom, g.titre as genre " +
-            "FROM FILM F " +
-                "INNER JOIN GENRE G ON F.ID_GENRE=G.ID " +
-                "INNER JOIN PARTICIPANT R ON R.ID = F.ID_REALISATEUR " +
-            "WHERE F.ID = ?";
-    private static final String INSERT_FILM =
-            "INSERT INTO FILM (titre, annee, duree, synopsis, id_realisateur, id_genre) " +
-                "VALUES (:titre, :annee, :duree, :synopsis, :id_realisateur, :id_genre);";
-    private static final String SELECT_TITRE_BY_ID =
-            "SELECT titre FROM FILM WHERE id = ?";
-    private static final String DELETE_FILM =
-            "DELETE FROM FILM WHERE id = :id_articleVendu";
+    private static final String SELECT_BY_ENCHEREUR =
+            "SELECT DISTINCT " + SELECTED + " " +
+                "FROM ARTICLES_VENDUS A " +
+                "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
+                "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie " +
+                "INNER JOIN ENCHERES E ON A.no_article = E.no_article " +
+                "WHERE E.no_utilisateur = ?";
+    private static final String SELECT_BY_ENCHEREUR_GAGNANT =
+            "SELECT "+ SELECTED + " " +
+                    "FROM ENCHERES E " +
+                    "INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article AND prix_vente = montant_enchere " +
+                    "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
+                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie" +
+                    "WHERE E.no_utilisateur = ?";
 
     @Autowired
     JdbcTemplate jdbcTemplate;
@@ -52,6 +52,15 @@ public class ArticleVenduDaoImpl implements ArticleVenduDao {
         return this.jdbcTemplate.query(SELECT_ALL, new ArticleVenduRowMapper());
     }
 
+    @Override
+    public List<ArticleVendu> getArticleVenduByEnchereur(int enchereur) {
+        return this.jdbcTemplate.query(SELECT_BY_ENCHEREUR, new ArticleVenduRowMapper());
+    }
+
+    @Override
+    public List<ArticleVendu> getArticleVenduRemporteByEnchereur(int enchereur) {
+        return this.jdbcTemplate.query(SELECT_BY_ENCHEREUR_GAGNANT, new ArticleVenduRowMapper());
+    }
 }
 
 class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
