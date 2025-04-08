@@ -1,6 +1,7 @@
 package eni.encheres.bo;
 
 public class Utilisateur {
+
     private long noUtilisateur;
     private String pseudo;
     private String nom;
@@ -14,8 +15,7 @@ public class Utilisateur {
     private float credit;
     private boolean administrateur;
 
-    public Utilisateur(long noUtilisateur, String pseudo, String nom, String prenom, String email, String telephone, String rue, String codePostal, String ville, String motDePasse, float credit, boolean administrateur) {
-        this.noUtilisateur = noUtilisateur;
+    public Utilisateur(String pseudo, String nom, String prenom, String email, String telephone, String rue, String codePostal, String ville, String motDePasse) {
         this.pseudo = pseudo;
         this.nom = nom;
         this.prenom = prenom;
@@ -25,8 +25,8 @@ public class Utilisateur {
         this.codePostal = codePostal;
         this.ville = ville;
         this.motDePasse = motDePasse;
-        this.credit = credit;
-        this.administrateur = administrateur;
+        this.credit = 10;
+        this.administrateur = false;
     }
 
     public Utilisateur() {
