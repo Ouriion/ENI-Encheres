@@ -2,7 +2,12 @@ package eni.encheres.bll.impl;
 
 import eni.encheres.bll.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
+import eni.encheres.bo.Categorie;
+import eni.encheres.bo.Retrait;
+import eni.encheres.dao.ArticleVenduDAO;
+import eni.encheres.dao.CategorieDAO;
 import eni.encheres.dao.impl.ArticleVenduDaoImpl;
+import eni.encheres.dao.impl.CategorieDAOImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,6 +16,13 @@ import java.util.List;
 @Service
 public class ArticleVenduServiceImpl implements ArticleVenduService {
 
+    private ArticleVenduDAO articleVenduDAO;
+    private CategorieDAO categorieDAO;
+
+    public ArticleVenduServiceImpl(ArticleVenduDAO articleVenduDAO, CategorieDAO categorieDAO) {
+        this.articleVenduDAO = articleVenduDAO;
+        this.categorieDAO = categorieDAO;
+    }
 //    BusinessException businessException = new BusinessException();
 
     @Autowired
@@ -28,8 +40,14 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
 
     @Override
     public void creerArticleVendu(ArticleVendu articleVendu) {
-
+        articleVenduDAO.creer(articleVendu);
     }
+
+    @Override
+    public List<Categorie> consulterCategories() {
+        return categorieDAO.findAll();
+    }
+
 
 //    @Override
 //    public ArticleVendu consulterArticleVenduParId(long id) {

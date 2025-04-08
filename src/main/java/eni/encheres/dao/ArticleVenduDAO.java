@@ -4,8 +4,8 @@ import eni.encheres.bo.ArticleVendu;
 
 import java.util.List;
 
-public interface ArticleVenduDao extends Dao<ArticleVendu> {
-    @Override
+public interface ArticleVenduDAO {
     List<ArticleVendu> findAll();
-
+    ArticleVendu read(long id);
+    void creer(ArticleVendu articleVendu);
 }
