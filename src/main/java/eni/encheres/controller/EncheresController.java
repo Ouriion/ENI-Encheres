@@ -3,15 +3,13 @@ package eni.encheres.controller;
 import eni.encheres.bll.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
-import eni.encheres.bo.Enchere;
 import org.springframework.beans.factory.annotation.Autowired;
 import eni.encheres.bo.Utilisateur;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.List;
 
 
