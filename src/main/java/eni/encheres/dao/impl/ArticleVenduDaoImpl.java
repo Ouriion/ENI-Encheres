@@ -74,12 +74,12 @@ class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
         utilisateur.setEmail(rs.getString("email"));
         utilisateur.setTelephone(rs.getString("telephone"));
         utilisateur.setRue(rs.getString("rue"));
-        utilisateur.setCodePostal(rs.getInt("code_postal"));
+        utilisateur.setCodePostal(rs.getString("code_postal"));
         utilisateur.setVille(rs.getString("ville"));
         utilisateur.setAdministrateur(rs.getBoolean("administrateur"));
         utilisateur.setCredit(rs.getInt("credit"));
 
-        articleVendu.setVendeur(utilisateur);
+        articleVendu.setUtilisateur(utilisateur);
 
         Categorie categorie = new Categorie();
         categorie.setNoCategorie(rs.getInt("no_categorie"));
