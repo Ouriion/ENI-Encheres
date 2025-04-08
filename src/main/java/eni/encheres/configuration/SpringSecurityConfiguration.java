@@ -38,7 +38,7 @@ public class SpringSecurityConfiguration {
 
         http.formLogin(form -> {
             form.loginPage("/login").permitAll();
-            form.defaultSuccessUrl("/");
+            form.defaultSuccessUrl("/loginSuccess");
         });
 
         http.logout(logout -> {
