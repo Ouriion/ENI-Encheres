@@ -1,12 +1,10 @@
-package eni.encheres.dao.impl;
+package eni.encheres.dao.articlevendu.impl;
 
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
-import eni.encheres.bo.Enchere;
 import eni.encheres.bo.Utilisateur;
-import eni.encheres.dao.ArticleVenduDao;
+import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -17,7 +15,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 @Repository
-public class ArticleVenduDaoImpl implements ArticleVenduDao {
+public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     private static final String SELECT_ALL =
             "SELECT * " +
                     "FROM ARTICLES_VENDUS A " +
@@ -52,42 +50,43 @@ public class ArticleVenduDaoImpl implements ArticleVenduDao {
         return this.jdbcTemplate.query(SELECT_ALL, new ArticleVenduRowMapper());
     }
 
-}
+    class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
+        @Override
+        public ArticleVendu mapRow(ResultSet rs, int rowNum) throws SQLException {
+            ArticleVendu articleVendu = new ArticleVendu();
+            articleVendu.setNoArticle(rs.getInt("no_article"));
+            articleVendu.setNomArticle(rs.getString("nom_article"));
+            articleVendu.setDescription(rs.getString("description"));
+            articleVendu.setDateDebutEncheres(rs.getDate(4).toLocalDate());
+            articleVendu.setDateFinEncheres(rs.getDate(5).toLocalDate());
+            articleVendu.setMiseAPrix(rs.getInt("prix_initial"));
+            articleVendu.setPrixVente(rs.getInt("prix_vente"));
 
-class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
-    @Override
-    public ArticleVendu mapRow(ResultSet rs, int rowNum) throws SQLException {
-        ArticleVendu articleVendu = new ArticleVendu();
-        articleVendu.setNoArticle(rs.getInt("no_article"));
-        articleVendu.setNomArticle(rs.getString("nom_article"));
-        articleVendu.setDescription(rs.getString("description"));
-        articleVendu.setDateDebutEncheres(rs.getDate(4).toLocalDate());
-        articleVendu.setDateFinEncheres(rs.getDate(5).toLocalDate());
-        articleVendu.setMiseAPrix(rs.getInt("prix_initial"));
-        articleVendu.setPrixVente(rs.getInt("prix_vente"));
+            Utilisateur utilisateur = new Utilisateur();
+            utilisateur.setNoUtilisateur(rs.getInt("no_utilisateur"));
+            utilisateur.setNom(rs.getString("nom"));
+            utilisateur.setPrenom(rs.getString("prenom"));
+            utilisateur.setPseudo(rs.getString("pseudo"));
+            utilisateur.setEmail(rs.getString("email"));
+            utilisateur.setTelephone(rs.getString("telephone"));
+            utilisateur.setRue(rs.getString("rue"));
+            utilisateur.setCodePostal(rs.getString("code_postal"));
+            utilisateur.setVille(rs.getString("ville"));
+            utilisateur.setAdministrateur(rs.getBoolean("administrateur"));
+            utilisateur.setCredit(rs.getInt("credit"));
 
-        Utilisateur utilisateur = new Utilisateur();
-        utilisateur.setNoUtilisateur(rs.getInt("no_utilisateur"));
-        utilisateur.setNom(rs.getString("nom"));
-        utilisateur.setPrenom(rs.getString("prenom"));
-        utilisateur.setPseudo(rs.getString("pseudo"));
-        utilisateur.setEmail(rs.getString("email"));
-        utilisateur.setTelephone(rs.getString("telephone"));
-        utilisateur.setRue(rs.getString("rue"));
-        utilisateur.setCodePostal(rs.getString("code_postal"));
-        utilisateur.setVille(rs.getString("ville"));
-        utilisateur.setAdministrateur(rs.getBoolean("administrateur"));
-        utilisateur.setCredit(rs.getInt("credit"));
+            articleVendu.setUtilisateur(utilisateur);
 
-        articleVendu.setUtilisateur(utilisateur);
+            Categorie categorie = new Categorie();
+            categorie.setNoCategorie(rs.getInt("no_categorie"));
+            categorie.setLibelle(rs.getString("libelle"));
 
-        Categorie categorie = new Categorie();
-        categorie.setNoCategorie(rs.getInt("no_categorie"));
-        categorie.setLibelle(rs.getString("libelle"));
+            articleVendu.setCategorie(categorie);
 
-        articleVendu.setCategorie(categorie);
-
-        return articleVendu;
+            return articleVendu;
+        }
     }
 }
+
+
 

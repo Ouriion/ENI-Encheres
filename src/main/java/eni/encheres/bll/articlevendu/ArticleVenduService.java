@@ -1,8 +1,7 @@
-package eni.encheres.bll;
+package eni.encheres.bll.articlevendu;
 
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
 
