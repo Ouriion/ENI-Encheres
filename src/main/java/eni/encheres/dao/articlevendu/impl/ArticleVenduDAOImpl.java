@@ -10,7 +10,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
-
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
@@ -64,6 +67,18 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie  " +
                 "WHERE A.no_utilisateur = ? AND " +
                 "date_debut_encheres > CAST(GETDATE() AS DATE);";
+  
+    private static final String SELECT_BY_ID =
+            "SELECT f.id, f.titre, f.annee,f.duree,f.synopsis, id_genre, id_realisateur, r.prenom, r.nom, g.titre as genre " +
+            "FROM FILM F " +
+                "INNER JOIN GENRE G ON F.ID_GENRE=G.ID " +
+                "INNER JOIN PARTICIPANT R ON R.ID = F.ID_REALISATEUR " +
+            "WHERE F.ID = ?";
+
+    private final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, " +
+            "date_debut_encheres, date_fin_encheres, prix_initial, prix_vente,  no_utilisateur, no_categorie) "
+            + " VALUES (:nomArticle, :description, :dateDebutEncheres, :dateFinEncheres, :miseAPrix, " +
+            ":prixVente, :noUtilisateur,:noCategorie)";
 
     @Autowired
     JdbcTemplate jdbcTemplate;
@@ -104,6 +119,29 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     public List<ArticleVendu> getArticleVenduByVendeurTerminees(long vendeur) {
         return this.jdbcTemplate.query(SELECT_BY_VENDEUR_TERMINE, new ArticleVenduRowMapper(), vendeur);
     }
+  
+    @Override
+    public void creer(ArticleVendu articleVendu) {
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("nomArticle", articleVendu.getNomArticle());
+        namedParameters.addValue("description", articleVendu.getDescription());
+        namedParameters.addValue("dateDebutEncheres", articleVendu.getDateDebutEncheres());
+        namedParameters.addValue("dateFinEncheres", articleVendu.getDateFinEncheres());
+        namedParameters.addValue("miseAPrix", articleVendu.getMiseAPrix());
+        namedParameters.addValue("prixVente", articleVendu.getPrixVente());
+        namedParameters.addValue("noUtilisateur", articleVendu.getUtilisateur().getNoUtilisateur());
+        namedParameters.addValue("noCategorie", articleVendu.getCategorie().getNoCategorie());
+
+        jdbcTemplate.update(INSERT, namedParameters, keyHolder);
+
+        if (keyHolder != null && keyHolder.getKey() != null) {
+            // Mise à jour de l'identifiant du film auto-généré par la base
+            articleVendu.setNoArticle(keyHolder.getKey().longValue());
+        }
+    }
+  
 }
 
 class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {

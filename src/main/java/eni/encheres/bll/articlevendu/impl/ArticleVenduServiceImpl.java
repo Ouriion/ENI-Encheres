@@ -13,10 +13,13 @@ import java.util.List;
 @Service
 public class ArticleVenduServiceImpl implements ArticleVenduService {
 
-//    BusinessException businessException = new BusinessException();
+    private ArticleVenduDAO articleVenduDAO;
+    private CategorieDAO categorieDAO;
 
-    @Autowired
-    private ArticleVenduDAO articleVenduDao;
+    public ArticleVenduServiceImpl(ArticleVenduDAO articleVenduDAO, CategorieDAO categorieDAO) {
+        this.articleVenduDAO = articleVenduDAO;
+        this.categorieDAO = categorieDAO;
+    }
 
     @Override
     public List<ArticleVendu> consulterArticles() {
@@ -55,32 +58,18 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
 
     @Override
     public void creerArticleVendu(ArticleVendu articleVendu) {
-
+        articleVenduDAO.creer(articleVendu);
     }
 
-//    @Override
-//    public ArticleVendu consulterArticleVenduParId(long id) {
-//        ArticleVendu articleVendu = articleVenduDao.read(id);
-//        articleVendu.setActeurs(participantDao.findActeurs(id));
-//        articleVendu.setAvis(avisDao.findByArticleVendu(id));
-//        return articleVendu;
-//    }
+    @Override
+    public List<Categorie> consulterCategories() {
+        return categorieDAO.findAll();
+    }
 
-//    @Override
-//    @Transactional // transaction côté SQL (si qqc plante, tout s'arrête)
-//    public void creerArticleVendu(ArticleVendu articleVendu) {
-//        if(articleVenduIsValid(articleVendu)) {
-//            long idArticleVendu = articleVenduDao.create(articleVendu);
-//            articleVendu.getActeurs().forEach(acteur -> participantDao.createActeur(idArticleVendu, acteur));
-//        } else {
-//            throw businessException;
-//        }
-//    }
-//
-//    private boolean articleVenduIsValid(ArticleVendu articleVendu) {
-//        businessException = new BusinessException();
-//
-//        return checkArticleVenduTitre(articleVendu.getTitre());
-//    }
+    @Override
+    public Categorie consulterCategorieParId(int id) {
+        return categorieDAO.read(id);
+    }
 
 }
+

@@ -4,7 +4,7 @@
         lang="fr"
         th:replace="~{layouts/layout :: layout(pageContent=~{:: main}, pageTitle=~{:: title})}"
 >
-<title>Liste des enchères en cours</title>
+<title data-th-text="#{eni-encheres.accueil.title}"></title>
 <main>
     <div class="container mt-5">
         <h1>Les enchères en cours</h1>
@@ -14,14 +14,14 @@
                 method="POST">
             <div class="row">
                 <div class="form-group col-md-5 col-sm-12" style="margin: 1rem;">
-                    <label for="searchInput">Recherche : </label>
+                    <label for="searchInput" data-th-text="#{eni-encheres.accueil.recherche}"></label>
                     <input type="search" th:value="${recherche == null ? '' : recherche}" name="recherche" class="form-control" id="searchInput" placeholder="Le nom de l'article contient...">
                 </div>
                 <div class="form-group col-md-5 col-sm-12" style="margin: 1rem;">
                     <label for="categorieSearch">Categorie : </label>
                     <select class="form-select" id="categorieSearch" name="categorieSearchNo">
                         <option
-                                th:value="0">Tous</option>
+                                th:value="0" data-th-text="#{eni-encheres.accueil.tous}"></option>
                         <option th:each="categorie: ${categoriesSession}"
                                 th:value="${categorie.getNoCategorie()}"
                                 th:text="${categorie.getLibelle()}"
@@ -78,7 +78,7 @@
                         </div>
                     </div>
                 </div>
-                <button type="submit" style="margin: 1rem;" class="btn btn-lg btn-primary">Rechercher</button>
+                <button type="submit" style="margin: 1rem;" class="btn btn-lg btn-primary" data-th-text="#{eni-encheres.accueil.bouton-rechercher}"></button>
             </div>
         </form>
         <div class="row justify-content-center">
@@ -92,16 +92,14 @@
                             <span class="badge badge-primary" style="background-color: lightgray" th:text="${article.getCategorie().getLibelle()}"></span>
                         </h5>
                         <ul class="card-text">
-                            <li>Prix : <span th:text="${article.getMiseAPrix()}"></span> points</li>
-                            <li>Fin de l'enchère :
-                                <span
-                                        th:text="${(article.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+article.getDateFinEncheres().getDayOfMonth() : article.getDateFinEncheres().getDayOfMonth())
+                            <li data-th-text="#{eni-encheres.accueil.prix} + ' ' + ${article.getMiseAPrix()} + ' ' + #{eni-encheres.accueil.points}"></li>
+                            <li data-th-text="#{eni-encheres.accueil.fin-enchere} + ' ' + ${(article.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+article.getDateFinEncheres().getDayOfMonth() : article.getDateFinEncheres().getDayOfMonth())
                                         + '-' + (article.getDateFinEncheres().getMonthValue() <= 9 ? '0'+article.getDateFinEncheres().getMonthValue() : article.getDateFinEncheres().getMonthValue())
-                                        + '-' + article.getDateFinEncheres().getYear()}"></span>
+                                        + '-' + article.getDateFinEncheres().getYear()}">
                             </li>
-                            <li>Vendeur : <span th:text="${article.getUtilisateur().getPseudo()}"></span></li>
+                            <li data-th-text="#{eni-encheres.accueil.vendeur} + ' ' + ${article.getUtilisateur().getPseudo()}"></li>
                         </ul>
-                        <a href="#" th:class="${(today.isAfter(article.getDateFinEncheres())) ? 'btn btn-success' : 'btn btn-primary'}" th:text="${(today.isAfter(article.getDateFinEncheres())) ? 'Accéder au retrait' : 'Enchérir'}"></a>
+                        <a href="#" th:class="${(today.isAfter(article.getDateFinEncheres())) ? 'btn btn-success' : 'btn btn-primary'}" th:text="${(today.isAfter(article.getDateFinEncheres())) ? 'Accéder au retrait' : #{eni-encheres.accueil.bouton-encherir}}"></a>
                     </div>
                 </div>
             </div>

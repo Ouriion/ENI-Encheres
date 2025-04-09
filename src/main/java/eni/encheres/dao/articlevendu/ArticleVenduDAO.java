@@ -2,7 +2,6 @@ package eni.encheres.dao.articlevendu;
 
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.dao.Dao;
-
 import java.util.List;
 
 public interface ArticleVenduDAO extends Dao<ArticleVendu> {
@@ -11,4 +10,7 @@ public interface ArticleVenduDAO extends Dao<ArticleVendu> {
     List<ArticleVendu> getArticleVenduByVendeurEnCours(long vendeur);
     List<ArticleVendu> getArticleVenduByVendeurNonDebutees(long vendeur);
     List<ArticleVendu> getArticleVenduByVendeurTerminees(long vendeur);
+
+    void creer(ArticleVendu articleVendu);
+
 }

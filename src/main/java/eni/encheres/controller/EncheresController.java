@@ -14,14 +14,19 @@ import org.thymeleaf.util.StringUtils;
 import java.time.LocalDate;
 import java.util.*;
 
+
+
 @Controller
 @SessionAttributes({"categoriesSession", "utilisateurConnecte"})
 public class EncheresController {
+  
+    private final ArticleVenduService articleVenduService;
+    private final CategorieService categorieService;
 
-    @Autowired
-    private ArticleVenduService articleVenduService;
-    @Autowired
-    private CategorieService categorieService;
+    public EncheresController(ArticleVenduService articleVenduService, CategorieService categorieService) {
+        this.articleVenduService = articleVenduService;
+        this.categorieService = categorieService;
+    }
 
     @GetMapping()
     public String getListEncheres(Model model) {

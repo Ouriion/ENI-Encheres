@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{layouts/layout :: layout(pageContent=~{:: .main-content}, pageTitle=~{:: title})}"
+>
+<head>
+    <meta charset="UTF-8"><title data-th-text="#{eni-encheres.profile.title}"></title>
+</head>
+<main class="main-content">
+    <h1 data-th-text="#{eni-encheres.profile.h1}"></h1>
+    <table id="profile">
+        <tr>
+            <th data-th-text="#{eni-encheres.profile.pseudo}"></th>
+            <td data-th-text="${utilisateurConnecte.pseudo}"></td>
+
+        </tr>
+        <tr>
+            <th data-th-text="#{eni-encheres.profile.nom}"></th>
+            <td data-th-text="${utilisateurConnecte.nom}"></td>
+        </tr>
+        <tr>
+            <th data-th-text="#{eni-encheres.profile.prenom}"></th>
+            <td data-th-text="${utilisateurConnecte.prenom}"></td>
+        </tr>
+        <tr>
+            <th data-th-text="#{eni-encheres.profile.email}"></th>
+            <td data-th-text="${utilisateurConnecte.email}"></td>
+        </tr>
+        <tr>
+            <th data-th-text="#{eni-encheres.profile.telephone}"></th>
+            <td data-th-text="${utilisateurConnecte.telephone}"></td>
+        </tr>
+        <tr>
+            <th data-th-text="#{eni-encheres.profile.rue}"></th>
+            <td data-th-text="${utilisateurConnecte.rue}"></td>
+        </tr>
+        <tr>
+            <th data-th-text="#{eni-encheres.profile.code-postal}"></th>
+            <td data-th-text="${utilisateurConnecte.codePostal}"></td>
+        </tr>
+        <tr>
+            <th data-th-text="#{eni-encheres.profile.ville}"></th>
+            <td data-th-text="${utilisateurConnecte.ville}"></td>
+        </tr>
+
+    </table>
+    <div class="d-grid gap-2 col-3 mx-auto">
+        <a class="btn btn-primary" href="/" role="button" data-th-text="#{eni-encheres.profile.modifier-compte}"></a>
+        <a class="btn btn-primary" data-th-href="@{/deleteUser(id=${utilisateurConnecte.noUtilisateur})}" data-th-text="#{eni-encheres.profile.supprimer-compte}" role="button"></a>
+    </div>
+</main>
