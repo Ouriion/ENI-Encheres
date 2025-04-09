@@ -1,6 +1,6 @@
-package eni.encheres.bll.impl;
+package eni.encheres.bll.articlevendu.impl;
 
-import eni.encheres.bll.ArticleVenduService;
+import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
@@ -18,12 +18,34 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     @Autowired
     private ArticleVenduDAO articleVenduDao;
 
-    @Autowired
-    private CategorieDAO categorieDao;
-
     @Override
     public List<ArticleVendu> consulterArticles() {
         return articleVenduDao.findAll();
+    }
+
+    @Override
+    public List<ArticleVendu> consulterArticlesParEnchereur(long enchereurId) {
+        return articleVenduDao.getArticleVenduByEnchereur(enchereurId);
+    }
+
+    @Override
+    public List<ArticleVendu> consulterArticlesParEnchereurRemportee(long enchereurId) {
+        return articleVenduDao.getArticleVenduRemporteByEnchereur(enchereurId);
+    }
+
+    @Override
+    public List<ArticleVendu> consulterArticlesParVendeurEnCours(long vendeurId) {
+        return articleVenduDao.getArticleVenduByVendeurEnCours(vendeurId);
+    }
+
+    @Override
+    public List<ArticleVendu> consulterArticlesParVendeurNonDebutees(long vendeurId) {
+        return articleVenduDao.getArticleVenduByVendeurNonDebutees(vendeurId);
+    }
+
+    @Override
+    public List<ArticleVendu> consulterArticlesParVendeurTerminee(long vendeurId) {
+        return articleVenduDao.getArticleVenduByVendeurTerminees(vendeurId);
     }
 
     @Override
@@ -34,11 +56,6 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     @Override
     public void creerArticleVendu(ArticleVendu articleVendu) {
 
-    }
-
-    @Override
-    public List<Categorie> consulterCategories() {
-        return categorieDao.findAll();
     }
 
 //    @Override

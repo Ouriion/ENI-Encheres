@@ -1,20 +1,16 @@
 package eni.encheres.controller;
 
-import eni.encheres.bll.ArticleVenduService;
+import eni.encheres.bll.articlevendu.ArticleVenduService;
+import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
-import eni.encheres.bo.Enchere;
 import org.springframework.beans.factory.annotation.Autowired;
 import eni.encheres.bo.Utilisateur;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 import org.thymeleaf.util.StringUtils;
 
-import java.lang.reflect.Array;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -23,7 +19,9 @@ import java.util.*;
 public class EncheresController {
 
     @Autowired
-    ArticleVenduService articleVenduService;
+    private ArticleVenduService articleVenduService;
+    @Autowired
+    private CategorieService categorieService;
 
     @GetMapping()
     public String getListEncheres(Model model) {
@@ -35,12 +33,14 @@ public class EncheresController {
         model.addAttribute("recherche", null);
         model.addAttribute("typeArticleRadio", "achats");
         model.addAttribute("status", null);
+        model.addAttribute("today", LocalDate.now());
         return "index";
     }
 
     @PostMapping()
     public String searchEncheres(
             Model model,
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             @RequestParam("categorieSearchNo") String categorieSearchNo,
             @RequestParam("recherche") String recherche,
             @RequestParam(value = "typeArticleRadio", required = false) String typeArticleRadio,
@@ -52,27 +52,71 @@ public class EncheresController {
         List<ArticleVendu> allArticles = articleVenduService.consulterArticles();
         List<ArticleVendu> todayArticles = allArticles.stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(today) || articleVendu.getDateFinEncheres().isEqual(today)).toList();
 
+        model.addAttribute("recherche", recherche);
         if(recherche != null || !recherche.isEmpty()) {
             todayArticles = todayArticles.stream().filter(articleVendu -> articleVendu.getNomArticle().contains(recherche)).toList();
         }
+
+        model.addAttribute("categorieSearch", categorieSearchNo);
         if(categorieSearchNo != null) {
             int numeroCategorie = Integer.parseInt(categorieSearchNo);
              if(numeroCategorie != 0) {
                  todayArticles = todayArticles.stream().filter(articleVendu -> articleVendu.getCategorie().getNoCategorie() == numeroCategorie).toList();
              }
         }
-        model.addAttribute("articles", todayArticles);
-        model.addAttribute("categorieSearch", categorieSearchNo);
-        model.addAttribute("recherche", recherche);
+
         model.addAttribute("typeArticleRadio", typeArticleRadio);
         model.addAttribute("status", StringUtils.join(status, " "));
+
+        List<ArticleVendu> filteredArticles = new ArrayList<>();
+        switch(typeArticleRadio) {
+            case "achats":
+                if(status != null) {
+                    //encheresOuvertes, encheresEnCours, encheresRemportees
+                    if(Arrays.stream(status).toList().contains("encheresOuvertes")) {
+                        //RAS, statut de base de la liste
+                        filteredArticles.addAll(todayArticles);
+                    }
+                    if(Arrays.stream(status).toList().contains("encheresEnCours")) {
+                        filteredArticles.addAll(articleVenduService.consulterArticlesParEnchereur(utilisateurConnecte.getNoUtilisateur()));
+                    }
+                    if(Arrays.stream(status).toList().contains("encheresRemportees")) {
+                        filteredArticles.addAll(articleVenduService.consulterArticlesParEnchereurRemportee(utilisateurConnecte.getNoUtilisateur()));
+                    }
+                }
+                break;
+            case "ventes":
+                if(status != null) {
+                    //mesVentesEnCours, mesVentesNonDebutees, mesVentesTerminees
+                    if(Arrays.stream(status).toList().contains("mesVentesEnCours")) {
+                        filteredArticles.addAll(articleVenduService.consulterArticlesParVendeurEnCours(utilisateurConnecte.getNoUtilisateur()));
+                    }
+                    if(Arrays.stream(status).toList().contains("mesVentesNonDebutees")) {
+                        filteredArticles.addAll(articleVenduService.consulterArticlesParVendeurNonDebutees(utilisateurConnecte.getNoUtilisateur()));
+                    }
+                    if(Arrays.stream(status).toList().contains("mesVentesTerminees")) {
+                        filteredArticles.addAll(articleVenduService.consulterArticlesParVendeurTerminee(utilisateurConnecte.getNoUtilisateur()));
+                    }
+                }
+                break;
+            default:
+                filteredArticles = todayArticles;
+                break;
+        }
+
+        List<ArticleVendu> filteredArticlesWithoutDuplicates = new ArrayList<>(
+                new LinkedHashSet<>(filteredArticles));
+        model.addAttribute("articles", filteredArticlesWithoutDuplicates);
+
+        model.addAttribute("today", LocalDate.now());
+
         return "index";
     }
 
     @ModelAttribute("categoriesSession")
     public List<Categorie> loadCategories() {
         System.out.println("Chargement des categories");
-        return articleVenduService.consulterCategories();
+        return categorieService.consulterCategories();
     }
 
     @ModelAttribute("utilisateurConnecte")

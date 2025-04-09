@@ -8,7 +8,7 @@
 <main>
     <div class="container mt-5">
         <h1>Les enchères en cours</h1>
-        <p th:text="${utilisateurConnecte.getPseudo()}"></p>
+        <div class="alert alert-primary" th:if="${#authorization.expression('isAuthenticated()') && utilisateurConnecte.getPseudo() != null}" th:text="${'Bienvenue ! Vous êtes connecté en tant que ' + utilisateurConnecte.getPseudo() + '.'}"></div>
         <form
                 th:action="'/'"
                 method="POST">
@@ -28,26 +28,26 @@
                                 th:selected="${categorieSearch == categorie.getNoCategorie() + ''}"></option>
                     </select>
                 </div>
-                <div class="form-group col-12 row" style="margin: 1rem;" th:if="${#authorization.expression('isAuthenticated()')}">
+                <div class="form-group col-12 row" style="margin: 1rem;" th:if="${#authorization.expression('isAuthenticated()') && utilisateurConnecte.getPseudo() != null}">
                     <div class="col-5">
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="typeArticleRadio" id="achatRadio" value="achats" th:checked="${typeArticleRadio == 'achats'}" onchange="toggleCheckbox()">
                             <label class="form-check-label" for="achatRadio">Achats</label>
                         </div>
                         <div class="form-check">
-                            <input th:disabled="${typeArticleRadio != 'achats'}" class="form-check-input" type="checkbox" value="encheresOuvertes" th:checked="${status != null && status.contains('encheresOuvertes')}"  id="encheresOuvertesCheck" name="status">
+                            <input th:disabled="${typeArticleRadio != 'achats'}" class="form-check-input" type="checkbox" value="encheresOuvertes" th:checked="${status == null || (status != null && typeArticleRadio != 'achats') || (status != null && status.contains('encheresOuvertes'))}"  id="encheresOuvertesCheck" name="status">
                             <label class="form-check-label" for="encheresOuvertesCheck">
                                 Enchères ouvertes
                             </label>
                         </div>
                         <div class="form-check">
-                            <input th:disabled="${typeArticleRadio != 'achats'}" class="form-check-input" type="checkbox" value="encheresEnCours" th:checked="${status != null && status.contains('encheresEnCours')}" id="encheresEnCoursCheck" name="status">
+                            <input th:disabled="${typeArticleRadio != 'achats'}" class="form-check-input" type="checkbox" value="encheresEnCours" th:checked="${status == null || (status != null && typeArticleRadio != 'achats') || (status != null && status.contains('encheresEnCours'))}" id="encheresEnCoursCheck" name="status">
                             <label class="form-check-label" for="encheresEnCoursCheck">
                                 Mes enchères en cours
                             </label>
                         </div>
                         <div class="form-check">
-                            <input th:disabled="${typeArticleRadio != 'achats'}" class="form-check-input" type="checkbox" value="encheresRemportees" th:checked="${status != null && status.contains('encheresRemportees')}" id="encheresRemporteesCheck" name="status">
+                            <input th:disabled="${typeArticleRadio != 'achats'}" class="form-check-input" type="checkbox" value="encheresRemportees" th:checked="${status == null || (status != null && typeArticleRadio != 'achats') || (status != null && status.contains('encheresRemportees'))}" id="encheresRemporteesCheck" name="status">
                             <label class="form-check-label" for="encheresRemporteesCheck">
                                 Mes enchères remportées
                             </label>
@@ -59,19 +59,19 @@
                             <label class="form-check-label" for="venteRadio">Mes ventes</label>
                         </div>
                         <div class="form-check">
-                            <input th:disabled="${typeArticleRadio != 'ventes'}" class="form-check-input" type="checkbox" value="mesVentesEnCours" th:checked="${status != null && status.contains('mesVentesEnCours')}" id="mesVentesEnCoursCheck" name="status">
+                            <input th:disabled="${typeArticleRadio != 'ventes'}" class="form-check-input" type="checkbox" value="mesVentesEnCours" th:checked="${status == null || (status != null && typeArticleRadio != 'ventes') || (status != null && status.contains('mesVentesEnCours'))}" id="mesVentesEnCoursCheck" name="status">
                             <label class="form-check-label" for="mesVentesEnCoursCheck">
                                 Mes ventes en cours
                             </label>
                         </div>
                         <div class="form-check">
-                            <input th:disabled="${typeArticleRadio != 'ventes'}" class="form-check-input" type="checkbox" value="mesVentesNonDebutees" th:checked="${status != null && status.contains('mesVentesNonDebutees')}" id="mesVentesNonDebuteesCheck" name="status">
+                            <input th:disabled="${typeArticleRadio != 'ventes'}" class="form-check-input" type="checkbox" value="mesVentesNonDebutees" th:checked="${status == null || (status != null && typeArticleRadio != 'ventes') || (status != null && status.contains('mesVentesNonDebutees'))}" id="mesVentesNonDebuteesCheck" name="status">
                             <label class="form-check-label" for="mesVentesNonDebuteesCheck">
                                 Mes ventes non débutées
                             </label>
                         </div>
                         <div class="form-check">
-                            <input th:disabled="${typeArticleRadio != 'ventes'}" class="form-check-input" type="checkbox" value="mesVentesTerminees" th:checked="${status != null && status.contains('mesVentesTerminees')}" id="mesVentesTermineesCheck" name="status">
+                            <input th:disabled="${typeArticleRadio != 'ventes'}" class="form-check-input" type="checkbox" value="mesVentesTerminees" th:checked="${status == null || (status != null && typeArticleRadio != 'ventes') || (status != null && status.contains('mesVentesTerminees'))}" id="mesVentesTermineesCheck" name="status">
                             <label class="form-check-label" for="mesVentesTermineesCheck">
                                 Mes ventes terminées
                             </label>
@@ -87,7 +87,10 @@
                 <div class="card" style="margin: 1rem">
     <!--                <img class="card-img-top" src="..." alt="Card image cap">-->
                     <div class="card-body">
-                        <h5 class="card-title" th:text="${article.getNomArticle()}"></h5>
+                        <h5 class="card-title">
+                            <span th:text="${article.getNomArticle()}"></span>
+                            <span class="badge badge-primary" style="background-color: lightgray" th:text="${article.getCategorie().getLibelle()}"></span>
+                        </h5>
                         <ul class="card-text">
                             <li>Prix : <span th:text="${article.getMiseAPrix()}"></span> points</li>
                             <li>Fin de l'enchère :
@@ -98,7 +101,7 @@
                             </li>
                             <li>Vendeur : <span th:text="${article.getUtilisateur().getPseudo()}"></span></li>
                         </ul>
-                        <a href="#" class="btn btn-primary">Enchérir</a>
+                        <a href="#" th:class="${(today.isAfter(article.getDateFinEncheres())) ? 'btn btn-success' : 'btn btn-primary'}" th:text="${(today.isAfter(article.getDateFinEncheres())) ? 'Accéder au retrait' : 'Enchérir'}"></a>
                     </div>
                 </div>
             </div>

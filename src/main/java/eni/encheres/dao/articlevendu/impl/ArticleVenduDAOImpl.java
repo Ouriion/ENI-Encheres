@@ -5,6 +5,7 @@ import eni.encheres.bo.Categorie;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -21,21 +22,48 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
             "SELECT " + SELECTED + " " +
                     "FROM ARTICLES_VENDUS A " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
-                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie";
+                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie " +
+                    "ORDER BY date_fin_encheres;";
     private static final String SELECT_BY_ENCHEREUR =
             "SELECT DISTINCT " + SELECTED + " " +
-                "FROM ARTICLES_VENDUS A " +
-                "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
-                "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie " +
-                "INNER JOIN ENCHERES E ON A.no_article = E.no_article " +
-                "WHERE E.no_utilisateur = ?";
+                "FROM ENCHERES E  " +
+                    "INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article " +
+                    "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
+                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie " +
+                "WHERE E.no_utilisateur = ? " +
+                "AND (date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE));";
     private static final String SELECT_BY_ENCHEREUR_GAGNANT =
             "SELECT "+ SELECTED + " " +
-                    "FROM ENCHERES E " +
+                "FROM ENCHERES E " +
                     "INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article AND prix_vente = montant_enchere " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
-                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie" +
-                    "WHERE E.no_utilisateur = ?";
+                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie " +
+                "WHERE E.no_utilisateur = ? " +
+                "AND date_fin_encheres < CAST(GETDATE() AS DATE);";
+
+    private static final String SELECT_BY_VENDEUR_TERMINE =
+            "SELECT "+ SELECTED + " " +
+                "FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article " +
+                    "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
+                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie  " +
+                "WHERE A.no_utilisateur = ? AND " +
+                "date_fin_encheres < CAST(GETDATE() AS DATE);";
+
+    private static final String SELECT_BY_VENDEUR_ENCOURS =
+            "SELECT "+ SELECTED + " " +
+                "FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article " +
+                    "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
+                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie  " +
+                "WHERE A.no_utilisateur = ? AND " +
+                "(date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE));";
+
+    private static final String SELECT_BY_VENDEUR_NONDEBUTE =
+            "SELECT "+ SELECTED + " " +
+                "FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article " +
+                    "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
+                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie  " +
+                "WHERE A.no_utilisateur = ? AND " +
+                "date_debut_encheres > CAST(GETDATE() AS DATE);";
 
     @Autowired
     JdbcTemplate jdbcTemplate;
@@ -53,13 +81,28 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     }
 
     @Override
-    public List<ArticleVendu> getArticleVenduByEnchereur(int enchereur) {
-        return this.jdbcTemplate.query(SELECT_BY_ENCHEREUR, new ArticleVenduRowMapper());
+    public List<ArticleVendu> getArticleVenduByEnchereur(long enchereur) {
+        return jdbcTemplate.query(SELECT_BY_ENCHEREUR, new ArticleVenduRowMapper(), enchereur);
     }
 
     @Override
-    public List<ArticleVendu> getArticleVenduRemporteByEnchereur(int enchereur) {
-        return this.jdbcTemplate.query(SELECT_BY_ENCHEREUR_GAGNANT, new ArticleVenduRowMapper());
+    public List<ArticleVendu> getArticleVenduRemporteByEnchereur(long enchereur) {
+        return this.jdbcTemplate.query(SELECT_BY_ENCHEREUR_GAGNANT, new ArticleVenduRowMapper(), enchereur);
+    }
+
+    @Override
+    public List<ArticleVendu> getArticleVenduByVendeurEnCours(long vendeur) {
+        return this.jdbcTemplate.query(SELECT_BY_VENDEUR_ENCOURS, new ArticleVenduRowMapper(), vendeur);
+    }
+
+    @Override
+    public List<ArticleVendu> getArticleVenduByVendeurNonDebutees(long vendeur) {
+        return this.jdbcTemplate.query(SELECT_BY_VENDEUR_NONDEBUTE, new ArticleVenduRowMapper(), vendeur);
+    }
+
+    @Override
+    public List<ArticleVendu> getArticleVenduByVendeurTerminees(long vendeur) {
+        return this.jdbcTemplate.query(SELECT_BY_VENDEUR_TERMINE, new ArticleVenduRowMapper(), vendeur);
     }
 }
 
