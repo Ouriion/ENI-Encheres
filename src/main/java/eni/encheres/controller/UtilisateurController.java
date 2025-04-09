@@ -82,6 +82,14 @@ public class UtilisateurController {
         }
     }
 
+    @GetMapping("/deleteUser")
+    String deleteUser(
+            @RequestParam("id") Long idUtilisateur
+    ) {
+        utilisateurService.deleteUser(idUtilisateur);
+        return "redirect:/";
+    }
+
     @GetMapping("/myProfile")
     String displayProfile(
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
