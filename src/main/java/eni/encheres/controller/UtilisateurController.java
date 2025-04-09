@@ -100,4 +100,12 @@ public class UtilisateurController {
         return "utilisateur/displayProfile";
     }
 
+    @GetMapping("/deleteUser")
+    String deleteUser(
+            @RequestParam("id") Long idUtilisateur
+    ) {
+        utilisateurService.deleteUser(idUtilisateur);
+        return "redirect:/";
+    }
+
 }
