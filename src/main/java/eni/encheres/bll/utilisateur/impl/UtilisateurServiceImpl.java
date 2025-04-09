@@ -25,8 +25,13 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
-    public Utilisateur getUser(String pseudo) {
-        return utilisateurDAO.findUser(pseudo);
+    public Utilisateur getUserByPseudo(String pseudo) {
+        return utilisateurDAO.findUserByPseudo(pseudo);
+    }
+
+    @Override
+    public Utilisateur getUserById(long noUtilisateur) {
+        return utilisateurDAO.findUserById(noUtilisateur);
     }
 
     @Override
@@ -48,6 +53,12 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
+    public void updateUserCredit(Utilisateur utilisateur, float nouveauCredit) {
+        utilisateur.setCredit(nouveauCredit);
+        utilisateurDAO.updateUserCredit(utilisateur);
+    }
+
+    @Override
     public void deleteUser(Long idUtilisateur) {
         utilisateurDAO.deleteUser(idUtilisateur);
     }
@@ -57,13 +68,13 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
         for (String username : usernameList) {
             if (username.equals(pseudo)) {
-                businessException.addKey(BusinessCode.PSEUDO_ALREADY_EXISTS);
+                businessException.addKey(BusinessCode.VALIDATION_USER_PSEUDO_ALREADY_EXISTS);
                 return false;
             }
         }
 
         if (!pseudo.matches(REGEX_USERNAME)) {
-            businessException.addKey(BusinessCode.INVALID_PSEUDO);
+            businessException.addKey(BusinessCode.VALIDATION_USER_INVALID_PSEUDO);
             return false;
         }
 
@@ -75,13 +86,13 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
         for (String email1 : emailList) {
             if (email1.equals(email)) {
-                businessException.addKey(BusinessCode.EMAIL_ALREADY_EXISTS);
+                businessException.addKey(BusinessCode.VALIDATION_USER_EMAIL_ALREADY_EXISTS);
                 return false;
             }
         }
 
         if(!email.matches(REGEX_EMAIL)) {
-            businessException.addKey(BusinessCode.INVALID_EMAIL);
+            businessException.addKey(BusinessCode.VALIDATION_USER_INVALID_EMAIL);
             return false;
         }
 
@@ -90,7 +101,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
     private boolean checkPassword(String password, String confirmationMdp, BusinessException businessException) {
         if(!password.equals(confirmationMdp)) {
-            businessException.addKey(BusinessCode.PASSWORD_NOT_MATCH);
+            businessException.addKey(BusinessCode.VALIDATION_USER_PASSWORD_NOT_MATCH);
             return false;
         }
         return true;

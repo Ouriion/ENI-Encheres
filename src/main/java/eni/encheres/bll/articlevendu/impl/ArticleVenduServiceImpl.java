@@ -1,6 +1,6 @@
-package eni.encheres.bll.articleVendu.impl;
+package eni.encheres.bll.articlevendu.impl;
 
-import eni.encheres.bll.articleVendu.ArticleVenduService;
+import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import eni.encheres.dao.categorie.CategorieDAO;
@@ -41,35 +41,14 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     }
 
     @Override
+    public void updatePrixVente(ArticleVendu articleVendu) {
+        articleVenduDAO.updatePrixVente(articleVendu);
+    }
+
+    @Override
     public Categorie consulterCategorieParId(int id) {
         return categorieDAO.read(id);
     }
+
 }
-
-
-//    @Override
-//    public ArticleVendu consulterArticleVenduParId(long id) {
-//        ArticleVendu articleVendu = articleVenduDao.read(id);
-//        articleVendu.setActeurs(participantDao.findActeurs(id));
-//        articleVendu.setAvis(avisDao.findByArticleVendu(id));
-//        return articleVendu;
-//    }
-
-//    @Override
-//    @Transactional // transaction côté SQL (si qqc plante, tout s'arrête)
-//    public void creerArticleVendu(ArticleVendu articleVendu) {
-//        if(articleVenduIsValid(articleVendu)) {
-//            long idArticleVendu = articleVenduDao.create(articleVendu);
-//            articleVendu.getActeurs().forEach(acteur -> participantDao.createActeur(idArticleVendu, acteur));
-//        } else {
-//            throw businessException;
-//        }
-//    }
-//
-//    private boolean articleVenduIsValid(ArticleVendu articleVendu) {
-//        businessException = new BusinessException();
-//
-//        return checkArticleVenduTitre(articleVendu.getTitre());
-//    }
-
 

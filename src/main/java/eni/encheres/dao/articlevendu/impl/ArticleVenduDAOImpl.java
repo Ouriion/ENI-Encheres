@@ -17,26 +17,26 @@ import java.util.List;
 
 @Repository
 public class ArticleVenduDAOImpl implements ArticleVenduDAO {
+
     private static final String SELECT_ALL =
             "SELECT * " +
                     "FROM ARTICLES_VENDUS A " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie";
-    private static final String SELECT_BY_ID =
-            "SELECT f.id, f.titre, f.annee,f.duree,f.synopsis, id_genre, id_realisateur, r.prenom, r.nom, g.titre as genre " +
-            "FROM FILM F " +
-                "INNER JOIN GENRE G ON F.ID_GENRE=G.ID " +
-                "INNER JOIN PARTICIPANT R ON R.ID = F.ID_REALISATEUR " +
-            "WHERE F.ID = ?";
 
-    private final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, " +
+    private static final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, " +
             "date_debut_encheres, date_fin_encheres, prix_initial, prix_vente,  no_utilisateur, no_categorie) "
             + " VALUES (:nomArticle, :description, :dateDebutEncheres, :dateFinEncheres, :miseAPrix, " +
             ":prixVente, :noUtilisateur,:noCategorie)";
 
+    private static final String UPDATE_PRICE = "UPDATE ARTICLES_VENDUS SET prix_vente = :prix_vente WHERE no_article = :no_article";
 
-    @Autowired
-    NamedParameterJdbcTemplate jdbcTemplate;
+
+    private final NamedParameterJdbcTemplate jdbcTemplate;
+
+    public ArticleVenduDAOImpl(NamedParameterJdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
 
     @Override
     public ArticleVendu read(long id) {
@@ -59,10 +59,18 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
 
         jdbcTemplate.update(INSERT, namedParameters, keyHolder);
 
-        if (keyHolder != null && keyHolder.getKey() != null) {
+        if (keyHolder.getKey() != null) {
             // Mise à jour de l'identifiant du film auto-généré par la base
             articleVendu.setNoArticle(keyHolder.getKey().longValue());
         }
+    }
+
+    @Override
+    public void updatePrixVente(ArticleVendu articleVendu) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("prix_vente", articleVendu.getPrixVente());
+        params.addValue("no_article", articleVendu.getNoArticle());
+        this.jdbcTemplate.update(UPDATE_PRICE, params);
     }
 
     @Override
@@ -70,7 +78,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         return this.jdbcTemplate.query(SELECT_ALL, new ArticleVenduRowMapper());
     }
 
-    class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
+    static class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
         @Override
         public ArticleVendu mapRow(ResultSet rs, int rowNum) throws SQLException {
             ArticleVendu articleVendu = new ArticleVendu();

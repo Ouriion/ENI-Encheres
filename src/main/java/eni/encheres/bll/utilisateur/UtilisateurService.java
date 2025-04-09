@@ -5,7 +5,9 @@ import eni.encheres.exception.BusinessException;
 
 public interface UtilisateurService {
 
-    Utilisateur getUser(String pseudo);
+    Utilisateur getUserByPseudo(String pseudo);
+    Utilisateur getUserById(long noUtilisateur);
     void createUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException;
+    void updateUserCredit(Utilisateur utilisateur, float nouveauCredit);
     void deleteUser(Long idUtilisateur);
 }

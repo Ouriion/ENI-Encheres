@@ -33,7 +33,7 @@ public class UtilisateurController {
     ) {
         String pseudo = principal.getName();
 
-        Utilisateur user = utilisateurService.getUser(pseudo);
+        Utilisateur user = utilisateurService.getUserByPseudo(pseudo);
 
         utilisateurConnecte.setNoUtilisateur(user.getNoUtilisateur());
         utilisateurConnecte.setPseudo(user.getPseudo());

@@ -6,9 +6,11 @@ import java.util.List;
 
 public interface UtilisateurDAO {
 
-    Utilisateur findUser(String pseudo);
+    Utilisateur findUserByPseudo(String pseudo);
+    Utilisateur findUserById(long noUtilisateur);
     List<String> getAllUsernames();
     List<String> getAllEmails();
     void insertUser(Utilisateur utilisateur);
+    void updateUserCredit(Utilisateur utilisateur);
     void deleteUser(Long idUtilisateur);
 }

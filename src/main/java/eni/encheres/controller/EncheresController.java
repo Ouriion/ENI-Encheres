@@ -1,9 +1,8 @@
 package eni.encheres.controller;
 
-import eni.encheres.bll.articleVendu.ArticleVenduService;
+import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
-import org.springframework.beans.factory.annotation.Autowired;
 import eni.encheres.bo.Utilisateur;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,8 +16,11 @@ import java.util.List;
 @SessionAttributes({"categoriesSession", "utilisateurConnecte"})
 public class EncheresController {
 
-    @Autowired
-    ArticleVenduService articleVenduService;
+    private final ArticleVenduService articleVenduService;
+
+    public EncheresController(ArticleVenduService articleVenduService) {
+        this.articleVenduService = articleVenduService;
+    }
 
     @ModelAttribute("utilisateurConnecte")
     public Utilisateur utilisateurConnecte() {

@@ -15,10 +15,13 @@ import java.util.List;
 public class UtilisateurDAOImpl implements UtilisateurDAO {
 
     private final static String SELECT_USER_BY_USERNAME = "SELECT * FROM UTILISATEURS WHERE pseudo=:pseudo";
+    private final static String SELECT_USER_BY_ID = "SELECT * FROM UTILISATEURS WHERE no_utilisateur=:no_utilisateur";
     private final static String SELECT_ALL_USERNAMES = "SELECT pseudo FROM UTILISATEURS";
     private final static String SELECT_ALL_EMAILS = "SELECT email FROM UTILISATEURS";
     private final static String INSERT_USER = "INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur)";
     private final static String DELETE_USER_BY_ID = "DELETE FROM UTILISATEURS WHERE no_utilisateur=:idUtilisateur";
+    private final static String UPDATE_USER = "UPDATE UTILISATEURS SET (credit = :credit) WHERE no_utilisateur = :no_utilisateur";
+
 
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -27,10 +30,17 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     }
 
     @Override
-    public Utilisateur findUser(String pseudo) {
+    public Utilisateur findUserByPseudo(String pseudo) {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("pseudo", pseudo);
         return jdbcTemplate.queryForObject(SELECT_USER_BY_USERNAME, params, new UtilisateurRowMapper());
+    }
+
+    @Override
+    public Utilisateur findUserById(long noUtilisateur) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("no_utilisateur", noUtilisateur);
+        return this.jdbcTemplate.queryForObject(SELECT_USER_BY_ID, params, new UtilisateurRowMapper());
     }
 
     @Override
@@ -59,6 +69,15 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         params.addValue("administrateur", utilisateur.isAdministrateur());
 
         jdbcTemplate.update(INSERT_USER, params);
+    }
+
+    @Override
+    public void updateUserCredit(Utilisateur utilisateur) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("no_utilisateur", utilisateur.getNoUtilisateur());
+        params.addValue("credit", utilisateur.getCredit());
+
+        this.jdbcTemplate.update(UPDATE_USER, params);
     }
 
     @Override
