@@ -2,6 +2,7 @@ package eni.encheres.dao.articlevendu.impl;
 
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
+import eni.encheres.bo.Retrait;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,13 +21,17 @@ import java.util.List;
 
 @Repository
 public class ArticleVenduDAOImpl implements ArticleVenduDAO {
+    private static final String SELECTED = "A.no_article, nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, C.no_categorie, C.libelle, U.no_utilisateur, pseudo, nom, prenom, email, telephone, rue, code_postal, ville, U.credit, administrateur";
+    private static final String SELECT_ALL = "SELECT " + SELECTED + " FROM ARTICLES_VENDUS A " +
+                                            "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
+                                            "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie " +
+                                            "ORDER BY date_fin_encheres;";
+    private static final String SELECT_BY_ID = "SELECT * FROM ARTICLES_VENDUS A " +
+                                                "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
+                                                "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie " +
+                                                "INNER JOIN RETRAITS R ON A.no_article = R.no_article " +
+                                                "WHERE A.no_article = :id";
 
-    private static final String SELECT_ALL =
-            "SELECT * " +
-                    "FROM ARTICLES_VENDUS A " +
-                    "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
-                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie " +
-                    "ORDER BY date_fin_encheres;";
     private static final String SELECT_BY_ENCHEREUR =
             "SELECT DISTINCT " + SELECTED + " " +
                 "FROM ENCHERES E  " +
@@ -35,6 +40,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie " +
                 "WHERE E.no_utilisateur = ? " +
                 "AND (date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE));";
+
     private static final String SELECT_BY_ENCHEREUR_GAGNANT =
             "SELECT "+ SELECTED + " " +
                 "FROM ENCHERES E " +
@@ -68,12 +74,6 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
                 "WHERE A.no_utilisateur = ? AND " +
                 "date_debut_encheres > CAST(GETDATE() AS DATE);";
 
-    private static final String SELECT_BY_ID =
-            "SELECT f.id, f.titre, f.annee,f.duree,f.synopsis, id_genre, id_realisateur, r.prenom, r.nom, g.titre as genre " +
-                    "FROM FILM F " +
-                    "INNER JOIN GENRE G ON F.ID_GENRE=G.ID " +
-                    "INNER JOIN PARTICIPANT R ON R.ID = F.ID_REALISATEUR " +
-                    "WHERE F.ID = ?";
     private static final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, " +
             "date_debut_encheres, date_fin_encheres, prix_initial, prix_vente,  no_utilisateur, no_categorie) "
             + " VALUES (:nomArticle, :description, :dateDebutEncheres, :dateFinEncheres, :miseAPrix, " +
@@ -81,11 +81,13 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
 
     private static final String UPDATE_PRICE = "UPDATE ARTICLES_VENDUS SET prix_vente = :prix_vente WHERE no_article = :no_article";
 
+    private final JdbcTemplate jdbcTemplate;
 
-    private final NamedParameterJdbcTemplate jdbcTemplate;
+    private final NamedParameterJdbcTemplate namedParameterJdbcTemplate;
 
-    public ArticleVenduDAOImpl(NamedParameterJdbcTemplate jdbcTemplate) {
+    public ArticleVenduDAOImpl(JdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedParameterJdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
+        this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
     }
 
     @Override
@@ -122,7 +124,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     public List<ArticleVendu> getArticleVenduByVendeurTerminees(long vendeur) {
         return this.jdbcTemplate.query(SELECT_BY_VENDEUR_TERMINE, new ArticleVenduRowMapper(), vendeur);
     }
-  
+
     @Override
     public void creer(ArticleVendu articleVendu) {
         KeyHolder keyHolder = new GeneratedKeyHolder();
@@ -144,7 +146,14 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
             articleVendu.setNoArticle(keyHolder.getKey().longValue());
         }
     }
-  
+
+    @Override
+    public ArticleVendu getArticleVenduById(long id) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("id", id);
+        return this.namedParameterJdbcTemplate.queryForObject(SELECT_BY_ID, params, new ArticleVenduRowMapper());
+    }
+
     @Override
    public void updatePrixVente(ArticleVendu articleVendu) {
         MapSqlParameterSource params = new MapSqlParameterSource();
@@ -152,12 +161,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         params.addValue("no_article", articleVendu.getNoArticle());
         this.jdbcTemplate.update(UPDATE_PRICE, params);
     }
-  
-      @Override
-    public List<ArticleVendu> findAll() {
-        return this.jdbcTemplate.query(SELECT_ALL, new ArticleVenduRowMapper());
-    }
-  
+
   static class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
         @Override
         public ArticleVendu mapRow(ResultSet rs, int rowNum) throws SQLException {
@@ -191,10 +195,14 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
 
             articleVendu.setCategorie(categorie);
 
+            Retrait retrait = new Retrait();
+            retrait.setRue(rs.getString("rue"));
+            retrait.setCodePostal(rs.getString("code_postal"));
+            retrait.setVille(rs.getString("ville"));
+
+            articleVendu.setRetrait(retrait);
+
             return articleVendu;
         }
     }
-  
 }
-    
-
