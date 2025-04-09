@@ -1,6 +1,5 @@
 package eni.encheres.dao.encheres.impl;
 
-import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Enchere;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.encheres.EnchereDAO;
@@ -12,7 +11,6 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDate;
 
 @Repository
 public class EnchereDAOImpl implements EnchereDAO {

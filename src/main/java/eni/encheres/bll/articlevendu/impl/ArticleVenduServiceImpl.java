@@ -12,8 +12,8 @@ import java.util.List;
 @Service
 public class ArticleVenduServiceImpl implements ArticleVenduService {
 
-    private ArticleVenduDAO articleVenduDAO;
-    private CategorieDAO categorieDAO;
+    private final ArticleVenduDAO articleVenduDAO;
+    private final CategorieDAO categorieDAO;
 
     public ArticleVenduServiceImpl(ArticleVenduDAO articleVenduDAO, CategorieDAO categorieDAO) {
         this.articleVenduDAO = articleVenduDAO;
