@@ -2,10 +2,11 @@ package eni.encheres.bll.articlevendu.impl;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
+import eni.encheres.bo.Categorie;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import eni.encheres.dao.categorie.CategorieDAO;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import eni.encheres.bo.Categorie;
 
 import java.util.List;
 
@@ -13,16 +14,39 @@ import java.util.List;
 public class ArticleVenduServiceImpl implements ArticleVenduService {
 
     private ArticleVenduDAO articleVenduDAO;
-    private CategorieDAO categorieDAO;
 
-    public ArticleVenduServiceImpl(ArticleVenduDAO articleVenduDAO, CategorieDAO categorieDAO) {
+    public ArticleVenduServiceImpl(ArticleVenduDAO articleVenduDAO) {
         this.articleVenduDAO = articleVenduDAO;
-        this.categorieDAO = categorieDAO;
     }
 
     @Override
     public List<ArticleVendu> consulterArticles() {
         return articleVenduDAO.findAll();
+    }
+
+    @Override
+    public List<ArticleVendu> consulterArticlesParEnchereur(long enchereurId) {
+        return articleVenduDAO.getArticleVenduByEnchereur(enchereurId);
+    }
+
+    @Override
+    public List<ArticleVendu> consulterArticlesParEnchereurRemportee(long enchereurId) {
+        return articleVenduDAO.getArticleVenduRemporteByEnchereur(enchereurId);
+    }
+
+    @Override
+    public List<ArticleVendu> consulterArticlesParVendeurEnCours(long vendeurId) {
+        return articleVenduDAO.getArticleVenduByVendeurEnCours(vendeurId);
+    }
+
+    @Override
+    public List<ArticleVendu> consulterArticlesParVendeurNonDebutees(long vendeurId) {
+        return articleVenduDAO.getArticleVenduByVendeurNonDebutees(vendeurId);
+    }
+
+    @Override
+    public List<ArticleVendu> consulterArticlesParVendeurTerminee(long vendeurId) {
+        return articleVenduDAO.getArticleVenduByVendeurTerminees(vendeurId);
     }
 
     @Override
@@ -35,24 +59,5 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         articleVenduDAO.creer(articleVendu);
     }
 
-    @Override
-    public List<Categorie> consulterCategories() {
-        return categorieDAO.findAll();
-    }
-
-    @Override
-    public Categorie consulterCategorieParId(int id) {
-        return categorieDAO.read(id);
-    }
 }
-
-//    @Override
-//    public ArticleVendu consulterArticleVenduParId(long id) {
-//        ArticleVendu articleVendu = articleVenduDao.read(id);
-//        articleVendu.setActeurs(participantDao.findActeurs(id));
-//        articleVendu.setAvis(avisDao.findByArticleVendu(id));
-//        return articleVendu;
-//    }
-
-
 
