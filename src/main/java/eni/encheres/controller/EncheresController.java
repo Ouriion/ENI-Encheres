@@ -30,6 +30,13 @@ public class EncheresController {
     @GetMapping()
     public String getListEncheres(Model model) {
         List<ArticleVendu> articles = articleVenduService.consulterArticles();
+
+        for(ArticleVendu article : articles) {
+            System.out.println(article.getNomArticle());
+            System.out.println(article.getUtilisateur().getPseudo());
+            System.out.println(article.getMiseAPrix());
+        }
+
         model.addAttribute("articles", articles);
         model.addAttribute("today", LocalDate.now());
         model.addAttribute("categorieSearch", null);

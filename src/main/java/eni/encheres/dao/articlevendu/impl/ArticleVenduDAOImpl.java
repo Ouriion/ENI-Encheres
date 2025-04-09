@@ -22,7 +22,12 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
                     "FROM ARTICLES_VENDUS A " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie";
-
+    private static final String SELECT_BY_ID =
+            "SELECT f.id, f.titre, f.annee,f.duree,f.synopsis, id_genre, id_realisateur, r.prenom, r.nom, g.titre as genre " +
+                    "FROM FILM F " +
+                    "INNER JOIN GENRE G ON F.ID_GENRE=G.ID " +
+                    "INNER JOIN PARTICIPANT R ON R.ID = F.ID_REALISATEUR " +
+                    "WHERE F.ID = ?";
     private static final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, " +
             "date_debut_encheres, date_fin_encheres, prix_initial, prix_vente,  no_utilisateur, no_categorie) "
             + " VALUES (:nomArticle, :description, :dateDebutEncheres, :dateFinEncheres, :miseAPrix, " +

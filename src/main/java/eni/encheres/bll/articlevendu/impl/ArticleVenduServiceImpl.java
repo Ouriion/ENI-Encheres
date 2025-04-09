@@ -50,5 +50,14 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         return categorieDAO.read(id);
     }
 
+//    @Override
+//    public ArticleVendu consulterArticleVenduParId(long id) {
+//        ArticleVendu articleVendu = articleVenduDao.read(id);
+//        articleVendu.setActeurs(participantDao.findActeurs(id));
+//        articleVendu.setAvis(avisDao.findByArticleVendu(id));
+//        return articleVendu;
+//    }
+
+
 }
 

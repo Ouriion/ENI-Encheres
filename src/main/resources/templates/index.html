@@ -37,16 +37,14 @@
                 <div class="card" style="margin: 1rem">
     <!--                <img class="card-img-top" src="..." alt="Card image cap">-->
                     <div class="card-body">
-                        <h5 class="card-title" th:text="${article.getNomArticle()}"></h5>
+                        <h5 class="card-title" data-th-text="${article.getNomArticle()}"></h5>
                         <ul class="card-text">
-                            <li data-th-text="#{eni-encheres.accueil.prix} + ' '"><span th:text="${article.getMiseAPrix()} + ' ' + #{eni-encheres.accueil.points}"></span> </li>
-                            <li data-th-text="#{eni-encheres.accueil.fin-enchere} + ' '">
-                                <span
-                                        th:text="${(article.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+article.getDateFinEncheres().getDayOfMonth() : article.getDateFinEncheres().getDayOfMonth())
+                            <li data-th-text="#{eni-encheres.accueil.prix} + ' ' + ${article.getMiseAPrix()} + ' ' + #{eni-encheres.accueil.points}"></li>
+                            <li data-th-text="#{eni-encheres.accueil.fin-enchere} + ' ' + ${(article.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+article.getDateFinEncheres().getDayOfMonth() : article.getDateFinEncheres().getDayOfMonth())
                                         + '-' + (article.getDateFinEncheres().getMonthValue() <= 9 ? '0'+article.getDateFinEncheres().getMonthValue() : article.getDateFinEncheres().getMonthValue())
-                                        + '-' + article.getDateFinEncheres().getYear()}"></span>
+                                        + '-' + article.getDateFinEncheres().getYear()}">
                             </li>
-                            <li data-th-text="#{eni-encheres.accueil.vendeur} + ' '">Vendeur : <span th:text="${article.getUtilisateur().getPseudo()}"></span></li>
+                            <li data-th-text="#{eni-encheres.accueil.vendeur} + ' ' + ${article.getUtilisateur().getPseudo()}"></li>
                         </ul>
                         <a href="#" class="btn btn-primary" data-th-text="#{eni-encheres.accueil.bouton-encherir}"></a>
                     </div>
