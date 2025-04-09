@@ -1,6 +1,7 @@
 package eni.encheres.bo;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 public class ArticleVendu {
     private long noArticle;
@@ -32,6 +33,19 @@ public class ArticleVendu {
     }
 
     public ArticleVendu() {
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        ArticleVendu articleVendu = (ArticleVendu) o;
+        return noArticle == articleVendu.noArticle && Objects.equals(nomArticle, articleVendu.nomArticle);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(noArticle, nomArticle);
     }
 
     public long getNoArticle() {

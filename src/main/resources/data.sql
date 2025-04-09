@@ -55,6 +55,12 @@ SET date_fin_encheres = DATEADD(DAY, ABS(CHECKSUM(NEWID()) % 10), DATEADD(DAY, -
 WHERE date_fin_encheres < DATEADD(DAY, -1, GETDATE())
    OR date_fin_encheres > DATEADD(DAY, 20, GETDATE());
 
+-- Un article pas encore mis en vente
+UPDATE ARTICLES_VENDUS SET date_debut_encheres = DATEADD(DAY, 1, GETDATE()) WHERE no_article = 10;
+-- Un article dont la vente est finie
+UPDATE ARTICLES_VENDUS SET date_fin_encheres = DATEADD(DAY, -1, GETDATE()) WHERE no_article = 3;
+
+
 IF (SELECT COUNT(*) FROM ARTICLES_VENDUS) < 6
     INSERT INTO ARTICLES_VENDUS (nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, no_utilisateur, no_categorie)
     VALUES

@@ -9,4 +9,10 @@ public interface ArticleVenduDAO extends Dao<ArticleVendu> {
     ArticleVendu read(long id);
     void creer(ArticleVendu articleVendu);
     void updatePrixVente(ArticleVendu articleVendu);
+    List<ArticleVendu> getArticleVenduByEnchereur(long enchereur);
+    List<ArticleVendu> getArticleVenduRemporteByEnchereur(long enchereur);
+    List<ArticleVendu> getArticleVenduByVendeurEnCours(long vendeur);
+    List<ArticleVendu> getArticleVenduByVendeurNonDebutees(long vendeur);
+    List<ArticleVendu> getArticleVenduByVendeurTerminees(long vendeur);
+    void creer(ArticleVendu articleVendu);
 }
