@@ -13,7 +13,7 @@
             <a th:href="'/'" data-th-text="#{eni-encheres.navigation.encheres}"></a>
         </li>
         <li th:if="${#authorization.expression('isAuthenticated()')}">
-            <a th:href="'/'" data-th-text="#{eni-encheres.navigation.vendre}"></a>
+            <a th:href="'/creer-vente'" data-th-text="#{eni-encheres.navigation.vendre}"></a>
         </li>
         <li th:if="${#authorization.expression('isAuthenticated()')}">
             <a th:href="'/'" data-th-text="#{eni-encheres.navigation.profil}"></a>
