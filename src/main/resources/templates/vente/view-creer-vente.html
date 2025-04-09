@@ -25,7 +25,7 @@
         <div class="mb-3">
             <label for="inputCategorie" class="form-label" data-th-text="'Catégorie'"></label>
             <select id="inputCategorie" class="form-select" th:field="*{categorie}">
-                <option th:each="categorie : ${categoriesEnSession}"
+                <option th:each="categorie : ${categoriesSession}"
                         th:text="${categorie.libelle}"
                         th:value="${categorie.noCategorie}">
                 </option>

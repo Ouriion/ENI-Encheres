@@ -17,11 +17,13 @@ import java.util.List;
 
 @Repository
 public class ArticleVenduDAOImpl implements ArticleVenduDAO {
+    private static final String SELECTED = "A.no_article, nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, C.no_categorie, C.libelle, U.no_utilisateur, pseudo, nom, prenom, email, telephone, rue, code_postal, ville, U.credit, administrateur";
     private static final String SELECT_ALL =
-            "SELECT * " +
+            "SELECT " + SELECTED + " " +
                     "FROM ARTICLES_VENDUS A " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
-                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie";
+                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie " +
+                    "ORDER BY date_fin_encheres;";
     private static final String SELECT_BY_ID =
             "SELECT f.id, f.titre, f.annee,f.duree,f.synopsis, id_genre, id_realisateur, r.prenom, r.nom, g.titre as genre " +
             "FROM FILM F " +
