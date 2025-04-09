@@ -4,13 +4,13 @@ import java.time.LocalDate;
 
 public class Enchere {
     private LocalDate dateEnchere;
-    private float montant_enchere;
+    private float montantEnchere;
     private Utilisateur utilisateur;
     private ArticleVendu articleVendu;
 
-    public Enchere(LocalDate dateEnchere, float montant_enchere, Utilisateur utilisateur, ArticleVendu articleVendu) {
+    public Enchere(LocalDate dateEnchere, float montantEnchere, Utilisateur utilisateur, ArticleVendu articleVendu) {
         this.dateEnchere = dateEnchere;
-        this.montant_enchere = montant_enchere;
+        this.montantEnchere = montantEnchere;
         this.utilisateur = utilisateur;
         this.articleVendu = articleVendu;
     }
@@ -26,12 +26,12 @@ public class Enchere {
         this.dateEnchere = dateEnchere;
     }
 
-    public float getMontant_enchere() {
-        return montant_enchere;
+    public float getMontantEnchere() {
+        return montantEnchere;
     }
 
-    public void setMontant_enchere(float montant_enchere) {
-        this.montant_enchere = montant_enchere;
+    public void setMontantEnchere(float montantEnchere) {
+        this.montantEnchere = montantEnchere;
     }
 
     public Utilisateur getUtilisateur() {
