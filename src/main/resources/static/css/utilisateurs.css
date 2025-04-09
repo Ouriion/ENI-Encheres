@@ -1,0 +1,41 @@
+#profile {
+    margin: 50px auto; /* Centrer le tableau sur la page */
+    border-radius: 10px;
+    background-color: #f2f2f2;/* Bordures arrondies */
+    border: 2px solid #ddd; /* Bordure extérieure */
+    width: 50%; /* Largeur du tableau */
+    overflow: hidden; /* Masquer les bords à l'extérieur du border-radius */
+}
+
+#profile th, #profile td {
+    padding: 15px; /* Espace interne pour les cellules */
+}
+
+#profile th {
+    text-align: right;
+    width: 50%;
+}
+
+/* Assurer que les colonnes sont égales */
+#profile td {
+    text-align: left;
+    width: 50%;
+}
+
+/* S'assurer que les coins des en-têtes sont également arrondis */
+#profile th:first-child {
+    border-top-left-radius: 10px;
+}
+
+#profile th:last-child {
+    border-top-right-radius: 10px;
+}
+
+/* S'assurer que les coins des lignes de bas sont arrondis */
+#profile tr:last-child td:first-child {
+    border-bottom-left-radius: 10px;
+}
+
+#profile tr:last-child td:last-child {
+    border-bottom-right-radius: 10px;
+}

@@ -6,6 +6,8 @@ import java.util.List;
 
 public interface ArticleVenduDAO extends Dao<ArticleVendu> {
     List<ArticleVendu> findAll();
+
     ArticleVendu read(long id);
+
     void creer(ArticleVendu articleVendu);
 }
