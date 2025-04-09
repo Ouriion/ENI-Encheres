@@ -44,7 +44,11 @@
 
     </table>
     <div class="d-grid gap-2 col-3 mx-auto">
+<<<<<<< Updated upstream
         <a class="btn btn-primary" href="/" role="button" data-th-text="#{eni-encheres.profile.modifier-compte}"></a>
+=======
+        <a class="btn btn-primary" data-th-href="@{/modifyProfile(id=${utilisateurConnecte.noUtilisateur})}" data-th-text="#{eni-encheres.profile.modifier-compte}" role="button"></a>
+>>>>>>> Stashed changes
         <a class="btn btn-primary" data-th-href="@{/deleteUser(id=${utilisateurConnecte.noUtilisateur})}" data-th-text="#{eni-encheres.profile.supprimer-compte}" role="button"></a>
     </div>
 </main>

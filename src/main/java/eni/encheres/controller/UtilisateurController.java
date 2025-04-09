@@ -90,14 +90,32 @@ public class UtilisateurController {
         return "redirect:/";
     }
 
-    @GetMapping("/myProfile")
+    @GetMapping("/profile")
     String displayProfile(
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
+        if(utilisateurConnecte.getPseudo() == null) {
+            return "utilisateur/login";
+        }
         Utilisateur user = utilisateurService.getUserByPseudo(utilisateurConnecte.getPseudo());
         model.addAttribute("utilisateur", user);
         return "utilisateur/displayProfile";
+    }
+
+    @GetMapping("/modifyProfile/{id}")
+    public String editForm(@PathVariable Long id, Model model) {
+        Utilisateur utilisateur = utilisateurService.getUserById(id);
+        model.addAttribute("utilisateur", utilisateur);
+        model.addAttribute("mode", "edit");
+        return "utilisateur/register";
+    }
+
+    @PostMapping("/modifyProfile/{id}")
+    public String updateUtilisateur(@PathVariable Long id, @ModelAttribute("utilisateur") Utilisateur utilisateur) {
+        utilisateur.setNoUtilisateur(id); // Assure que l'ID reste le bon
+        utilisateurService.updateUtilisateur(utilisateur);
+        return "redirect:/profile";
     }
 
 }
