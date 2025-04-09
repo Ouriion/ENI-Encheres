@@ -111,14 +111,30 @@ public class UtilisateurController {
         Utilisateur utilisateur = utilisateurService.getUserById(id);
         model.addAttribute("utilisateur", utilisateur);
         model.addAttribute("mode", "edit");
-        return "utilisateur/register";
+        return "utilisateur/modifyProfile";
     }
 
-    @PostMapping("/modifyProfile/{id}")
-    public String updateUtilisateur(@PathVariable Long id, @ModelAttribute("utilisateur") Utilisateur utilisateur) {
-        utilisateur.setNoUtilisateur(id); // Assure que l'ID reste le bon
-        utilisateurService.updateUtilisateur(utilisateur);
-        return "redirect:/profile";
+    @PostMapping("/modifyProfile")
+    public String updateUser(
+            @ModelAttribute("utilisateur") Utilisateur utilisateur,
+            BindingResult bindingResult,
+            Model model
+    ) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("utilisateur", utilisateur);
+            return "/utilisateur/modifyProfile";
+        } else {
+            try {
+                utilisateurService.updateUser(utilisateur, utilisateur.getMotDePasse());
+                return "redirect:/profile";
+            } catch (BusinessException businessException) {
+                model.addAttribute("utilisateur", utilisateur);
+                businessException.getKeys().forEach(key -> {
+                    ObjectError objectError = new ObjectError("globalError", key);
+                    bindingResult.addError(objectError);
+                });
+                return "utilisateur/modifyProfile";
+            }
+        }
     }
-
 }
