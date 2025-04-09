@@ -1,6 +1,6 @@
 package eni.encheres.controller.converter;
 
-import eni.encheres.bll.articleVendu.ArticleVenduService;
+import eni.encheres.bll.articlevendu.ArticleVenduService;
 import org.springframework.core.convert.converter.Converter;
 import eni.encheres.bo.Categorie;
 import org.springframework.stereotype.Component;
