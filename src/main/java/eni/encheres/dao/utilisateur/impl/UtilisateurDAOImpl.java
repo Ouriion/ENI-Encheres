@@ -18,6 +18,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     private final static String SELECT_ALL_USERNAMES = "SELECT pseudo FROM UTILISATEURS";
     private final static String SELECT_ALL_EMAILS = "SELECT email FROM UTILISATEURS";
     private final static String INSERT_USER = "INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur)";
+    private final static String DELETE_USER_BY_ID = "DELETE FROM UTILISATEURS WHERE no_utilisateur=:idUtilisateur";
 
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -58,6 +59,13 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         params.addValue("administrateur", utilisateur.isAdministrateur());
 
         jdbcTemplate.update(INSERT_USER, params);
+    }
+
+    @Override
+    public void deleteUser(Long idUtilisateur) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("idUtilisateur", idUtilisateur);
+        this.jdbcTemplate.update(DELETE_USER_BY_ID, params);
     }
 
     static class UtilisateurRowMapper implements RowMapper<Utilisateur> {

@@ -13,10 +13,10 @@
             <a th:href="'/'" data-th-text="#{eni-encheres.navigation.encheres}"></a>
         </li>
         <li th:if="${#authorization.expression('isAuthenticated()')}">
-            <a th:href="'/'" data-th-text="#{eni-encheres.navigation.vendre}"></a>
+            <a th:href="'/creer-vente'" data-th-text="#{eni-encheres.navigation.vendre}"></a>
         </li>
         <li th:if="${#authorization.expression('isAuthenticated()')}">
-            <a th:href="'/'" data-th-text="#{eni-encheres.navigation.profil}"></a>
+            <a th:href="'/myProfile'" data-th-text="#{eni-encheres.navigation.profil}"></a>
         </li>
         <li th:if="${#authorization.expression('isAuthenticated()')}">
             <a th:href="'/logout'" data-th-text="#{eni-encheres.navigation.deconnexion}"></a>
