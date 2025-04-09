@@ -1,29 +1,28 @@
-package eni.encheres.bll.articlevendu.impl;
+package eni.encheres.bll.articleVendu.impl;
 
-import eni.encheres.bll.articlevendu.ArticleVenduService;
+import eni.encheres.bll.articleVendu.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
-import eni.encheres.bo.Categorie;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import eni.encheres.dao.categorie.CategorieDAO;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import eni.encheres.bo.Categorie;
 
 import java.util.List;
 
 @Service
 public class ArticleVenduServiceImpl implements ArticleVenduService {
 
-//    BusinessException businessException = new BusinessException();
+    private ArticleVenduDAO articleVenduDAO;
+    private CategorieDAO categorieDAO;
 
-    @Autowired
-    private ArticleVenduDAO articleVenduDao;
-
-    @Autowired
-    private CategorieDAO categorieDao;
+    public ArticleVenduServiceImpl(ArticleVenduDAO articleVenduDAO, CategorieDAO categorieDAO) {
+        this.articleVenduDAO = articleVenduDAO;
+        this.categorieDAO = categorieDAO;
+    }
 
     @Override
     public List<ArticleVendu> consulterArticles() {
-        return articleVenduDao.findAll();
+        return articleVenduDAO.findAll();
     }
 
     @Override
@@ -33,13 +32,20 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
 
     @Override
     public void creerArticleVendu(ArticleVendu articleVendu) {
-
+        articleVenduDAO.creer(articleVendu);
     }
 
     @Override
     public List<Categorie> consulterCategories() {
-        return categorieDao.findAll();
+        return categorieDAO.findAll();
     }
+
+    @Override
+    public Categorie consulterCategorieParId(int id) {
+        return categorieDAO.read(id);
+    }
+}
+
 
 //    @Override
 //    public ArticleVendu consulterArticleVenduParId(long id) {
@@ -66,4 +72,4 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
 //        return checkArticleVenduTitre(articleVendu.getTitre());
 //    }
 
-}
+

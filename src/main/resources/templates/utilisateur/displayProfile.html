@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{layouts/layout :: layout(pageContent=~{:: .main-content}, pageTitle=~{:: title})}"
+>
+<head>
+    <meta charset="UTF-8"><title data-th-text="Profil"></title>
+</head>
+<main class="main-content">
+    <h1 >Mon profil</h1>
+    <table id="profile">
+        <tr>
+            <th>Pseudo :</th>
+            <td data-th-text="${utilisateurConnecte.pseudo}"></td>
+
+        </tr>
+        <tr>
+            <th>Nom :</th>
+            <td data-th-text="${utilisateurConnecte.nom}"></td>
+        </tr>
+        <tr>
+            <th>Prénom :</th>
+            <td data-th-text="${utilisateurConnecte.prenom}"></td>
+        </tr>
+        <tr>
+            <th>Email :</th>
+            <td data-th-text="${utilisateurConnecte.email}"></td>
+        </tr>
+        <tr>
+            <th>Téléphone :</th>
+            <td data-th-text="${utilisateurConnecte.telephone}"></td>
+        </tr>
+        <tr>
+            <th>Rue :</th>
+            <td data-th-text="${utilisateurConnecte.rue}"></td>
+        </tr>
+        <tr>
+            <th>Code postal :</th>
+            <td data-th-text="${utilisateurConnecte.codePostal}"></td>
+        </tr>
+        <tr>
+            <th>Ville :</th>
+            <td data-th-text="${utilisateurConnecte.ville}"></td>
+        </tr>
+
+    </table>
+    <div class="d-grid gap-2 col-3 mx-auto">
+        <a class="btn btn-primary" href="/" role="button">Modifier mon compte</a>
+        <a class="btn btn-primary" data-th-href="@{/deleteUser(id=${utilisateurConnecte.noUtilisateur})}" data-th-text="#{eni-encheres.profile.supprimer-compte}" role="button"></a>
+    </div>
+</main>

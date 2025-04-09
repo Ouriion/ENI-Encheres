@@ -23,7 +23,7 @@ public class UtilisateurController {
 
     @GetMapping("/login")
     String displayLoginForm() {
-         return "login/login";
+         return "utilisateur/login";
     }
 
     @GetMapping("/loginSuccess")
@@ -53,9 +53,9 @@ public class UtilisateurController {
     }
 
     @GetMapping("/register")
-    String displayRegisterForm(Model model) {
+    String displayRegisterForm( Model model) {
         model.addAttribute("utilisateur", new Utilisateur());
-        return "login/register";
+        return "utilisateur/register";
     }
 
     @PostMapping("/register")
@@ -65,7 +65,7 @@ public class UtilisateurController {
             BindingResult result
     ) {
         if(result.hasErrors()) {
-            return "login/register";
+            return "utilisateur/register";
         } else {
             try {
                 utilisateur.setCredit(10);
@@ -77,7 +77,7 @@ public class UtilisateurController {
                     ObjectError objectError = new ObjectError("globalError", key);
                     result.addError(objectError);
                 });
-                return "login/register";
+                return "utilisateur/register";
             }
         }
     }
@@ -88,6 +88,16 @@ public class UtilisateurController {
     ) {
         utilisateurService.deleteUser(idUtilisateur);
         return "redirect:/";
+    }
+
+    @GetMapping("/myProfile")
+    String displayProfile(
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            Model model
+    ) {
+        Utilisateur user = utilisateurService.getUser(utilisateurConnecte.getPseudo());
+        model.addAttribute("utilisateur", user);
+        return "utilisateur/displayProfile";
     }
 
 }

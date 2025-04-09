@@ -3,13 +3,14 @@ package eni.encheres.dao.articlevendu.impl;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
 import eni.encheres.bo.Utilisateur;
-import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
-
+import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
@@ -27,22 +28,41 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
                 "INNER JOIN GENRE G ON F.ID_GENRE=G.ID " +
                 "INNER JOIN PARTICIPANT R ON R.ID = F.ID_REALISATEUR " +
             "WHERE F.ID = ?";
-    private static final String INSERT_FILM =
-            "INSERT INTO FILM (titre, annee, duree, synopsis, id_realisateur, id_genre) " +
-                "VALUES (:titre, :annee, :duree, :synopsis, :id_realisateur, :id_genre);";
-    private static final String SELECT_TITRE_BY_ID =
-            "SELECT titre FROM FILM WHERE id = ?";
-    private static final String DELETE_FILM =
-            "DELETE FROM FILM WHERE id = :id_articleVendu";
+
+    private final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, " +
+            "date_debut_encheres, date_fin_encheres, prix_initial, prix_vente,  no_utilisateur, no_categorie) "
+            + " VALUES (:nomArticle, :description, :dateDebutEncheres, :dateFinEncheres, :miseAPrix, " +
+            ":prixVente, :noUtilisateur,:noCategorie)";
+
 
     @Autowired
-    JdbcTemplate jdbcTemplate;
-    @Autowired
-    NamedParameterJdbcTemplate namedParameterJdbcTemplate;
+    NamedParameterJdbcTemplate jdbcTemplate;
 
     @Override
     public ArticleVendu read(long id) {
         return null;
+    }
+
+    @Override
+    public void creer(ArticleVendu articleVendu) {
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("nomArticle", articleVendu.getNomArticle());
+        namedParameters.addValue("description", articleVendu.getDescription());
+        namedParameters.addValue("dateDebutEncheres", articleVendu.getDateDebutEncheres());
+        namedParameters.addValue("dateFinEncheres", articleVendu.getDateFinEncheres());
+        namedParameters.addValue("miseAPrix", articleVendu.getMiseAPrix());
+        namedParameters.addValue("prixVente", articleVendu.getPrixVente());
+        namedParameters.addValue("noUtilisateur", articleVendu.getUtilisateur().getNoUtilisateur());
+        namedParameters.addValue("noCategorie", articleVendu.getCategorie().getNoCategorie());
+
+        jdbcTemplate.update(INSERT, namedParameters, keyHolder);
+
+        if (keyHolder != null && keyHolder.getKey() != null) {
+            // Mise à jour de l'identifiant du film auto-généré par la base
+            articleVendu.setNoArticle(keyHolder.getKey().longValue());
+        }
     }
 
     @Override
@@ -87,6 +107,3 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         }
     }
 }
-
-
-

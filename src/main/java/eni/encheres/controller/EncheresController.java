@@ -1,6 +1,6 @@
 package eni.encheres.controller;
 
-import eni.encheres.bll.articlevendu.ArticleVenduService;
+import eni.encheres.bll.articleVendu.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
 import org.springframework.beans.factory.annotation.Autowired;
