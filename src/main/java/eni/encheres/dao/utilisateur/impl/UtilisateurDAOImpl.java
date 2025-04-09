@@ -20,9 +20,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     private final static String SELECT_ALL_EMAILS = "SELECT email FROM UTILISATEURS";
     private final static String INSERT_USER = "INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur)";
     private final static String DELETE_USER_BY_ID = "DELETE FROM UTILISATEURS WHERE no_utilisateur=:idUtilisateur";
-    private final static String UPDATE_USER = "UPDATE UTILISATEURS SET (credit = :credit) WHERE no_utilisateur = :no_utilisateur";
-
-
+    private final static String UPDATE_USER = "UPDATE UTILISATEURS SET pseudo = :pseudo, nom = :nom, prenom = :prenom, email = :email, telephone = :telephone, rue = :rue, code_postal = :code_postal, ville = :ville, mot_de_passe = :mot_de_passe, credit = :credit, administrateur = :administrateur)";
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
     public UtilisateurDAOImpl(NamedParameterJdbcTemplate jdbcTemplate) {
@@ -69,6 +67,22 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         params.addValue("administrateur", utilisateur.isAdministrateur());
 
         jdbcTemplate.update(INSERT_USER, params);
+    }
+
+    @Override
+    public void updateUser(Utilisateur utilisateur) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("pseudo", utilisateur.getPseudo());
+        params.addValue("nom", utilisateur.getNom());
+        params.addValue("prenom", utilisateur.getPrenom());
+        params.addValue("email", utilisateur.getEmail());
+        params.addValue("telephone", utilisateur.getTelephone());
+        params.addValue("rue", utilisateur.getRue());
+        params.addValue("code_postal", utilisateur.getCodePostal());
+        params.addValue("ville", utilisateur.getVille());
+        params.addValue("credit", utilisateur.getCredit());
+        params.addValue("administrateur", utilisateur.isAdministrateur());
+        jdbcTemplate.update(UPDATE_USER, params);
     }
 
     @Override

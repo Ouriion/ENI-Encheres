@@ -10,4 +10,5 @@ public interface UtilisateurService {
     void createUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException;
     void updateUserCredit(Utilisateur utilisateur, float nouveauCredit);
     void deleteUser(Long idUtilisateur);
+    void updateUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException;
 }

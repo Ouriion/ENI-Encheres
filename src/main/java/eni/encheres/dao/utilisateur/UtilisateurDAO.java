@@ -12,5 +12,6 @@ public interface UtilisateurDAO {
     List<String> getAllEmails();
     void insertUser(Utilisateur utilisateur);
     void updateUserCredit(Utilisateur utilisateur);
+    void updateUser(Utilisateur utilisateur);
     void deleteUser(Long idUtilisateur);
 }

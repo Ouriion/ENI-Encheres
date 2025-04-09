@@ -35,14 +35,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
-<<<<<<< Updated upstream
     public void createUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException {
-=======
-    public Utilisateur getUserById(long id) { return utilisateurDAO.findUserById(id); }
-
-    @Override
-    public void createUtilisateur(Utilisateur utilisateur, String confirmationMdp) throws BusinessException {
->>>>>>> Stashed changes
         BusinessException businessException = new BusinessException();
         boolean isValid = true;
 
@@ -54,6 +47,24 @@ public class UtilisateurServiceImpl implements UtilisateurService {
             PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
             utilisateur.setMotDePasse(encoder.encode(utilisateur.getMotDePasse()));
             utilisateurDAO.insertUser(utilisateur);
+        } else {
+            throw businessException;
+        }
+    }
+
+    @Override
+    public void updateUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException {
+        BusinessException businessException = new BusinessException();
+        boolean isValid = true;
+
+        isValid &= checkUsername(utilisateur.getPseudo(), businessException);
+        isValid &= checkEmail(utilisateur.getEmail(), businessException);
+        isValid &= checkPassword(utilisateur.getMotDePasse(), confirmationMdp, businessException);
+
+        if(isValid) {
+            PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+            utilisateur.setMotDePasse(encoder.encode(utilisateur.getMotDePasse()));
+            utilisateurDAO.updateUser(utilisateur);
         } else {
             throw businessException;
         }
