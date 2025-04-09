@@ -30,7 +30,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
-    public void createUtilisateur(Utilisateur utilisateur, String confirmationMdp) throws BusinessException {
+    public void createUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException {
         BusinessException businessException = new BusinessException();
         boolean isValid = true;
 
@@ -45,6 +45,11 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         } else {
             throw businessException;
         }
+    }
+
+    @Override
+    public void deleteUser(Long idUtilisateur) {
+        utilisateurDAO.deleteUser(idUtilisateur);
     }
 
     private boolean checkUsername(String pseudo, BusinessException businessException) {
