@@ -2,7 +2,7 @@ package eni.encheres.bll.articleVendu.impl;
 
 import eni.encheres.bll.articleVendu.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
-import eni.encheres.dao.articleVendu.ArticleVenduDAO;
+import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import eni.encheres.dao.categorie.CategorieDAO;
 import org.springframework.stereotype.Service;
 import eni.encheres.bo.Categorie;

@@ -1,4 +1,4 @@
-package eni.encheres.dao.articleVendu.impl;
+package eni.encheres.dao.articlevendu.impl;
 
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
@@ -10,7 +10,7 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
-import eni.encheres.dao.articleVendu.ArticleVenduDAO;
+import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

@@ -1,4 +1,4 @@
-package eni.encheres.dao.articleVendu;
+package eni.encheres.dao.articlevendu;
 
 import eni.encheres.bo.ArticleVendu;
 
