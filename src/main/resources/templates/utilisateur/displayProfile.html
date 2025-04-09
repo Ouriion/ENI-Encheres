@@ -46,7 +46,7 @@
         </tr>
     </table>
     <div th:if="${#authorization.expression('isAuthenticated()') && utilisateurConnecte.getPseudo() != null && user == null}" class="d-grid gap-2 col-3 mx-auto">
-        <a class="btn btn-secondary" href="/" role="button" data-th-text="#{eni-encheres.profile.modifier-compte}"></a>
+        <a class="btn btn-secondary" data-th-href="@{/modifyProfile(id=${utilisateurConnecte.noUtilisateur})}" role="button" data-th-text="#{eni-encheres.profile.modifier-compte}"></a>
         <a class="btn btn-danger" data-th-href="@{/deleteUser(id=${utilisateurConnecte.noUtilisateur})}" data-th-text="#{eni-encheres.profile.supprimer-compte}" role="button"></a>
     </div>
 
@@ -78,5 +78,4 @@
             </div>
         </div>
     </div>
-
 </main>
