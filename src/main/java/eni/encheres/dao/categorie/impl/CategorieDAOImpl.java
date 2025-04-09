@@ -19,7 +19,7 @@ public class CategorieDAOImpl implements CategorieDAO {
     private NamedParameterJdbcTemplate jdbcTemplate;
 
     @Override
-    public Categorie read(int no_categorie) {
+    public Categorie read(long no_categorie) {
         MapSqlParameterSource namedParameters = new MapSqlParameterSource();
         namedParameters.addValue("no_categorie", no_categorie);
         return jdbcTemplate.queryForObject(FIND_BY_ID, namedParameters,
