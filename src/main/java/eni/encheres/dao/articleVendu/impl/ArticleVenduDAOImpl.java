@@ -55,8 +55,8 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         namedParameters.addValue("dateFinEncheres", articleVendu.getDateFinEncheres());
         namedParameters.addValue("miseAPrix", articleVendu.getMiseAPrix());
         namedParameters.addValue("prixVente", articleVendu.getPrixVente());
-        namedParameters.addValue("noUtilisateur", articleVendu.getUtilisateur());
-        namedParameters.addValue("noCategorie", articleVendu.getCategorie());
+        namedParameters.addValue("noUtilisateur", articleVendu.getUtilisateur().getNoUtilisateur());
+        namedParameters.addValue("noCategorie", articleVendu.getCategorie().getNoCategorie());
 
         jdbcTemplate.update(INSERT, namedParameters, keyHolder);
 

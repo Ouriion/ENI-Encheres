@@ -6,30 +6,37 @@
 >
 <title>ENI</title>
 <main>
-    <form xmlns:th="http://www.thymeleaf.org" method="post" data-th-object="${articleVendu}" class="container mt-4">
+    <form xmlns:th="http://www.thymeleaf.org"
+          method="post" data-th-object="${articleVendu}"
+          th:action="@{/creer-vente}"
+          class="container mt-4">
         <h1 class="mb-4" data-th-text="'Nouvelle vente'"></h1>
 
         <div class="mb-3">
             <label for="inputNom" class="form-label" data-th-text="Article"></label>
-            <input type="text" id="inputNom" class="form-control" data-th-value="*{nomArticle}"/>
+            <input type="text" id="inputNom" class="form-control" th:field="*{nomArticle}"/>
         </div>
 
         <div class="mb-3">
             <label for="inputDescription" class="form-label" data-th-text="'Description'"></label>
-            <textarea id="inputDescription" class="form-control" data-th-value="*{description}" rows="3" maxlength="250"></textarea>
+            <textarea id="inputDescription" class="form-control" th:field="*{description}" rows="3" maxlength="250"></textarea>
         </div>
 
         <div class="mb-3">
             <label for="inputCategorie" class="form-label" data-th-text="'Catégorie'"></label>
-            <select id="inputCategorie" class="form-select">
-                <option th:each="categorie : ${categoriesEnSession}" th:text="${categorie.libelle}"></option>
+            <select id="inputCategorie" class="form-select" th:field="*{categorie}">
+                <option th:each="categorie : ${categoriesEnSession}"
+                        th:text="${categorie.libelle}"
+                        th:value="${categorie.noCategorie}">
+                </option>
             </select>
+
         </div>
 
-        <div class="mb-3">
-            <label for="inputPhoto" class="form-label" data-th-text="'Photo de l\'article'"></label>
-            <input id="inputPhoto" type="file" class="form-control"/>
-        </div>
+<!--        <div class="mb-3">-->
+<!--            <label for="inputPhoto" class="form-label" data-th-text="'Photo de l\'article'"></label>-->
+<!--            <input id="inputPhoto" type="file" class="form-control"/>-->
+<!--        </div>-->
 
         <div class="mb-3">
             <label for="inputPrix" class="form-label" data-th-text="'Mise à prix'"></label>

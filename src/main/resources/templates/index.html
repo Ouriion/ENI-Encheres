@@ -17,7 +17,7 @@
                     <ul class="card-text">
                         <li>Prix : <span th:text="${article.getMiseAPrix()}"></span></li>
                         <li>Fin de l'enchère : <span th:text="${article.getDateFinEncheres()}"></span></li>
-                        <li>Vendeur : <span th:text="${article.getVendeur().getPseudo()}"></span></li>
+                        <li>Vendeur : <span th:text="${article.getUtilisateur().getPseudo()}"></span></li>
                     </ul>
                     <a href="#" class="btn btn-primary">Enchérir</a>
                 </div>

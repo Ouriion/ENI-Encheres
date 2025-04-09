@@ -40,7 +40,11 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         return categorieDAO.findAll();
     }
 
+    @Override
+    public Categorie consulterCategorieParId(int id) {
+        return categorieDAO.read(id);
     }
+}
 
 
 //    @Override
