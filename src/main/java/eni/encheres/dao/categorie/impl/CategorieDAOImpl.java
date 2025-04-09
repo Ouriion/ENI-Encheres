@@ -12,6 +12,7 @@ import java.util.List;
 
 @Repository
 public class CategorieDAOImpl implements CategorieDAO {
+
     private final String FIND_BY_ID = "SELECT no_categorie, libelle FROM CATEGORIES WHERE no_categorie = :no_categorie";
     private final String FIND_ALL = "SELECT no_categorie, libelle FROM CATEGORIES";
 
