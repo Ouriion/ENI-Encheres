@@ -56,7 +56,7 @@ public class UtilisateurController {
     }
 
     @GetMapping("/register")
-    String displayRegisterForm(Model model) {
+    String displayRegisterForm( Model model) {
         model.addAttribute("utilisateur", new Utilisateur());
         return "utilisateur/register";
     }
@@ -83,6 +83,16 @@ public class UtilisateurController {
                 return "utilisateur/register";
             }
         }
+    }
+
+    @GetMapping("/myProfile")
+    String displayProfile(
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            Model model
+    ) {
+        Utilisateur user = utilisateurService.getUser(utilisateurConnecte.getPseudo());
+        model.addAttribute("utilisateur", user);
+        return "utilisateur/displayProfile";
     }
 
 }
