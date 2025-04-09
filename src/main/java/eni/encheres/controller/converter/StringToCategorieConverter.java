@@ -1,6 +1,6 @@
 package eni.encheres.controller.converter;
 
-import eni.encheres.bll.articlevendu.ArticleVenduService;
+import eni.encheres.bll.categorie.CategorieService;
 import org.springframework.core.convert.converter.Converter;
 import eni.encheres.bo.Categorie;
 import org.springframework.stereotype.Component;
@@ -8,9 +8,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class StringToCategorieConverter implements Converter<String, Categorie> {
     // Injection des services
-    private ArticleVenduService service;
+    private CategorieService service;
 
-    public StringToCategorieConverter(ArticleVenduService service) {
+    public StringToCategorieConverter(CategorieService service) {
         System.out.println("StringToCoursConverter - setCoursService");
         this.service = service;
     }

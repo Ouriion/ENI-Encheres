@@ -18,7 +18,4 @@ public interface ArticleVenduService {
     ArticleVendu consulterArticleVenduParId(long id);
 
     void creerArticleVendu(ArticleVendu articleVendu);
-
-    List<Categorie> consulterCategorie();
-    Categorie consulterCategorieParId(int id);
 }

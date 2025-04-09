@@ -99,7 +99,7 @@
                             </li>
                             <li data-th-text="#{eni-encheres.accueil.vendeur} + ' ' + ${article.getUtilisateur().getPseudo()}"></li>
                         </ul>
-                        <a href="#" th:class="${(today.isAfter(article.getDateFinEncheres())) ? 'btn btn-success' : 'btn btn-primary'}" th:text="${(today.isAfter(article.getDateFinEncheres())) ? 'Accéder au retrait' : #{eni-encheres.accueil.bouton-encherir}}"></a>
+                        <a href="#" th:class="${(today.isAfter(article.getDateFinEncheres())) ? 'btn btn-success' : 'btn btn-primary'}" th:text="${(today.isAfter(article.getDateFinEncheres())) ? 'Accéder au retrait' : 'Enchérir'}"></a>
                     </div>
                 </div>
             </div>

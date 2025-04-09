@@ -14,41 +14,39 @@ import java.util.List;
 public class ArticleVenduServiceImpl implements ArticleVenduService {
 
     private ArticleVenduDAO articleVenduDAO;
-    private CategorieDAO categorieDAO;
 
-    public ArticleVenduServiceImpl(ArticleVenduDAO articleVenduDAO, CategorieDAO categorieDAO) {
+    public ArticleVenduServiceImpl(ArticleVenduDAO articleVenduDAO) {
         this.articleVenduDAO = articleVenduDAO;
-        this.categorieDAO = categorieDAO;
     }
 
     @Override
     public List<ArticleVendu> consulterArticles() {
-        return articleVenduDao.findAll();
+        return articleVenduDAO.findAll();
     }
 
     @Override
     public List<ArticleVendu> consulterArticlesParEnchereur(long enchereurId) {
-        return articleVenduDao.getArticleVenduByEnchereur(enchereurId);
+        return articleVenduDAO.getArticleVenduByEnchereur(enchereurId);
     }
 
     @Override
     public List<ArticleVendu> consulterArticlesParEnchereurRemportee(long enchereurId) {
-        return articleVenduDao.getArticleVenduRemporteByEnchereur(enchereurId);
+        return articleVenduDAO.getArticleVenduRemporteByEnchereur(enchereurId);
     }
 
     @Override
     public List<ArticleVendu> consulterArticlesParVendeurEnCours(long vendeurId) {
-        return articleVenduDao.getArticleVenduByVendeurEnCours(vendeurId);
+        return articleVenduDAO.getArticleVenduByVendeurEnCours(vendeurId);
     }
 
     @Override
     public List<ArticleVendu> consulterArticlesParVendeurNonDebutees(long vendeurId) {
-        return articleVenduDao.getArticleVenduByVendeurNonDebutees(vendeurId);
+        return articleVenduDAO.getArticleVenduByVendeurNonDebutees(vendeurId);
     }
 
     @Override
     public List<ArticleVendu> consulterArticlesParVendeurTerminee(long vendeurId) {
-        return articleVenduDao.getArticleVenduByVendeurTerminees(vendeurId);
+        return articleVenduDAO.getArticleVenduByVendeurTerminees(vendeurId);
     }
 
     @Override
@@ -59,16 +57,6 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     @Override
     public void creerArticleVendu(ArticleVendu articleVendu) {
         articleVenduDAO.creer(articleVendu);
-    }
-
-    @Override
-    public List<Categorie> consulterCategories() {
-        return categorieDAO.findAll();
-    }
-
-    @Override
-    public Categorie consulterCategorieParId(int id) {
-        return categorieDAO.read(id);
     }
 
 }

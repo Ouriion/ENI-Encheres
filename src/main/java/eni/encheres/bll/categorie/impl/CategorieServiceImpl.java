@@ -12,10 +12,15 @@ import java.util.List;
 public class CategorieServiceImpl implements CategorieService {
 
     @Autowired
-    private CategorieDAO categorieDao;
+    private CategorieDAO categorieDAO;
 
     @Override
     public List<Categorie> consulterCategories() {
-        return categorieDao.findAll();
+        return categorieDAO.findAll();
+    }
+
+    @Override
+    public Categorie consulterCategorieParId(int id) {
+        return categorieDAO.read(id);
     }
 }

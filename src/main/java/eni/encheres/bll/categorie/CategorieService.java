@@ -6,4 +6,5 @@ import java.util.List;
 
 public interface CategorieService {
     List<Categorie> consulterCategories();
+    Categorie consulterCategorieParId(int id);
 }
