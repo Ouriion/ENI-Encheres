@@ -1,29 +1,29 @@
 <!-- header.html -->
 <head><title></title></head>
 <header th:fragment="header">
-    <nav>
-        <div id="title">
-            <a
-                    th:href="'/'">
-                <h1 data-th-text="#{eni-encheres.navigation.title}"></h1>
-            </a>
-        </div>
-        <ul>
-            <li th:if="${#authorization.expression('isAuthenticated()')}">
-                <a th:href="'/'" data-th-text="#{eni-encheres.navigation.encheres}"></a>
-            </li>
-            <li th:if="${#authorization.expression('isAuthenticated()')}">
-                <a th:href="'/creer-vente'" data-th-text="#{eni-encheres.navigation.vendre}"></a>
-            </li>
-            <li th:if="${#authorization.expression('isAuthenticated()')}">
-                <a th:href="'/'" data-th-text="#{eni-encheres.navigation.profil}"></a>
-            </li>
-            <li th:if="${#authorization.expression('isAuthenticated()')}">
-                <a th:href="'/logout'" data-th-text="#{eni-encheres.navigation.deconnexion}"></a>
-            </li>
-            <li th:if="${!#authorization.expression('isAuthenticated()')}">
-                <a th:href="'/login'" data-th-text="#{eni-encheres.navigation.connexion-inscription}"></a>
-            </li>
-        </ul>
-    </nav>
+<nav>
+    <div id="title">
+        <a
+            th:href="'/'">
+            <h1 data-th-text="#{eni-encheres.navigation.title}"></h1>
+        </a>
+    </div>
+    <ul>
+        <li th:if="${#authorization.expression('isAuthenticated()')}">
+            <a th:href="'/'" data-th-text="#{eni-encheres.navigation.encheres}"></a>
+        </li>
+        <li th:if="${#authorization.expression('isAuthenticated()')}">
+            <a th:href="'/creer-vente'" data-th-text="#{eni-encheres.navigation.vendre}"></a>
+        </li>
+        <li th:if="${#authorization.expression('isAuthenticated()')}">
+            <a th:href="'/'" data-th-text="#{eni-encheres.navigation.profil}"></a>
+        </li>
+        <li th:if="${#authorization.expression('isAuthenticated()')}">
+            <a th:href="'/logout'" data-th-text="#{eni-encheres.navigation.deconnexion}"></a>
+        </li>
+        <li th:if="${!#authorization.expression('isAuthenticated()')}">
+            <a th:href="'/login'" data-th-text="#{eni-encheres.navigation.connexion-inscription}"></a>
+        </li>
+    </ul>
+</nav>
 </header>

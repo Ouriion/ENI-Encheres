@@ -11,7 +11,6 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
-
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
@@ -71,7 +70,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         return this.jdbcTemplate.query(SELECT_ALL, new ArticleVenduRowMapper());
     }
 
-    static class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
+    class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
         @Override
         public ArticleVendu mapRow(ResultSet rs, int rowNum) throws SQLException {
             ArticleVendu articleVendu = new ArticleVendu();
@@ -108,5 +107,3 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         }
     }
 }
-
-
