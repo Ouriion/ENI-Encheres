@@ -12,8 +12,9 @@ import java.util.List;
 
 @Service
 public class ArticleVenduServiceImpl implements ArticleVenduService {
-
+  
     private ArticleVenduDAO articleVenduDAO;
+
 
     public ArticleVenduServiceImpl(ArticleVenduDAO articleVenduDAO) {
         this.articleVenduDAO = articleVenduDAO;
@@ -39,7 +40,10 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         return articleVenduDAO.getArticleVenduByVendeurEnCours(vendeurId);
     }
 
-    @Override
+    public void updatePrixVente(ArticleVendu articleVendu) {
+        articleVenduDAO.updatePrixVente(articleVendu);
+    }
+
     public List<ArticleVendu> consulterArticlesParVendeurNonDebutees(long vendeurId) {
         return articleVenduDAO.getArticleVenduByVendeurNonDebutees(vendeurId);
     }
@@ -58,6 +62,5 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     public void creerArticleVendu(ArticleVendu articleVendu) {
         articleVenduDAO.creer(articleVendu);
     }
-
 }
 

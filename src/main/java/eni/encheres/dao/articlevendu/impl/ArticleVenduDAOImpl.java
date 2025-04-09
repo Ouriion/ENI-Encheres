@@ -20,9 +20,9 @@ import java.util.List;
 
 @Repository
 public class ArticleVenduDAOImpl implements ArticleVenduDAO {
-    private static final String SELECTED = "A.no_article, nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, C.no_categorie, C.libelle, U.no_utilisateur, pseudo, nom, prenom, email, telephone, rue, code_postal, ville, U.credit, administrateur";
+
     private static final String SELECT_ALL =
-            "SELECT " + SELECTED + " " +
+            "SELECT * " +
                     "FROM ARTICLES_VENDUS A " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie " +
@@ -67,23 +67,26 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie  " +
                 "WHERE A.no_utilisateur = ? AND " +
                 "date_debut_encheres > CAST(GETDATE() AS DATE);";
-  
+
     private static final String SELECT_BY_ID =
             "SELECT f.id, f.titre, f.annee,f.duree,f.synopsis, id_genre, id_realisateur, r.prenom, r.nom, g.titre as genre " +
-            "FROM FILM F " +
-                "INNER JOIN GENRE G ON F.ID_GENRE=G.ID " +
-                "INNER JOIN PARTICIPANT R ON R.ID = F.ID_REALISATEUR " +
-            "WHERE F.ID = ?";
-
-    private final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, " +
+                    "FROM FILM F " +
+                    "INNER JOIN GENRE G ON F.ID_GENRE=G.ID " +
+                    "INNER JOIN PARTICIPANT R ON R.ID = F.ID_REALISATEUR " +
+                    "WHERE F.ID = ?";
+    private static final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, " +
             "date_debut_encheres, date_fin_encheres, prix_initial, prix_vente,  no_utilisateur, no_categorie) "
             + " VALUES (:nomArticle, :description, :dateDebutEncheres, :dateFinEncheres, :miseAPrix, " +
             ":prixVente, :noUtilisateur,:noCategorie)";
 
-    @Autowired
-    JdbcTemplate jdbcTemplate;
-    @Autowired
-    NamedParameterJdbcTemplate namedParameterJdbcTemplate;
+    private static final String UPDATE_PRICE = "UPDATE ARTICLES_VENDUS SET prix_vente = :prix_vente WHERE no_article = :no_article";
+
+
+    private final NamedParameterJdbcTemplate jdbcTemplate;
+
+    public ArticleVenduDAOImpl(NamedParameterJdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
 
     @Override
     public ArticleVendu read(long id) {
@@ -136,48 +139,62 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
 
         jdbcTemplate.update(INSERT, namedParameters, keyHolder);
 
-        if (keyHolder != null && keyHolder.getKey() != null) {
+        if (keyHolder.getKey() != null) {
             // Mise à jour de l'identifiant du film auto-généré par la base
             articleVendu.setNoArticle(keyHolder.getKey().longValue());
         }
     }
   
-}
-
-class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
     @Override
-    public ArticleVendu mapRow(ResultSet rs, int rowNum) throws SQLException {
-        ArticleVendu articleVendu = new ArticleVendu();
-        articleVendu.setNoArticle(rs.getInt("no_article"));
-        articleVendu.setNomArticle(rs.getString("nom_article"));
-        articleVendu.setDescription(rs.getString("description"));
-        articleVendu.setDateDebutEncheres(rs.getDate(4).toLocalDate());
-        articleVendu.setDateFinEncheres(rs.getDate(5).toLocalDate());
-        articleVendu.setMiseAPrix(rs.getInt("prix_initial"));
-        articleVendu.setPrixVente(rs.getInt("prix_vente"));
-
-        Utilisateur utilisateur = new Utilisateur();
-        utilisateur.setNoUtilisateur(rs.getInt("no_utilisateur"));
-        utilisateur.setNom(rs.getString("nom"));
-        utilisateur.setPrenom(rs.getString("prenom"));
-        utilisateur.setPseudo(rs.getString("pseudo"));
-        utilisateur.setEmail(rs.getString("email"));
-        utilisateur.setTelephone(rs.getString("telephone"));
-        utilisateur.setRue(rs.getString("rue"));
-        utilisateur.setCodePostal(rs.getString("code_postal"));
-        utilisateur.setVille(rs.getString("ville"));
-        utilisateur.setAdministrateur(rs.getBoolean("administrateur"));
-        utilisateur.setCredit(rs.getInt("credit"));
-
-        articleVendu.setUtilisateur(utilisateur);
-
-        Categorie categorie = new Categorie();
-        categorie.setNoCategorie(rs.getInt("no_categorie"));
-        categorie.setLibelle(rs.getString("libelle"));
-
-        articleVendu.setCategorie(categorie);
-
-        return articleVendu;
+   public void updatePrixVente(ArticleVendu articleVendu) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("prix_vente", articleVendu.getPrixVente());
+        params.addValue("no_article", articleVendu.getNoArticle());
+        this.jdbcTemplate.update(UPDATE_PRICE, params);
     }
+  
+      @Override
+    public List<ArticleVendu> findAll() {
+        return this.jdbcTemplate.query(SELECT_ALL, new ArticleVenduRowMapper());
+    }
+  
+  static class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
+        @Override
+        public ArticleVendu mapRow(ResultSet rs, int rowNum) throws SQLException {
+            ArticleVendu articleVendu = new ArticleVendu();
+            articleVendu.setNoArticle(rs.getInt("no_article"));
+            articleVendu.setNomArticle(rs.getString("nom_article"));
+            articleVendu.setDescription(rs.getString("description"));
+            articleVendu.setDateDebutEncheres(rs.getDate(4).toLocalDate());
+            articleVendu.setDateFinEncheres(rs.getDate(5).toLocalDate());
+            articleVendu.setMiseAPrix(rs.getInt("prix_initial"));
+            articleVendu.setPrixVente(rs.getInt("prix_vente"));
+
+            Utilisateur utilisateur = new Utilisateur();
+            utilisateur.setNoUtilisateur(rs.getInt("no_utilisateur"));
+            utilisateur.setNom(rs.getString("nom"));
+            utilisateur.setPrenom(rs.getString("prenom"));
+            utilisateur.setPseudo(rs.getString("pseudo"));
+            utilisateur.setEmail(rs.getString("email"));
+            utilisateur.setTelephone(rs.getString("telephone"));
+            utilisateur.setRue(rs.getString("rue"));
+            utilisateur.setCodePostal(rs.getString("code_postal"));
+            utilisateur.setVille(rs.getString("ville"));
+            utilisateur.setAdministrateur(rs.getBoolean("administrateur"));
+            utilisateur.setCredit(rs.getInt("credit"));
+
+            articleVendu.setUtilisateur(utilisateur);
+
+            Categorie categorie = new Categorie();
+            categorie.setNoCategorie(rs.getInt("no_categorie"));
+            categorie.setLibelle(rs.getString("libelle"));
+
+            articleVendu.setCategorie(categorie);
+
+            return articleVendu;
+        }
+    }
+  
 }
+    
 

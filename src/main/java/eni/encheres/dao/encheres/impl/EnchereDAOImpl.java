@@ -1,0 +1,67 @@
+package eni.encheres.dao.encheres.impl;
+
+import eni.encheres.bo.Enchere;
+import eni.encheres.bo.Utilisateur;
+import eni.encheres.dao.encheres.EnchereDAO;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+@Repository
+public class EnchereDAOImpl implements EnchereDAO {
+
+    private static final String INSERT_ENCHERE = "INSERT INTO ENCHERES (no_utilisateur, no_article, date_enchere, montant_enchere) VALUES (:no_utilisateur, :no_article, :date_enchere, :montant_enchere);";
+    private static final String GET_HIGHER_MONTANTENCHERE_BY_NOARTICLE =
+            "SELECT MAX(montant_enchere), E.no_utilisateur FROM ENCHERES AS E INNER JOIN UTILISATEURS AS U ON E.no_utilisateur = U.no_utilisateur" +
+            "WHERE no_article = :no_article";
+
+    private final NamedParameterJdbcTemplate jdbcTemplate;
+
+    public EnchereDAOImpl(NamedParameterJdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    @Override
+    public void insertEnchere(Enchere enchere) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("no_utilisateur", enchere.getUtilisateur().getNoUtilisateur());
+        params.addValue("no_article", enchere.getArticleVendu().getNoArticle());
+        params.addValue("date_enchere", enchere.getDateEnchere());
+        params.addValue("montant_enchere", enchere.getMontantEnchere());
+
+        this.jdbcTemplate.update(INSERT_ENCHERE, params);
+    }
+
+    @Override
+    public Enchere getHigherPriceByNoArticle(Long noArticle) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("no_article", noArticle);
+        try {
+            return this.jdbcTemplate.queryForObject(GET_HIGHER_MONTANTENCHERE_BY_NOARTICLE, params, new MontantEtUtilisateurRowMapper());
+        } catch (DataAccessException e) {
+            return null;
+        }
+    }
+
+    static class MontantEtUtilisateurRowMapper implements RowMapper<Enchere> {
+            @Override
+            public Enchere mapRow(ResultSet rs, int rowNum) throws SQLException {
+                Enchere enchere = new Enchere();
+                Utilisateur utilisateur = new Utilisateur();
+                utilisateur.setNoUtilisateur(rs.getLong(2));
+                enchere.setMontantEnchere(rs.getFloat(1));  // Premier champ, MAX(montant_enchere)
+                enchere.setUtilisateur(utilisateur);   // Deuxième champ, no_utilisateur
+                return enchere;
+            }
+
+    }
+
+}
+
+
+

@@ -5,12 +5,14 @@ import eni.encheres.dao.Dao;
 import java.util.List;
 
 public interface ArticleVenduDAO extends Dao<ArticleVendu> {
+    List<ArticleVendu> findAll();
+    ArticleVendu read(long id);
+    void creer(ArticleVendu articleVendu);
+    void updatePrixVente(ArticleVendu articleVendu);
     List<ArticleVendu> getArticleVenduByEnchereur(long enchereur);
     List<ArticleVendu> getArticleVenduRemporteByEnchereur(long enchereur);
     List<ArticleVendu> getArticleVenduByVendeurEnCours(long vendeur);
     List<ArticleVendu> getArticleVenduByVendeurNonDebutees(long vendeur);
     List<ArticleVendu> getArticleVenduByVendeurTerminees(long vendeur);
-
     void creer(ArticleVendu articleVendu);
-
 }

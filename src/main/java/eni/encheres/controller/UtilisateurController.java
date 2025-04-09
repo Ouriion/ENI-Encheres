@@ -33,7 +33,7 @@ public class UtilisateurController {
     ) {
         String pseudo = principal.getName();
 
-        Utilisateur user = utilisateurService.getUser(pseudo);
+        Utilisateur user = utilisateurService.getUserByPseudo(pseudo);
 
         utilisateurConnecte.setNoUtilisateur(user.getNoUtilisateur());
         utilisateurConnecte.setPseudo(user.getPseudo());
@@ -95,7 +95,7 @@ public class UtilisateurController {
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
-        Utilisateur user = utilisateurService.getUser(utilisateurConnecte.getPseudo());
+        Utilisateur user = utilisateurService.getUserByPseudo(utilisateurConnecte.getPseudo());
         model.addAttribute("utilisateur", user);
         return "utilisateur/displayProfile";
     }
