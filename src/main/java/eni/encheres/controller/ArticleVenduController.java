@@ -1,7 +1,9 @@
 package eni.encheres.controller;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
+import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bo.ArticleVendu;
+import eni.encheres.bo.Categorie;
 import eni.encheres.bo.Retrait;
 import eni.encheres.bo.Utilisateur;
 import org.springframework.stereotype.Controller;
@@ -11,14 +13,18 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.SessionAttributes;
 
+import java.util.List;
+
 @Controller
 @SessionAttributes({ "categoriesSession", "utilisateurConnecte" })
 public class ArticleVenduController {
 
     private final ArticleVenduService articleVenduService;
+    private final CategorieService categorieService;
 
-    public ArticleVenduController(ArticleVenduService articleVenduService) {
+    public ArticleVenduController(ArticleVenduService articleVenduService, CategorieService categorieService) {
         this.articleVenduService = articleVenduService;
+        this.categorieService = categorieService;
     }
 
     @GetMapping("/creer-vente")
@@ -46,6 +52,12 @@ public class ArticleVenduController {
         }
 
       return null;
+    }
+
+    @ModelAttribute("categoriesSession")
+    public List<Categorie> loadCategories() {
+        System.out.println("Chargement des categories");
+        return categorieService.consulterCategories();
     }
 
 
