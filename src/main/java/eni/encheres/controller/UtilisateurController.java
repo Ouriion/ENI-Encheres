@@ -1,6 +1,8 @@
 package eni.encheres.controller;
 
+import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
+import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.exception.BusinessException;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -12,15 +14,18 @@ import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.List;
 
 @Controller
 @SessionAttributes({"utilisateurConnecte"})
 public class UtilisateurController {
 
     private final UtilisateurService utilisateurService;
+    private final ArticleVenduService articleVenduService;
 
-    public UtilisateurController(UtilisateurService utilisateurService) {
+    public UtilisateurController(UtilisateurService utilisateurService, ArticleVenduService articleVenduService) {
         this.utilisateurService = utilisateurService;
+        this.articleVenduService = articleVenduService;
     }
 
     @GetMapping("/loginSuccess")
@@ -91,6 +96,21 @@ public class UtilisateurController {
     ) {
 //        System.out.println("username: " + utilisateurConnecte.getPseudo());
 //        model.addAttribute("utilisateur", utilisateurConnecte);
+        return "utilisateur/displayProfile";
+    }
+
+    @GetMapping("/profile")
+    String displayProfileUser(
+            Model model,
+            @RequestParam(name="user", required = true, defaultValue = "") String pseudo
+            ) {
+        if(pseudo.isBlank()) {
+            return "redirect:/";
+        }
+        Utilisateur user = utilisateurService.getUserByPseudo(pseudo);
+        model.addAttribute("user", user);
+        List<ArticleVendu> articleVendus = articleVenduService.consulterArticlesParVendeurEnCours(user.getNoUtilisateur());
+        model.addAttribute("articles", articleVendus);
         return "utilisateur/displayProfile";
     }
 

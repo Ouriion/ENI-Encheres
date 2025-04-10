@@ -52,6 +52,16 @@ h1 {
     font-style: normal;
 }
 
+h2 {
+    font-family: "Boldonse", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+h1, h2, h3 {
+    text-align: center;
+}
+
 header nav ul {
     background-color: var(--prussian-blue);
     list-style-type: none;
@@ -121,8 +131,4 @@ a:has(*) {
 
 textarea {
     resize: vertical;
-}
-
-h1 {
-    text-align: center;
 }

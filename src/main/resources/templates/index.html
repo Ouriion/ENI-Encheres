@@ -167,10 +167,10 @@
                             </li>
                             <li>
                                 <span th:text="#{eni-encheres.accueil.vendeur} + ' '"></span>
-                                <a th:text="${article.getUtilisateur().getPseudo()}"></a>
+                                <a th:href="'/profile?user=' + ${article.getUtilisateur().getPseudo()}" th:text="${article.getUtilisateur().getPseudo()}"></a>
                             </li>
                         </ul>
-                        <a href="#" th:class="${(today.isAfter(article.getDateFinEncheres())) ? 'btn btn-success' : 'btn btn-secondary'}" th:text="${(today.isAfter(article.getDateFinEncheres()))} ? #{eni-encheres.accueil.bouton-retrait} : #{eni-encheres.accueil.bouton-encherir}"></a>
+                        <a th:href="'/details-vente?id=' + ${article.getNoArticle()}" th:class="${(today.isAfter(article.getDateFinEncheres())) ? 'btn btn-success' : 'btn btn-secondary'}" th:text="${(today.isAfter(article.getDateFinEncheres()))} ? #{eni-encheres.accueil.bouton-retrait} : #{eni-encheres.accueil.bouton-encherir}"></a>
                     </div>
                 </div>
             </div>
