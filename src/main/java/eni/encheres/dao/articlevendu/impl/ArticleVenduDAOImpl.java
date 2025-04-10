@@ -156,7 +156,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("prix_vente", articleVendu.getPrixVente());
         params.addValue("no_article", articleVendu.getNoArticle());
-        this.jdbcTemplate.update(UPDATE_PRICE, params);
+        this.namedParameterJdbcTemplate.update(UPDATE_PRICE, params);
     }
 
   static class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {

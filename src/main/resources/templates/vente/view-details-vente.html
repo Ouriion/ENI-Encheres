@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        lang="fr"
+        th:replace="~{layouts/layout :: layout(pageContent=~{:: main}, pageTitle=~{:: title})}"
+>
+<title data-th-text="#{eni-encheres.details-vente.title}"></title>
+<main>
+    <h1 data-th-if="${articleVendu.getDateFinEncheres() >= dateDuJour}" class="mb-5 mt-5" data-th-text="#{eni-encheres.details-vente.h1-vente-non-finie}"></h1>
+    <h1 data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour &&
+                    derniereEnchere != null &&
+                    utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur()}"
+            class="mb-5 mt-5"
+            data-th-text="#{eni-encheres.details-vente.h1-vente-finie-remportee}">
+    </h1>
+    <h1 data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour &&
+                    derniereEnchere != null &&
+                    utilisateur.getNoUtilisateur() != derniereEnchere.getUtilisateur().getNoUtilisateur()}"
+        class="mb-5 mt-5"
+        data-th-text="${derniereEnchere.getUtilisateur().getPseudo()} + ' ' + #{eni-encheres.details-vente.h1-vente-finie-non-remportee}">
+    </h1>
+
+    <div class="d-flex flex-column">
+        <div class="d-flex justify-content-center">
+            <!-- PHOTO -->
+            <div class="col-md-4 border border-black me-4">(Photo)</div>
+
+            <div class="col-md-5">
+                <div class="mb-3 text-align-center">
+                  <h3 data-th-text="${articleVendu.getNomArticle()}"></h3>
+                </div>
+
+                <table class="details-vente-table">
+                    <tr class="lh-lg">
+                        <th data-th-text="#{eni-encheres.details-vente.description}"></th>
+                        <td data-th-text="${articleVendu.getDescription()}"></td>
+                    </tr>
+                    <tr class="lh-lg">
+                        <th data-th-text="#{eni-encheres.details-vente.categorie}"></th>
+                        <td data-th-text="${articleVendu.getCategorie().getLibelle()}"></td>
+                    </tr>
+                    <!-- Cas : vente non finie ou vente non remportée (affiche prixVente + pseudo liée à l'enchère) -->
+                    <tr class="lh-lg" data-th-if="${
+                          derniereEnchere != null &&
+                          derniereEnchere.getUtilisateur() != null &&
+                          utilisateur.getNoUtilisateur() != derniereEnchere.getUtilisateur().getNoUtilisateur()
+                    }">
+                        <th data-th-text="#{eni-encheres.details-vente.meilleure-offre}"></th>
+                        <td data-th-text="${articleVendu.getPrixVente()} + ' ' + #{eni-encheres.details-vente.points} + ' par ' + ${derniereEnchere.getUtilisateur().getPseudo()}"></td>
+                    </tr>
+                    <!-- Cas : vente non finie ou vente non remportée (affiche prixVente + pseudo liée à l'enchère) -->
+                    <tr class="lh-lg" data-th-if="${derniereEnchere == null}">
+                          <th data-th-text="#{eni-encheres.details-vente.meilleure-offre}"></th>
+                          <td data-th-text="#{eni-encheres.details-vente.aucune-enchere}"></td>
+                    </tr>
+                    <!-- Cas : vente remportée (affiche que le prixVente) -->
+                    <tr class="lh-lg" data-th-if="${
+                            derniereEnchere != null &&
+                            derniereEnchere.getUtilisateur() != null &&
+                            utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur()}">
+                        <th data-th-text="#{eni-encheres.details-vente.meilleure-offre}"></th>
+                        <td data-th-text="${articleVendu.getPrixVente()} + ' ' + #{eni-encheres.details-vente.points} + ' ' + #{eni-encheres.details-vente.enchere-par-utilisateur}"></td>
+                    </tr>
+                    <tr class="lh-lg">
+                        <th data-th-text="#{eni-encheres.details-vente.mise-a-prix}"></th>
+                        <td data-th-text="${articleVendu.getMiseAPrix()} + ' ' + #{eni-encheres.details-vente.points}"></td>
+                    </tr>
+                    <tr class="lh-lg">
+                        <th data-th-text="#{eni-encheres.details-vente.date-fin}"></th>
+                        <td data-th-text="${(articleVendu.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+articleVendu.getDateFinEncheres().getDayOfMonth() : articleVendu.getDateFinEncheres().getDayOfMonth())
+                                                    + '-' + (articleVendu.getDateFinEncheres().getMonthValue() <= 9 ? '0'+articleVendu.getDateFinEncheres().getMonthValue() : articleVendu.getDateFinEncheres().getMonthValue())
+                                                    + '-' + articleVendu.getDateFinEncheres().getYear()}"></td>
+                    </tr>
+                    <tr class="lh-lg">
+                        <th data-th-text="#{eni-encheres.details-vente.retrait}"></th>
+                        <td>
+                          <div data-th-text="${articleVendu.getRetrait().getRue()}"></div>
+                          <div data-th-text="${articleVendu.getRetrait().getCodePostal()} + ' ' + ${articleVendu.getRetrait().getVille()}"></div>
+                        </td>
+                    </tr>
+                    <tr class="lh-lg">
+                        <th data-th-text="#{eni-encheres.details-vente.vendeur}"></th>
+                        <td data-th-text="${articleVendu.getUtilisateur().getPseudo()}"></td>
+                    </tr>
+                    <tr class="lh-lg" data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur()}">
+                        <th data-th-text="#{eni-encheres.details-vente.telephone}"></th>
+                        <td data-th-text="${articleVendu.getUtilisateur().getTelephone()}"></td>
+                    </tr>
+                    <tr class="lh-lg" data-th-if="${articleVendu.getDateFinEncheres() >= dateDuJour}">
+                        <th data-th-text="#{eni-encheres.details-vente.proposition}"></th>
+                        <td>
+                            <div data-th-if="${!errorMessage.isEmpty()}" class="alert alert-danger" data-th-text="${errorMessage}"></div>
+                            <form data-th-action="@{/creer-enchere(idUser=${utilisateur.noUtilisateur},idArticle=${articleVendu.noArticle})}"
+                                  method="POST"
+                                  data-th-object="${enchere}"
+                                  class="col-md-5 row form-encherir"
+                            >
+                                <input type=number style="max-width: fit-content; min-width: max-content;" class="form-control col" data-th-field="*{montantEnchere}">
+                                <button
+                                        type="submit"
+                                        class="btn btn-primary col-md-auto margin-left-btn"
+                                        data-th-text="#{eni-encheres.details-vente.bouton-encherir}"
+                                        data-th-disabled="${utilisateur.noUtilisateur} == ${derniereEnchere.utilisateur.noUtilisateur}"
+                                ></button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="mt-5 mx-auto text-align-center">
+            <button
+                    data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour}"
+                    data-th-text="#{eni-encheres.details-vente.bouton-back}"
+                    class="btn btn-primary btn-back"
+            ></button>
+        </div>
+    </div>
+</main>

@@ -99,3 +99,23 @@ table#list {
         }
     }
 }
+
+.margin-left-btn {
+    margin-left: 15px;
+}
+
+.form-encherir {
+
+    flex-wrap: nowrap;
+    margin: 0;
+}
+
+.details-vente-table {
+    th {
+        min-width: 140px;
+    }
+}
+
+.btn-back {
+    width: fit-content;
+}

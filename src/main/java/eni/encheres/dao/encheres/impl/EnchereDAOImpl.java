@@ -4,6 +4,7 @@ import eni.encheres.bo.Enchere;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.encheres.EnchereDAO;
 import org.springframework.dao.DataAccessException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -16,9 +17,7 @@ import java.sql.SQLException;
 public class EnchereDAOImpl implements EnchereDAO {
 
     private static final String INSERT_ENCHERE = "INSERT INTO ENCHERES (no_utilisateur, no_article, date_enchere, montant_enchere) VALUES (:no_utilisateur, :no_article, :date_enchere, :montant_enchere);";
-    private static final String GET_HIGHER_MONTANTENCHERE_BY_NOARTICLE =
-            "SELECT MAX(montant_enchere), E.no_utilisateur FROM ENCHERES AS E INNER JOIN UTILISATEURS AS U ON E.no_utilisateur = U.no_utilisateur" +
-            "WHERE no_article = :no_article";
+    private static final String GET_HIGHER_MONTANT_ENCHERE_BY_NO_ARTICLE = "SELECT TOP 1 MAX(montant_enchere), E.no_utilisateur FROM ENCHERES AS E INNER JOIN UTILISATEURS AS U ON E.no_utilisateur = U.no_utilisateur WHERE no_article = :no_article GROUP BY E.no_utilisateur";
 
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -42,7 +41,7 @@ public class EnchereDAOImpl implements EnchereDAO {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("no_article", noArticle);
         try {
-            return this.jdbcTemplate.queryForObject(GET_HIGHER_MONTANTENCHERE_BY_NOARTICLE, params, new MontantEtUtilisateurRowMapper());
+            return this.jdbcTemplate.queryForObject(GET_HIGHER_MONTANT_ENCHERE_BY_NO_ARTICLE, params, new MontantEtUtilisateurRowMapper());
         } catch (DataAccessException e) {
             return null;
         }
