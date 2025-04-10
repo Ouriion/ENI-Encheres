@@ -23,11 +23,10 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie";
     private static final String SELECT_BY_ID =
-            "SELECT f.id, f.titre, f.annee,f.duree,f.synopsis, id_genre, id_realisateur, r.prenom, r.nom, g.titre as genre " +
-            "FROM FILM F " +
-                "INNER JOIN GENRE G ON F.ID_GENRE=G.ID " +
-                "INNER JOIN PARTICIPANT R ON R.ID = F.ID_REALISATEUR " +
-            "WHERE F.ID = ?";
+            "SELECT *" +
+                    "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
+                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie" +
+                    "WHERE A.no_article = :noArticle";
 
     private final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, " +
             "date_debut_encheres, date_fin_encheres, prix_initial, prix_vente,  no_utilisateur, no_categorie) "
@@ -39,8 +38,11 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     NamedParameterJdbcTemplate jdbcTemplate;
 
     @Override
-    public ArticleVendu read(long id) {
-        return null;
+    public ArticleVendu read(long noArticle) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("noArticle", noArticle);
+
+        return jdbcTemplate.queryForObject(SELECT_BY_ID, namedParameters, new ArticleVenduRowMapper());
     }
 
     @Override
@@ -55,6 +57,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         namedParameters.addValue("miseAPrix", articleVendu.getMiseAPrix());
         namedParameters.addValue("prixVente", articleVendu.getPrixVente());
         namedParameters.addValue("noUtilisateur", articleVendu.getUtilisateur().getNoUtilisateur());
+        namedParameters.addValue("noCategorie", articleVendu.getCategorie().getNoCategorie());
         namedParameters.addValue("noCategorie", articleVendu.getCategorie().getNoCategorie());
 
         jdbcTemplate.update(INSERT, namedParameters, keyHolder);

@@ -1,6 +1,10 @@
 package eni.encheres.bo;
 
+import jakarta.validation.constraints.NotBlank;
+
 public class Retrait {
+
+    private ArticleVendu articleVendu;
     private String rue;
     private String code_postal;
     private String ville;
@@ -36,5 +40,13 @@ public class Retrait {
 
     public void setVille(String ville) {
         this.ville = ville;
+    }
+
+    public ArticleVendu getArticleVendu() {
+        return articleVendu;
+    }
+
+    public void setArticleVendu(ArticleVendu articleVendu) {
+        this.articleVendu = articleVendu;
     }
 }

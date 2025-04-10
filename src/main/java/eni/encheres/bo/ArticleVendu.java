@@ -1,8 +1,12 @@
 package eni.encheres.bo;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 import java.time.LocalDate;
 
 public class ArticleVendu {
+
     private long noArticle;
     private String nomArticle;
     private String description;
