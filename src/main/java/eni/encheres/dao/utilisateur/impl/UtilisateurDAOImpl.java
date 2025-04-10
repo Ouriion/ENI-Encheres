@@ -17,7 +17,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
 
     private final static String SELECT_ALL = "SELECT * FROM UTILISATEURS";
     private final static String SELECT_USER_BY_USERNAME = "SELECT * FROM UTILISATEURS WHERE pseudo=:pseudo";
-    private final static String SELECT_USER_BY_ID = "SELECT * FROM UTILISATEURS WHERE noUtilisateur=:id";
+    private final static String SELECT_USER_BY_ID = "SELECT * FROM UTILISATEURS WHERE no_utilisateur=:id";
     private final static String SELECT_ALL_USERNAMES = "SELECT pseudo FROM UTILISATEURS";
     private final static String SELECT_ALL_EMAILS = "SELECT email FROM UTILISATEURS";
     private final static String INSERT_USER = "INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur)";
@@ -87,9 +87,15 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         params.addValue("rue", utilisateur.getRue());
         params.addValue("code_postal", utilisateur.getCodePostal());
         params.addValue("ville", utilisateur.getVille());
+        Utilisateur utilisateurDAO = findUserById(utilisateur.getNoUtilisateur());
+        if (utilisateurDAO.getMotDePasse().equals(utilisateur.getMotDePasse())) {
+            params.addValue("mot_de_passe", utilisateur.getMotDePasse());
+        }
         params.addValue("credit", utilisateur.getCredit());
         params.addValue("administrateur", utilisateur.isAdministrateur());
+
         jdbcTemplate.update(UPDATE_USER_PROFILE, params);
+
     }
 
     @Override
