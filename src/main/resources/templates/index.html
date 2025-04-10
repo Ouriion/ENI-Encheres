@@ -7,7 +7,7 @@
 <title th:text="#{eni-encheres.accueil.title}"></title>
 <main>
     <div class="container mt-5">
-        <h1 th:text="#{eni-encheres.accueil.encheres-en-cours}">Les enchères en cours</h1>
+        <h1 th:text="#{eni-encheres.accueil.encheres-en-cours}" class="boldonse-regular">Les enchères en cours</h1>
         <div class="alert alert-primary"
              th:if="${#authorization.expression('isAuthenticated()') && utilisateurConnecte.getPseudo() != null}"
              th:text="#{eni-encheres.accueil.bienvenue} + ' ' + ${utilisateurConnecte.getPseudo()} + '.'">
@@ -157,7 +157,7 @@
                     <div class="card-body">
                         <h5 class="card-title">
                             <span th:text="${article.getNomArticle()}"></span>
-                            <span class="badge badge-primary" style="background-color: lightgray" th:text="${article.getCategorie().getLibelle()}"></span>
+                            <span class="badge badge-primary" th:text="${article.getCategorie().getLibelle()}"></span>
                         </h5>
                         <ul class="card-text">
                             <li th:text="#{eni-encheres.accueil.prix} + ' ' + ${article.getMiseAPrix()} + ' ' + #{eni-encheres.accueil.points}"></li>
@@ -170,7 +170,7 @@
                                 <a th:text="${article.getUtilisateur().getPseudo()}"></a>
                             </li>
                         </ul>
-                        <a href="#" th:class="${(today.isAfter(article.getDateFinEncheres())) ? 'btn btn-success' : 'btn btn-primary'}" th:text="${(today.isAfter(article.getDateFinEncheres()))} ? #{eni-encheres.accueil.bouton-retrait} : #{eni-encheres.accueil.bouton-encherir}"></a>
+                        <a href="#" th:class="${(today.isAfter(article.getDateFinEncheres())) ? 'btn btn-success' : 'btn btn-secondary'}" th:text="${(today.isAfter(article.getDateFinEncheres()))} ? #{eni-encheres.accueil.bouton-retrait} : #{eni-encheres.accueil.bouton-encherir}"></a>
                     </div>
                 </div>
             </div>

@@ -31,6 +31,7 @@ public class SpringSecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> {
                     auth
+                            .requestMatchers("/myProfile").authenticated()
                             .anyRequest().permitAll();
 //                            .requestMatchers( "/css/*").permitAll()
 //                            .requestMatchers( "/images/*").permitAll();
@@ -38,7 +39,7 @@ public class SpringSecurityConfiguration {
 
         http.formLogin(form -> {
             form.loginPage("/login").permitAll();
-            form.defaultSuccessUrl("/loginSuccess");
+            form.defaultSuccessUrl("/loginSuccess", true);
         });
 
         http.logout(logout -> {

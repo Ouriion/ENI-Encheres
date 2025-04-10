@@ -3,6 +3,8 @@ package eni.encheres.controller;
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.exception.BusinessException;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -21,19 +23,12 @@ public class UtilisateurController {
         this.utilisateurService = utilisateurService;
     }
 
-    @GetMapping("/login")
-    String displayLoginForm() {
-         return "utilisateur/login";
-    }
-
     @GetMapping("/loginSuccess")
     String loginSuccess(
-            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
-            Principal principal
+            @AuthenticationPrincipal UserDetails userDetails,
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte
     ) {
-        String pseudo = principal.getName();
-
-        Utilisateur user = utilisateurService.getUserByPseudo(pseudo);
+        Utilisateur user = utilisateurService.getUserByPseudo(userDetails.getUsername());
 
         utilisateurConnecte.setNoUtilisateur(user.getNoUtilisateur());
         utilisateurConnecte.setPseudo(user.getPseudo());
@@ -47,7 +42,7 @@ public class UtilisateurController {
         utilisateurConnecte.setCredit(user.getCredit());
         utilisateurConnecte.setAdministrateur(user.isAdministrateur());
 
-        System.out.println("Utilisateur connecté : " + utilisateurConnecte.getPseudo());
+        System.out.println("Utilisateur connecté : " + user.getPseudo());
 
         return "redirect:/";
     }
@@ -92,11 +87,10 @@ public class UtilisateurController {
 
     @GetMapping("/myProfile")
     String displayProfile(
-            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
-        Utilisateur user = utilisateurService.getUserByPseudo(utilisateurConnecte.getPseudo());
-        model.addAttribute("utilisateur", user);
+//        System.out.println("username: " + utilisateurConnecte.getPseudo());
+//        model.addAttribute("utilisateur", utilisateurConnecte);
         return "utilisateur/displayProfile";
     }
 
