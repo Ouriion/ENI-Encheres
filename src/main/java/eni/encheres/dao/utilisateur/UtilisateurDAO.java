@@ -13,4 +13,5 @@ public interface UtilisateurDAO {
     void insertUser(Utilisateur utilisateur);
     void updateUserCredit(Utilisateur utilisateur);
     void deleteUser(Long idUtilisateur);
+    List<Utilisateur> findAll();
 }

@@ -1,6 +1,7 @@
 package eni.encheres.dao.utilisateur.impl;
 
 import eni.encheres.bo.Utilisateur;
+import eni.encheres.dao.articlevendu.impl.ArticleVenduDAOImpl;
 import eni.encheres.dao.utilisateur.UtilisateurDAO;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -14,6 +15,7 @@ import java.util.List;
 @Repository
 public class UtilisateurDAOImpl implements UtilisateurDAO {
 
+    private final static String SELECT_ALL = "SELECT * FROM UTILISATEURS";
     private final static String SELECT_USER_BY_USERNAME = "SELECT * FROM UTILISATEURS WHERE pseudo=:pseudo";
     private final static String SELECT_USER_BY_ID = "SELECT * FROM UTILISATEURS WHERE no_utilisateur=:no_utilisateur";
     private final static String SELECT_ALL_USERNAMES = "SELECT pseudo FROM UTILISATEURS";
@@ -85,6 +87,11 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("idUtilisateur", idUtilisateur);
         this.jdbcTemplate.update(DELETE_USER_BY_ID, params);
+    }
+
+    @Override
+    public List<Utilisateur> findAll() {
+        return this.jdbcTemplate.query(SELECT_ALL, new UtilisateurRowMapper());
     }
 
     static class UtilisateurRowMapper implements RowMapper<Utilisateur> {

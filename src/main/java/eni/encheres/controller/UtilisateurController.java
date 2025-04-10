@@ -33,6 +33,7 @@ public class UtilisateurController {
             @AuthenticationPrincipal UserDetails userDetails,
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte
     ) {
+        userDetails.getAuthorities().forEach(System.out::println);
         Utilisateur user = utilisateurService.getUserByPseudo(userDetails.getUsername());
 
         utilisateurConnecte.setNoUtilisateur(user.getNoUtilisateur());
