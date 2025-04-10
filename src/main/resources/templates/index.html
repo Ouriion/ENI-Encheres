@@ -157,7 +157,7 @@
                     <div class="card-body">
                         <h5 class="card-title">
                             <span th:text="${article.getNomArticle()}"></span>
-                            <span class="badge badge-primary" style="background-color: lightgray" th:text="${article.getCategorie().getLibelle()}"></span>
+                            <span class="badge badge-primary" th:text="${article.getCategorie().getLibelle()}"></span>
                         </h5>
                         <ul class="card-text">
                             <li th:text="#{eni-encheres.accueil.prix} + ' ' + ${article.getMiseAPrix()} + ' ' + #{eni-encheres.accueil.points}"></li>
