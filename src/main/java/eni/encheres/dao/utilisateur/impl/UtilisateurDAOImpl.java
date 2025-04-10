@@ -20,7 +20,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     private final static String SELECT_ALL_EMAILS = "SELECT email FROM UTILISATEURS";
     private final static String INSERT_USER = "INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur)";
     private final static String DELETE_USER_BY_ID = "DELETE FROM UTILISATEURS WHERE no_utilisateur=:idUtilisateur";
-    private final static String UPDATE_USER = "UPDATE UTILISATEURS SET (credit = :credit) WHERE no_utilisateur = :no_utilisateur";
+    private final static String UPDATE_USER = "UPDATE UTILISATEURS SET credit = :credit WHERE no_utilisateur = :no_utilisateur";
 
 
     private final NamedParameterJdbcTemplate jdbcTemplate;

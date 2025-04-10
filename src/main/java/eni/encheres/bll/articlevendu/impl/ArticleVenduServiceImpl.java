@@ -2,10 +2,7 @@ package eni.encheres.bll.articlevendu.impl;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bo.ArticleVendu;
-import eni.encheres.bo.Categorie;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
-import eni.encheres.dao.categorie.CategorieDAO;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -55,7 +52,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
 
     @Override
     public ArticleVendu consulterArticleVenduParId(long id) {
-        return null;
+        return articleVenduDAO.getArticleVenduById(id);
     }
 
     @Override
