@@ -12,6 +12,8 @@ public class BusinessCode {
 
     public static final String VALIDATION_USER_PASSWORD_NOT_MATCH = "Les mot de passes ne sont pas identiques";
 
+    public static final String VALIDATION_USER_ACTUAL_PASSWORD_NOT_MATCH = "Le mot de passe actuel est incorrect";
+
 
     public static final String VALIDATION_ENCHERE_NOT_ENOUGH_CREDIT = "Vous n'avez pas assez de points pour réaliser cette enchère";
 

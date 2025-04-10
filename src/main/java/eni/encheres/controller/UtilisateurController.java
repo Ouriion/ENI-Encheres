@@ -103,35 +103,39 @@ public class UtilisateurController {
         return "utilisateur/displayProfile";
     }
 
-    @GetMapping("/modifyProfile/{id}")
-    public String editForm(@PathVariable Long id, Model model) {
-        Utilisateur utilisateur = utilisateurService.getUserById(id);
-        model.addAttribute("utilisateur", utilisateur);
-        model.addAttribute("mode", "edit");
+    @GetMapping("/profile/modify")
+    public String editForm(
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            Model model
+    ) {
+        System.out.println("modify " + utilisateurConnecte.getNoUtilisateur());
+        Utilisateur user = utilisateurService.getUserById(utilisateurConnecte.getNoUtilisateur());
+        model.addAttribute("utilisateur", user);
         return "utilisateur/modifyProfile";
+
     }
 
     @PostMapping("/modifyProfile")
     public String updateUser(
             @ModelAttribute("utilisateur") Utilisateur utilisateur,
-            BindingResult bindingResult,
-            Model model
+            @RequestParam("confirmationMdp") String confirmationMdp,
+            @RequestParam("motDePasseNouveau") String motDePasseNouveau,
+            BindingResult result
     ) {
-        if (bindingResult.hasErrors()) {
-            model.addAttribute("utilisateur", utilisateur);
-            return "/utilisateur/modifyProfile";
+        if (result.hasErrors()) {
+            return "utilisateur/login";
         } else {
             try {
-                utilisateurService.updateUser(utilisateur, utilisateur.getMotDePasse());
-                return "redirect:/profile";
-            } catch (BusinessException businessException) {
-                model.addAttribute("utilisateur", utilisateur);
-                businessException.getKeys().forEach(key -> {
+                utilisateurService.updateUser(utilisateur, confirmationMdp);
+                return "redirect:/";
+            } catch (BusinessException e) {
+                e.getKeys().forEach(key -> {
                     ObjectError objectError = new ObjectError("globalError", key);
-                    bindingResult.addError(objectError);
+                    result.addError(objectError);
                 });
                 return "utilisateur/modifyProfile";
             }
         }
-    }
+   }
+
 }

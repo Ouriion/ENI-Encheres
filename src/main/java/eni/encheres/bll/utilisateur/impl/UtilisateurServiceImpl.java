@@ -1,8 +1,10 @@
 package eni.encheres.bll.utilisateur.impl;
 
+import ch.qos.logback.core.boolex.Matcher;
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.utilisateur.UtilisateurDAO;
+import eni.encheres.dao.utilisateur.impl.UtilisateurDAOImpl;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
@@ -57,8 +59,6 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         BusinessException businessException = new BusinessException();
         boolean isValid = true;
 
-        isValid &= checkUsername(utilisateur.getPseudo(), businessException);
-        isValid &= checkEmail(utilisateur.getEmail(), businessException);
         isValid &= checkPassword(utilisateur.getMotDePasse(), confirmationMdp, businessException);
 
         if(isValid) {
