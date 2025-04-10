@@ -49,7 +49,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
 
     private static final String SELECT_BY_VENDEUR_TERMINE =
             "SELECT "+ SELECTED + " " +
-                "FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article " +
+                "FROM ARTICLES_VENDUS A " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie  " +
                 "WHERE A.no_utilisateur = ? AND " +
@@ -57,7 +57,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
 
     private static final String SELECT_BY_VENDEUR_ENCOURS =
             "SELECT "+ SELECTED + " " +
-                "FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article " +
+                "FROM ARTICLES_VENDUS A " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie  " +
                 "WHERE A.no_utilisateur = ? AND " +
@@ -65,7 +65,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
 
     private static final String SELECT_BY_VENDEUR_NONDEBUTE =
             "SELECT "+ SELECTED + " " +
-                "FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article " +
+                "FROM ARTICLES_VENDUS A " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie  " +
                 "WHERE A.no_utilisateur = ? AND " +

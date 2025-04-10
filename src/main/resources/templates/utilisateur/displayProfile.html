@@ -6,45 +6,77 @@
     <meta charset="UTF-8"><title data-th-text="#{eni-encheres.profile.title}"></title>
 </head>
 <main class="main-content">
-    <h1 data-th-text="#{eni-encheres.profile.h1}"></h1>
+    <h1 th:if="${user == null}" data-th-text="#{eni-encheres.profile.h1}"></h1>
+    <h1 th:if="${user != null}" data-th-text="#{eni-encheres.profile-user.h1} +  ' ' + ${user.getPseudo()}"></h1>
     <table id="profile">
         <tr>
             <th data-th-text="#{eni-encheres.profile.pseudo}"></th>
-            <td data-th-text="${utilisateurConnecte.pseudo}"></td>
-
+            <td th:if="${user == null}" data-th-text="${utilisateurConnecte.pseudo}"></td>
+            <td th:if="${user != null}" data-th-text="${user.getPseudo()}"></td>
         </tr>
-        <tr>
+        <tr th:if="${user == null}">
             <th data-th-text="#{eni-encheres.profile.nom}"></th>
             <td data-th-text="${utilisateurConnecte.nom}"></td>
         </tr>
-        <tr>
+        <tr th:if="${user == null}">
             <th data-th-text="#{eni-encheres.profile.prenom}"></th>
             <td data-th-text="${utilisateurConnecte.prenom}"></td>
         </tr>
-        <tr>
+        <tr th:if="${user == null}">
             <th data-th-text="#{eni-encheres.profile.email}"></th>
             <td data-th-text="${utilisateurConnecte.email}"></td>
         </tr>
-        <tr>
+        <tr th:if="${user == null}">
             <th data-th-text="#{eni-encheres.profile.telephone}"></th>
             <td data-th-text="${utilisateurConnecte.telephone}"></td>
         </tr>
-        <tr>
+        <tr th:if="${user == null}">
             <th data-th-text="#{eni-encheres.profile.rue}"></th>
             <td data-th-text="${utilisateurConnecte.rue}"></td>
         </tr>
         <tr>
             <th data-th-text="#{eni-encheres.profile.code-postal}"></th>
-            <td data-th-text="${utilisateurConnecte.codePostal}"></td>
+            <td th:if="${user == null}" data-th-text="${utilisateurConnecte.codePostal}"></td>
+            <td th:if="${user != null}" data-th-text="${user.codePostal}"></td>
         </tr>
         <tr>
             <th data-th-text="#{eni-encheres.profile.ville}"></th>
-            <td data-th-text="${utilisateurConnecte.ville}"></td>
+            <td th:if="${user == null}" data-th-text="${utilisateurConnecte.ville}"></td>
+            <td th:if="${user != null}" data-th-text="${user.ville}"></td>
         </tr>
-
     </table>
-    <div class="d-grid gap-2 col-3 mx-auto">
-        <a class="btn btn-primary" href="/" role="button" data-th-text="#{eni-encheres.profile.modifier-compte}"></a>
-        <a class="btn btn-primary" data-th-href="@{/deleteUser(id=${utilisateurConnecte.noUtilisateur})}" data-th-text="#{eni-encheres.profile.supprimer-compte}" role="button"></a>
+    <div th:if="${#authorization.expression('isAuthenticated()') && utilisateurConnecte.getPseudo() != null && user == null}" class="d-grid gap-2 col-3 mx-auto">
+        <a class="btn btn-secondary" href="/" role="button" data-th-text="#{eni-encheres.profile.modifier-compte}"></a>
+        <a class="btn btn-danger" data-th-href="@{/deleteUser(id=${utilisateurConnecte.noUtilisateur})}" data-th-text="#{eni-encheres.profile.supprimer-compte}" role="button"></a>
     </div>
+
+    <div th:if="${user != null}" class="row justify-content-center">
+        <hr />
+        <h2 th:text="#{eni-encheres.ventes-user.h1} + ' ' + ${user != null ? user.getPseudo() : utilisateurConnecte.getPseudo()}"></h2>
+        <div class="col-md-6 col-sm-12 align-self-center"
+             th:each="article: ${articles}">
+            <div class="card" style="margin: 1rem">
+                <!--                <img class="card-img-top" src="..." alt="Card image cap">-->
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <span th:text="${article.getNomArticle()}"></span>
+                        <span class="badge badge-primary" th:text="${article.getCategorie().getLibelle()}"></span>
+                    </h5>
+                    <ul class="card-text">
+                        <li th:text="#{eni-encheres.accueil.prix} + ' ' + ${article.getMiseAPrix()} + ' ' + #{eni-encheres.accueil.points}"></li>
+                        <li th:text="#{eni-encheres.accueil.fin-enchere} + ' ' + ${(article.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+article.getDateFinEncheres().getDayOfMonth() : article.getDateFinEncheres().getDayOfMonth())
+                                        + '-' + (article.getDateFinEncheres().getMonthValue() <= 9 ? '0'+article.getDateFinEncheres().getMonthValue() : article.getDateFinEncheres().getMonthValue())
+                                        + '-' + article.getDateFinEncheres().getYear()}">
+                        </li>
+                        <li>
+                            <span th:text="#{eni-encheres.accueil.vendeur} + ' '"></span>
+                            <a th:href="'/profile?user=' + ${article.getUtilisateur().getPseudo()}" th:text="${article.getUtilisateur().getPseudo()}"></a>
+                        </li>
+                    </ul>
+                    <a th:href="'/details-vente?id=' + ${article.getNoArticle()}" class="btn btn-secondary" th:text="#{eni-encheres.accueil.bouton-encherir}"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </main>

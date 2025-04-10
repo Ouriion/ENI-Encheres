@@ -8,7 +8,6 @@ textarea {
     resize: vertical;
 }
 
-
 table#list {
 
     td, th {
@@ -118,4 +117,7 @@ table#list {
 
 .btn-back {
     width: fit-content;
+
+.card {
+    border: 3px ridge var(--ut-orange);
 }

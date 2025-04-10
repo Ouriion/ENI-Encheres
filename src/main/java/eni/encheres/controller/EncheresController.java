@@ -39,7 +39,6 @@ public class EncheresController {
             BindingResult result,
             Model model
     ) {
-
         Utilisateur utilisateur = utilisateurService.getUserById(idUtilisateur);
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticle);
         enchere.setUtilisateur(utilisateur);
