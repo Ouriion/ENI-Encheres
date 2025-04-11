@@ -44,7 +44,7 @@
             <td th:if="${user == null}" data-th-text="${utilisateurConnecte.ville}"></td>
             <td th:if="${user != null}" data-th-text="${user.ville}"></td>
         </tr>
-        <tr>
+        <tr th:if="${user == null}">
             <th data-th-text="#{eni-encheres.profile.credit}"></th>
             <td data-th-text="${utilisateurConnecte.credit}"></td>
         </tr>
