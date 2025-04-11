@@ -86,15 +86,17 @@ public class ArticleVenduController {
             @RequestParam(value = "typeArticleRadio", required = false) String typeArticleRadio,
             @RequestParam(value = "status", required = false) String[] status
     ) {
-        System.out.println("sent :: " + typeArticleRadio + ' ' + Arrays.toString(status));
-
         LocalDate today = LocalDate.now();
         List<ArticleVendu> allArticles = articleVenduService.consulterArticles();
         List<ArticleVendu> todayArticles = allArticles.stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(today) || articleVendu.getDateFinEncheres().isEqual(today)).toList();
 
         model.addAttribute("recherche", recherche);
         if(recherche != null || !recherche.isEmpty()) {
-            todayArticles = todayArticles.stream().filter(articleVendu -> articleVendu.getNomArticle().contains(recherche)).toList();
+            String rechercheTraite = NameUtils.stripDiacritics(recherche).toLowerCase().trim();
+            todayArticles = todayArticles.stream().filter(articleVendu -> {
+                String nomTraite = NameUtils.stripDiacritics(articleVendu.getNomArticle()).toLowerCase();
+                return nomTraite.contains(rechercheTraite);
+            }).toList();
         }
 
         model.addAttribute("categorieSearch", categorieSearchNo);

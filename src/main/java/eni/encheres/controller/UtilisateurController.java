@@ -13,6 +13,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @Controller
@@ -97,17 +98,15 @@ public class UtilisateurController {
     }
 
     // Affiche mon profil
-    @GetMapping("/my-profile")
+    @GetMapping("/profile")
     String displayProfile(
-            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
-        Utilisateur user = utilisateurService.getUserByPseudo(utilisateurConnecte.getPseudo());
-        model.addAttribute("user", user);
-        return "utilisateur/display-profile";
+//        System.out.println("username: " + utilisateurConnecte.getPseudo());
+//        model.addAttribute("utilisateur", utilisateurConnecte);
+        return "utilisateur/displayProfile";
     }
 
-    // Affiche le profil d'un autre utilisateur
     @GetMapping("/profile")
     String displayProfileUser(
             Model model,
@@ -120,7 +119,7 @@ public class UtilisateurController {
         model.addAttribute("user", user);
         List<ArticleVendu> articleVendus = articleVenduService.consulterArticlesParVendeurEnCours(user.getNoUtilisateur());
         model.addAttribute("articles", articleVendus);
-        return "utilisateur/display-profile";
+        return "utilisateur/displayProfile";
     }
 
 }

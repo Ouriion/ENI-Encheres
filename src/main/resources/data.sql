@@ -11,10 +11,10 @@ ALTER TABLE ARTICLES_VENDUS DROP CONSTRAINT IF EXISTS encheres_utilisateur_fk;
 
 -- Suppression des tables
 DROP TABLE IF EXISTS ENCHERES;
-DROP TABLE IF EXISTS  RETRAITS;
-DROP TABLE IF EXISTS  ARTICLES_VENDUS;
-DROP TABLE IF EXISTS  UTILISATEURS;
-DROP TABLE IF EXISTS  CATEGORIES;
+DROP TABLE IF EXISTS RETRAITS;
+DROP TABLE IF EXISTS ARTICLES_VENDUS;
+DROP TABLE IF EXISTS UTILISATEURS;
+DROP TABLE IF EXISTS CATEGORIES;
 
     --------- CREATION DES TABLES ----------
 
@@ -63,6 +63,7 @@ CREATE TABLE ARTICLES_VENDUS (
     prix_vente                    INTEGER,
     no_utilisateur                INTEGER NOT NULL,
     no_categorie                  INTEGER NOT NULL
+
 );
 
 ALTER TABLE ARTICLES_VENDUS
@@ -98,7 +99,9 @@ ALTER TABLE ARTICLES_VENDUS
 
 
 -- NB : Les mots de passe sont password
+
 INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur)
+
 VALUES ('admin', 'Mouse', 'Minnie', 'minnie.mouse@disney.com', '0123456789', '1 rue de Paris', '75001', 'Paris',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 1),
        ('user', 'Mouse', 'Mickey', 'mickey.mouse@disney.com', '0123456789', '1 rue de Brest', '29200', 'Brest',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 0);
 
@@ -119,9 +122,9 @@ VALUES
     ('Console de jeux', 'Console de jeux dernière génération.', '2023-09-12', '2025-05-02', 400, NULL, 2, 1);
 
 IF (COL_LENGTH('UTILISATEURS', 'actif') IS NULL)
-    ALTER TABLE UTILISATEURS
+ALTER TABLE UTILISATEURS
     ADD actif bit NOT NULL DEFAULT 1;
-    
+
 INSERT INTO RETRAITS (no_article, rue, code_postal, ville)
 VALUES
     (1, '1 rue de Paris', '75001', 'Paris'),
@@ -140,10 +143,11 @@ VALUES
     (1, 4, '2023-10-09 15:00:00', 35);
 
 IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 5) < 600
-                                           UPDATE ARTICLES_VENDUS SET prix_vente = 600 WHERE no_article = 5;
+UPDATE ARTICLES_VENDUS SET prix_vente = 600 WHERE no_article = 5;
 
 IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 6) < 50
                                            UPDATE ARTICLES_VENDUS SET prix_vente = 50, prix_initial = 30 WHERE no_article = 6;
 
 IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 4) < 35
                                            UPDATE ARTICLES_VENDUS SET prix_vente = 35 WHERE no_article = 4;
+
