@@ -88,7 +88,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         System.out.println("service 2 : " + noUtilisateur);
         Utilisateur utilisateurBDD = utilisateurDAO.findUserById(noUtilisateur);
         if(!utilisateurBDD.getMotDePasse().equals(motDePasseActuel)){
-            businessException.addKey(BusinessCode.VALIDATION_USER_PASSWORD_ACTUAL_NOT_MATCH);
+            businessException.addKey(BusinessCode.VALIDATION_USER_ACTUAL_PASSWORD_NOT_MATCH);
         }
     }
 
@@ -111,10 +111,10 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         List<String> usernameList = utilisateurDAO.getAllUsernames();
 
         for (String username : usernameList) {
-            if (username.equals(pseudo)) {
-                businessException.addKey(BusinessCode.VALIDATION_USER_PSEUDO_ALREADY_EXISTS);
-                return false;
-            }
+                if (username.equals(pseudo)) {
+                    businessException.addKey(BusinessCode.VALIDATION_USER_PSEUDO_ALREADY_EXISTS);
+                    return false;
+                }
         }
 
         if (!pseudo.matches(REGEX_USERNAME)) {
@@ -129,10 +129,10 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         List<String> emailList = utilisateurDAO.getAllEmails();
 
         for (String email1 : emailList) {
-            if (email1.equals(email)) {
-                businessException.addKey(BusinessCode.VALIDATION_USER_EMAIL_ALREADY_EXISTS);
-                return false;
-            }
+                if (email1.equals(email)) {
+                    businessException.addKey(BusinessCode.VALIDATION_USER_EMAIL_ALREADY_EXISTS);
+                    return false;
+                }
         }
 
         if(!email.matches(REGEX_EMAIL)) {

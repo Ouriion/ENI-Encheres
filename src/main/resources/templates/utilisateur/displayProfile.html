@@ -44,9 +44,13 @@
             <td th:if="${user == null}" data-th-text="${utilisateurConnecte.ville}"></td>
             <td th:if="${user != null}" data-th-text="${user.ville}"></td>
         </tr>
+        <tr>
+            <th data-th-text="#{eni-encheres.profile.credit}"></th>
+            <td data-th-text="${utilisateurConnecte.credit}"></td>
+        </tr>
     </table>
     <div th:if="${#authorization.expression('isAuthenticated()') && utilisateurConnecte.getPseudo() != null && user == null}" class="d-grid gap-2 col-3 mx-auto">
-        <a class="btn btn-secondary" data-th-href="@{/modifyProfile(id=${utilisateurConnecte.noUtilisateur})}" role="button" data-th-text="#{eni-encheres.profile.modifier-compte}"></a>
+        <a class="btn btn-secondary" data-th-href="@{/profile/modify}" role="button" data-th-text="#{eni-encheres.profile.modifier-compte}"></a>
         <a class="btn btn-danger" data-th-href="@{/deleteUser(id=${utilisateurConnecte.noUtilisateur})}" data-th-text="#{eni-encheres.profile.supprimer-compte}" role="button"></a>
     </div>
 

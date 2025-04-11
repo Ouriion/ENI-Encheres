@@ -154,7 +154,6 @@ public class Utilisateur {
                 ", motDePasse='" + motDePasse + '\'' +
                 ", credit=" + credit +
                 ", administrateur=" + administrateur +
-                ", motDePasseNouveau='" + motDePasseNouveau + '\'' +
                 '}';
     }
 }
