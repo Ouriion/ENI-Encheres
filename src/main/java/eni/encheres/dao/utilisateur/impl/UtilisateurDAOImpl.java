@@ -23,6 +23,8 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     private final static String INSERT_USER = "INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur)";
     private final static String DELETE_USER_BY_ID = "DELETE FROM UTILISATEURS WHERE no_utilisateur=:idUtilisateur";
     private final static String UPDATE_USER = "UPDATE UTILISATEURS SET (credit = :credit) WHERE no_utilisateur = :no_utilisateur";
+    private final static String UPDATE_USER_DESACTIVE = "UPDATE UTILISATEURS SET actif = 0 WHERE no_utilisateur = :no_utilisateur";
+    private final static String UPDATE_USER_REACTIVE = "UPDATE UTILISATEURS SET actif = 1 WHERE no_utilisateur = :no_utilisateur";
 
 
     private final NamedParameterJdbcTemplate jdbcTemplate;
@@ -90,6 +92,20 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     }
 
     @Override
+    public void desactivateUser(long userId) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("no_utilisateur", userId);
+        this.jdbcTemplate.update(UPDATE_USER_DESACTIVE, params);
+    }
+
+    @Override
+    public void reactivateUser(long userId) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("no_utilisateur", userId);
+        this.jdbcTemplate.update(UPDATE_USER_REACTIVE, params);
+    }
+
+    @Override
     public List<Utilisateur> findAll() {
         return this.jdbcTemplate.query(SELECT_ALL, new UtilisateurRowMapper());
     }
@@ -112,6 +128,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
             user.setMotDePasse(rs.getString("mot_de_passe"));
             user.setCredit(rs.getInt("credit"));
             user.setAdministrateur(rs.getBoolean("administrateur"));
+            user.setActif(rs.getBoolean("actif"));
 
             return user;
         }

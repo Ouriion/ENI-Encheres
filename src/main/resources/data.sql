@@ -68,3 +68,8 @@ IF (SELECT COUNT(*) FROM ARTICLES_VENDUS) < 6
         ('Montre connectée', 'Montre avec suivi dactivité et notifications.', '2023-09-05', '2023-09-15', 150, NULL, 1, 1),
         ('Chaise de bureau', 'Chaise ergonomique pour le télétravail.', '2023-09-10', '2023-09-20', 80, NULL, 2, 3),
         ('Console de jeux', 'Console de jeux dernière génération.', '2023-09-12', '2023-09-22', 400, NULL, 2, 1);
+
+
+IF (COL_LENGTH('UTILISATEURS', 'actif') IS NULL)
+    ALTER TABLE UTILISATEURS
+    ADD actif bit NOT NULL DEFAULT 1;

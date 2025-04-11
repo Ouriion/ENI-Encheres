@@ -20,6 +20,7 @@
                 <th scope="col">Adresse</th>
                 <th scope="col">Crédit</th>
                 <th scope="col">Rôle</th>
+                <th scope="col">Actif</th>
                 <th scope="col">Action</th>
             </tr>
             </thead>
@@ -34,9 +35,15 @@
                 <td th:text="${utilisateur.getRue() + ', ' + utilisateur.getCodePostal() + ' ' + utilisateur.getVille()}"></td>
                 <td th:text="${utilisateur.getCredit()}"></td>
                 <td th:text="${utilisateur.isAdministrateur() ? 'ADMIN' : ''}"></td>
+                <td th:text="${!utilisateur.isActif() ? '❌' : '✅'}"></td>
                 <td>
-                    <a th:text="#{eni-encheres.administration.button.supprimer}" class="btn btn-danger btn-sm m-1"></a>
-                    <a th:text="#{eni-encheres.administration.button.desactiver}" class="btn btn-warning btn-sm m-1"></a>
+                    <form
+                            method="POST"
+                            action="">
+                        <a th:href="'/administration/delete?user=' + ${utilisateur.getNoUtilisateur()}" th:text="#{eni-encheres.administration.button.supprimer}" class="btn btn-danger btn-sm m-1" role="button" type="submit" ></a>
+                        <a th:href="'/administration/desactivate?user=' + ${utilisateur.getNoUtilisateur()}" th:if="${utilisateur.isActif()}" th:text="#{eni-encheres.administration.button.desactiver}" class="btn btn-warning btn-sm m-1" role="button" type="submit" ></a>
+                        <a th:href="'/administration/reactivate?user=' + ${utilisateur.getNoUtilisateur()}" th:if="${!utilisateur.isActif()}" th:text="#{eni-encheres.administration.button.reactiver}" class="btn btn-success btn-sm m-1" role="button" type="submit" ></a>
+                    </form>
                 </td>
             </tr>
             </tbody>

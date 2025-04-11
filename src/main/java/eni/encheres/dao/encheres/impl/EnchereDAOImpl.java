@@ -48,6 +48,11 @@ public class EnchereDAOImpl implements EnchereDAO {
         }
     }
 
+    @Override
+    public void deleteEnchereByEnchereur(long idUser) {
+
+    }
+
     static class MontantEtUtilisateurRowMapper implements RowMapper<Enchere> {
             @Override
             public Enchere mapRow(ResultSet rs, int rowNum) throws SQLException {

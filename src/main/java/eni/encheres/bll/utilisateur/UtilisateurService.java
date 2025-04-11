@@ -12,5 +12,7 @@ public interface UtilisateurService {
     void createUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException;
     void updateUserCredit(Utilisateur utilisateur, float nouveauCredit);
     void deleteUser(Long idUtilisateur);
+    void desactivateUser(long userId);
+    void reactivateUser(long userId);
     List<Utilisateur> getAllUsers();
 }

@@ -152,6 +152,11 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     }
 
     @Override
+    public void deleteArticlesVenduByVendeur(long userId) {
+
+    }
+
+    @Override
    public void updatePrixVente(ArticleVendu articleVendu) {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("prix_vente", articleVendu.getPrixVente());
