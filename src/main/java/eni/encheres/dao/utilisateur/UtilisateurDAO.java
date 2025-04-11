@@ -5,7 +5,6 @@ import eni.encheres.bo.Utilisateur;
 import java.util.List;
 
 public interface UtilisateurDAO {
-
     Utilisateur findUserByPseudo(String pseudo);
     Utilisateur findUserById(long noUtilisateur);
     List<String> getAllUsernames();

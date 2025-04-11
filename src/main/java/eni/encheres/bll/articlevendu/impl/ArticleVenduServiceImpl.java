@@ -58,6 +58,11 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         articleVenduDAO.updatePrixVente(articleVendu);
     }
 
+    @Override
+    public void supprimerArticlesParVendeur(long userId) {
+        articleVenduDAO.deleteArticlesVenduByVendeur(userId);
+    }
+
     public List<ArticleVendu> consulterArticlesParVendeurNonDebutees(long vendeurId) {
         return articleVenduDAO.getArticleVenduByVendeurNonDebutees(vendeurId);
     }
