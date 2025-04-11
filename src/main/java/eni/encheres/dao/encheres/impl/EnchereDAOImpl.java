@@ -17,11 +17,16 @@ public class EnchereDAOImpl implements EnchereDAO {
 
     private static final String INSERT_ENCHERE = "INSERT INTO ENCHERES (no_utilisateur, no_article, date_enchere, montant_enchere) VALUES (:no_utilisateur, :no_article, :date_enchere, :montant_enchere);";
     private static final String GET_HIGHER_MONTANT_ENCHERE_BY_NO_ARTICLE = "SELECT TOP 1 MAX(montant_enchere), E.no_utilisateur FROM ENCHERES AS E INNER JOIN UTILISATEURS AS U ON E.no_utilisateur = U.no_utilisateur WHERE no_article = :no_article GROUP BY E.no_utilisateur";
+    private static final String DELETE_BY_VENDEUR = "DELETE FROM ENCHERES WHERE no_utilisateur = :no_utilisateur";
+
 
     private final NamedParameterJdbcTemplate jdbcTemplate;
+    private final NamedParameterJdbcTemplate namedParameterJdbcTemplate;
 
-    public EnchereDAOImpl(NamedParameterJdbcTemplate jdbcTemplate) {
+
+    public EnchereDAOImpl(NamedParameterJdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedParameterJdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
+        this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
     }
 
     @Override
@@ -47,7 +52,9 @@ public class EnchereDAOImpl implements EnchereDAO {
 
     @Override
     public void deleteEnchereByEnchereur(long idUser) {
-
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("no_utilisateur", idUser);
+        this.namedParameterJdbcTemplate.update(DELETE_BY_VENDEUR, params);
     }
 
     static class MontantEtUtilisateurRowMapper implements RowMapper<Enchere> {

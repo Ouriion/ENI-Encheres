@@ -29,6 +29,9 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     private static final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente,  no_utilisateur, no_categorie) VALUES (:nomArticle, :description, :dateDebutEncheres, :dateFinEncheres, :miseAPrix, :prixVente, :noUtilisateur,:noCategorie)";
     private static final String UPDATE_PRICE = "UPDATE ARTICLES_VENDUS SET prix_vente = :prix_vente WHERE no_article = :no_article";
 
+    private static final String DELETE_BY_VENDEUR = "DELETE FROM ARTICLES_VENDUS WHERE no_utilisateur = :no_utilisateur";
+
+
     private final JdbcTemplate jdbcTemplate;
 
     private final NamedParameterJdbcTemplate namedParameterJdbcTemplate;
@@ -106,7 +109,9 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
 
     @Override
     public void deleteArticlesVenduByVendeur(long userId) {
-
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("no_utilisateur", userId);
+        this.namedParameterJdbcTemplate.update(DELETE_BY_VENDEUR, params);
     }
 
     @Override
