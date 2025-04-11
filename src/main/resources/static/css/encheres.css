@@ -17,3 +17,8 @@ td, th {
     padding: 5px;
     border-radius: 8px;
 }
+
+div#successModal {
+    position: sticky;
+    top: 0;
+}

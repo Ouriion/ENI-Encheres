@@ -84,7 +84,8 @@
                         <th data-th-text="#{eni-encheres.details-vente.telephone}"></th>
                         <td data-th-text="${articleVendu.getUtilisateur().getTelephone()}"></td>
                     </tr>
-                    <tr class="lh-lg" data-th-if="${utilisateur.getPseudo() != null && articleVendu.getDateFinEncheres() >= dateDuJour}">
+<!--                    <tr class="lh-lg" data-th-if="${utilisateur.getPseudo() != null && articleVendu.getDateFinEncheres() >= dateDuJour}">-->
+                    <tr class="lh-lg">
                         <th data-th-text="#{eni-encheres.details-vente.proposition}"></th>
                         <td>
                             <div data-th-if="${!errorMessage.isEmpty()}" class="alert alert-danger" data-th-text="${errorMessage}"></div>
@@ -98,8 +99,9 @@
                                         type="submit"
                                         class="btn btn-primary col-md-auto margin-left-btn"
                                         data-th-text="#{eni-encheres.details-vente.bouton-encherir}"
-                                        data-th-disabled="${(derniereEnchere != null && utilisateur.noUtilisateur == derniereEnchere.utilisateur.noUtilisateur) || utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur}"
-                                ></button>
+                                        onclick="showModal('successModal')">
+<!--                                        data-th-disabled="${(derniereEnchere != null && utilisateur.noUtilisateur == derniereEnchere.utilisateur.noUtilisateur) || utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur}"-->
+                                </button>
                             </form>
                         </td>
                     </tr>
@@ -115,4 +117,23 @@
             ></a>
         </div>
     </div>
+
+    <div id="successModal" th:style="'display:' + ${success ? 'block' : 'none'}">
+        <div>
+            <h3>Book Details</h3>
+            <p><strong>ID:</strong> <span th:text="${utilisateurConnecte.pseudo}"></span></p>
+            <a class="btn btn-outline-primary" role="button" onclick="hideModal('successModal')">Close</a>
+        </div>
+    </div>
+
+    <script>
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+    </script>
+
 </main>

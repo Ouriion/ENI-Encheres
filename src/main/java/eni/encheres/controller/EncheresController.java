@@ -58,6 +58,7 @@ public class EncheresController {
         model.addAttribute("enchere", new Enchere());
 
         try {
+            System.out.println(enchere.getMontantEnchere());
             enchereService.createEnchere(enchere, minValue);
         } catch (BusinessException e) {
             String errorMessage = e.getKeys().getFirst();
@@ -66,10 +67,12 @@ public class EncheresController {
                 ObjectError objectError = new ObjectError("globalError", key);
                 result.addError(objectError);
             });
+            model.addAttribute("success", true);
             model.addAttribute("errorMessage", errorMessage);
             return "vente/view-details-vente";
         }
 
+        model.addAttribute("success", true);
         return "redirect:/details-vente?id=" + idArticle;
     }
 

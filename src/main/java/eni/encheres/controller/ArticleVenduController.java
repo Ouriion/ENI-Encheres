@@ -228,6 +228,7 @@ public class ArticleVenduController {
         model.addAttribute("dateDuJour", LocalDate.now());
         model.addAttribute("enchere", new Enchere());
         model.addAttribute("errorMessage", "");
+        model.addAttribute("success", false);
 
         return "vente/view-details-vente";
     }
