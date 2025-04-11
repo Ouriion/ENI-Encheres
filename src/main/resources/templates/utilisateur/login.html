@@ -30,7 +30,6 @@
                 <p style="color: red;" data-th-text="#{eni-encheres.login.erreur-connexion}"></p>
             </th:block>
         </div>
-
         <div class="d-flex justify-content-center py-2">
             <button class="btn btn-success" type="submit" data-th-text="#{eni-encheres.login.bouton-connexion}"></button>
         </div>
@@ -38,7 +37,9 @@
     <div class="text-center my-3">
         <a data-th-href="@{/register}" data-th-text="#{eni-encheres.login.lien-vers-inscription}"></a>
     </div>
-
+    <div class="d-flex justify-content-center">
+        <a data-th-href="@{/register}" data-th-text="#{eni-encheres.login.lien-vers-mot-de-passe-oublie}"></a>
+    </div>
 </main>
 
 </html>
