@@ -1,6 +1,7 @@
 package eni.encheres.dao.utilisateur.impl;
 
 import eni.encheres.bo.Utilisateur;
+import eni.encheres.dao.articlevendu.impl.ArticleVenduDAOImpl;
 import eni.encheres.dao.utilisateur.UtilisateurDAO;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -14,12 +15,15 @@ import java.util.List;
 @Repository
 public class UtilisateurDAOImpl implements UtilisateurDAO {
 
+    private final static String SELECT_ALL = "SELECT * FROM UTILISATEURS";
     private final static String SELECT_USER_BY_USERNAME = "SELECT * FROM UTILISATEURS WHERE pseudo=:pseudo";
     private final static String SELECT_USER_BY_ID = "SELECT * FROM UTILISATEURS WHERE no_utilisateur=:no_utilisateur";
     private final static String SELECT_ALL_USERNAMES = "SELECT pseudo FROM UTILISATEURS";
     private final static String SELECT_ALL_EMAILS = "SELECT email FROM UTILISATEURS";
     private final static String INSERT_USER = "INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur)";
     private final static String DELETE_USER_BY_ID = "DELETE FROM UTILISATEURS WHERE no_utilisateur=:idUtilisateur";
+    private final static String UPDATE_USER_DESACTIVE = "UPDATE UTILISATEURS SET actif = 0 WHERE no_utilisateur = :no_utilisateur";
+    private final static String UPDATE_USER_REACTIVE = "UPDATE UTILISATEURS SET actif = 1 WHERE no_utilisateur = :no_utilisateur";
     private final static String UPDATE_USER = "UPDATE UTILISATEURS SET credit = :credit WHERE no_utilisateur = :no_utilisateur";
 
     private final NamedParameterJdbcTemplate jdbcTemplate;
@@ -84,6 +88,25 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         this.jdbcTemplate.update(DELETE_USER_BY_ID, params);
     }
 
+    @Override
+    public void desactivateUser(long userId) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("no_utilisateur", userId);
+        this.jdbcTemplate.update(UPDATE_USER_DESACTIVE, params);
+    }
+
+    @Override
+    public void reactivateUser(long userId) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("no_utilisateur", userId);
+        this.jdbcTemplate.update(UPDATE_USER_REACTIVE, params);
+    }
+
+    @Override
+    public List<Utilisateur> findAll() {
+        return this.jdbcTemplate.query(SELECT_ALL, new UtilisateurRowMapper());
+    }
+
     static class UtilisateurRowMapper implements RowMapper<Utilisateur> {
 
         @Override
@@ -102,6 +125,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
             user.setMotDePasse(rs.getString("mot_de_passe"));
             user.setCredit(rs.getInt("credit"));
             user.setAdministrateur(rs.getBoolean("administrateur"));
+            user.setActif(rs.getBoolean("actif"));
 
             return user;
         }

@@ -121,3 +121,7 @@ table#list {
 .card {
     border: 3px ridge var(--ut-orange);
 }
+
+td, th {
+    vertical-align: middle;
+}
