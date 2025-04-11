@@ -137,11 +137,6 @@ public void insertUser(Utilisateur utilisateur) {
         this.jdbcTemplate.update(UPDATE_USER_REACTIVE, params);
     }
 
-    @Override
-    public List<Utilisateur> findAll() {
-        return this.jdbcTemplate.query(SELECT_ALL, new UtilisateurRowMapper());
-    }
-
     static class UtilisateurRowMapper implements RowMapper<Utilisateur> {
 
         @Override
