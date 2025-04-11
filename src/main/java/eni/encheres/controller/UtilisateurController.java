@@ -2,7 +2,6 @@ package eni.encheres.controller;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
-import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.exception.BusinessException;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -12,9 +11,6 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
-
-import java.security.Principal;
-import java.util.List;
 
 @Controller
 @SessionAttributes({"utilisateurConnecte"})
@@ -105,7 +101,7 @@ public class UtilisateurController {
         if(utilisateurConnecte.getPseudo() == null) {
             return "utilisateur/login";
         }
-        return "utilisateur/displayProfile";
+        return "utilisateur/display-profile";
     }
 
     @GetMapping("/profile")
@@ -116,7 +112,7 @@ public class UtilisateurController {
         Utilisateur user = utilisateurService.getUserByPseudo(pseudo);
         model.addAttribute("user", user);
         model.addAttribute("articles", articleVenduService.consulterArticlesParVendeurEnCours(user.getNoUtilisateur()));
-        return "utilisateur/displayProfile";
+        return "utilisateur/display-profile";
     }
 
     @GetMapping("/profile/modify")
@@ -127,8 +123,7 @@ public class UtilisateurController {
         System.out.println("modify " + utilisateurConnecte.getNoUtilisateur());
         Utilisateur user = utilisateurService.getUserById(utilisateurConnecte.getNoUtilisateur());
         model.addAttribute("utilisateur", user);
-        return "utilisateur/modifyProfile";
-
+        return "utilisateur/modify-profile";
     }
 
     @PostMapping("/modifyProfile")
@@ -152,7 +147,7 @@ public class UtilisateurController {
                 ObjectError objectError = new ObjectError("globalError", key);
                 result.addError(objectError);
             });
-            return "utilisateur/modifyProfile";
+            return "utilisateur/modify-profile";
             }
         }
    }

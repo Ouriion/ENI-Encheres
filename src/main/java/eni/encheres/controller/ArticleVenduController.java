@@ -157,9 +157,11 @@ public class ArticleVenduController {
     }
 
     @GetMapping("/creer-vente")
-    public String displayCreateArticle(Model model,
-                                       @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte) {
-        if(utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() > 1) {
+    public String displayCreateArticle(
+            Model model,
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte
+    ) {
+        if(utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() >= 1) {
             ArticleVendu article = new ArticleVendu();
             Retrait retrait = new Retrait(utilisateurConnecte.getRue(),
                                           utilisateurConnecte.getCodePostal(),
@@ -176,7 +178,7 @@ public class ArticleVenduController {
                                 BindingResult bindingResult,
                                 @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte) {
 
-        if(utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() > 1) {
+        if(utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() >= 1) {
             System.out.println("Utilisateur connecté");
 
             if (!bindingResult.hasErrors()) {
