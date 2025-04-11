@@ -24,7 +24,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     private static final String SELECT_BY_ENCHEREUR = "SELECT DISTINCT " + SELECTED + " FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie WHERE E.no_utilisateur = ? AND (date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE));";
     private static final String SELECT_BY_ENCHEREUR_GAGNANT = "SELECT "+ SELECTED + " FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article AND prix_vente = montant_enchere INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie WHERE E.no_utilisateur = ? AND date_fin_encheres < CAST(GETDATE() AS DATE);";
     private static final String SELECT_BY_VENDEUR_TERMINE = "SELECT "+ SELECTED + " FROM ARTICLES_VENDUS A INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie WHERE A.no_utilisateur = ? AND date_fin_encheres < CAST(GETDATE() AS DATE);";
-    private static final String SELECT_BY_VENDEUR_ENCOURS = "SELECT "+ SELECTED + " FROM ARTICLES_VENDUS A INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie";
+    private static final String SELECT_BY_VENDEUR_ENCOURS = "SELECT " + SELECTED + " FROM ARTICLES_VENDUS A INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie;";
     private static final String SELECT_BY_VENDEUR_NONDEBUTE = "SELECT "+ SELECTED + " FROM ARTICLES_VENDUS A INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie WHERE A.no_utilisateur = ? AND date_debut_encheres > CAST(GETDATE() AS DATE);";
     private static final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente,  no_utilisateur, no_categorie) VALUES (:nomArticle, :description, :dateDebutEncheres, :dateFinEncheres, :miseAPrix, :prixVente, :noUtilisateur,:noCategorie)";
     private static final String UPDATE_PRICE = "UPDATE ARTICLES_VENDUS SET prix_vente = :prix_vente WHERE no_article = :no_article";
@@ -55,7 +55,9 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
 
     @Override
     public List<ArticleVendu> getArticleVenduByEnchereur(long enchereur) {
-        return jdbcTemplate.query(SELECT_BY_ENCHEREUR, new ArticleVenduRowMapper(), enchereur);
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("enchereur", enchereur);
+        return namedParameterJdbcTemplate.query(SELECT_BY_ENCHEREUR, namedParameters, new ArticleVenduRowMapper());
     }
 
     @Override
