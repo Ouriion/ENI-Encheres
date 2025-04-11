@@ -33,7 +33,6 @@ public class UtilisateurController {
             @AuthenticationPrincipal UserDetails userDetails,
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte
     ) {
-        userDetails.getAuthorities().forEach(System.out::println);
         Utilisateur user = utilisateurService.getUserByPseudo(userDetails.getUsername());
 
         utilisateurConnecte.setNoUtilisateur(user.getNoUtilisateur());
@@ -48,7 +47,7 @@ public class UtilisateurController {
         utilisateurConnecte.setCredit(user.getCredit());
         utilisateurConnecte.setAdministrateur(user.isAdministrateur());
 
-        System.out.println("Utilisateur connecté : " + user.getPseudo());
+        System.out.println("Connexion réussie : " + user.getPseudo());
 
         return "redirect:/";
     }
@@ -95,8 +94,7 @@ public class UtilisateurController {
 
     @GetMapping("/my-profile")
     String displayMyProfile(
-            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
-            Model model
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte
     ) {
         if(utilisateurConnecte.getPseudo() == null) {
             return "utilisateur/login";
