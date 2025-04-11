@@ -108,45 +108,46 @@ public class ArticleVenduController {
         model.addAttribute("typeArticleRadio", typeArticleRadio);
         model.addAttribute("status", StringUtils.join(status, " "));
 
-        List<ArticleVendu> filteredArticles = new ArrayList<>();
-        switch(typeArticleRadio) {
-            case "achats":
-                if(status != null) {
-                    //encheresOuvertes, encheresEnCours, encheresRemportees
-                    if(Arrays.stream(status).toList().contains("encheresOuvertes")) {
-                        //RAS, statut de base de la liste
-                        filteredArticles.addAll(todayArticles);
+        if(utilisateurConnecte != null && utilisateurConnecte.getPseudo() != null) {
+            List<ArticleVendu> filteredArticles = new ArrayList<>();
+            switch (typeArticleRadio) {
+                case "achats":
+                    if (status != null) {
+                        //encheresOuvertes, encheresEnCours, encheresRemportees
+                        if (Arrays.stream(status).toList().contains("encheresOuvertes")) {
+                            //RAS, statut de base de la liste
+                            filteredArticles.addAll(todayArticles);
+                        }
+                        if (Arrays.stream(status).toList().contains("encheresEnCours")) {
+                            filteredArticles.addAll(articleVenduService.consulterArticlesParEnchereur(utilisateurConnecte.getNoUtilisateur()));
+                        }
+                        if (Arrays.stream(status).toList().contains("encheresRemportees")) {
+                            filteredArticles.addAll(articleVenduService.consulterArticlesParEnchereurRemportee(utilisateurConnecte.getNoUtilisateur()));
+                        }
                     }
-                    if(Arrays.stream(status).toList().contains("encheresEnCours")) {
-                        filteredArticles.addAll(articleVenduService.consulterArticlesParEnchereur(utilisateurConnecte.getNoUtilisateur()));
+                    break;
+                case "ventes":
+                    if (status != null) {
+                        //mesVentesEnCours, mesVentesNonDebutees, mesVentesTerminees
+                        if (Arrays.stream(status).toList().contains("mesVentesEnCours")) {
+                            filteredArticles.addAll(articleVenduService.consulterArticlesParVendeurEnCours(utilisateurConnecte.getNoUtilisateur()));
+                        }
+                        if (Arrays.stream(status).toList().contains("mesVentesNonDebutees")) {
+                            filteredArticles.addAll(articleVenduService.consulterArticlesParVendeurNonDebutees(utilisateurConnecte.getNoUtilisateur()));
+                        }
+                        if (Arrays.stream(status).toList().contains("mesVentesTerminees")) {
+                            filteredArticles.addAll(articleVenduService.consulterArticlesParVendeurTerminee(utilisateurConnecte.getNoUtilisateur()));
+                        }
                     }
-                    if(Arrays.stream(status).toList().contains("encheresRemportees")) {
-                        filteredArticles.addAll(articleVenduService.consulterArticlesParEnchereurRemportee(utilisateurConnecte.getNoUtilisateur()));
-                    }
-                }
-                break;
-            case "ventes":
-                if(status != null) {
-                    //mesVentesEnCours, mesVentesNonDebutees, mesVentesTerminees
-                    if(Arrays.stream(status).toList().contains("mesVentesEnCours")) {
-                        filteredArticles.addAll(articleVenduService.consulterArticlesParVendeurEnCours(utilisateurConnecte.getNoUtilisateur()));
-                    }
-                    if(Arrays.stream(status).toList().contains("mesVentesNonDebutees")) {
-                        filteredArticles.addAll(articleVenduService.consulterArticlesParVendeurNonDebutees(utilisateurConnecte.getNoUtilisateur()));
-                    }
-                    if(Arrays.stream(status).toList().contains("mesVentesTerminees")) {
-                        filteredArticles.addAll(articleVenduService.consulterArticlesParVendeurTerminee(utilisateurConnecte.getNoUtilisateur()));
-                    }
-                }
-                break;
-            default:
-                filteredArticles = todayArticles;
-                break;
+                    break;
+                default:
+                    filteredArticles = todayArticles;
+                    break;
+            }
+            model.addAttribute("articles", new ArrayList<>(new LinkedHashSet<>(filteredArticles)));
+        } else {
+            model.addAttribute("articles", todayArticles);
         }
-
-        List<ArticleVendu> filteredArticlesWithoutDuplicates = new ArrayList<>(
-                new LinkedHashSet<>(filteredArticles));
-        model.addAttribute("articles", filteredArticlesWithoutDuplicates);
 
         model.addAttribute("today", LocalDate.now());
 

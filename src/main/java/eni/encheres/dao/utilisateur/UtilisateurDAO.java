@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 public interface UtilisateurDAO {
-
     Utilisateur findUserByPseudo(String pseudo);
     Utilisateur findUserById(long noUtilisateur);
     List<String> getAllUsernames();

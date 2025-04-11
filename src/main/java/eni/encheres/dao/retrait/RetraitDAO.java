@@ -9,5 +9,4 @@ public interface RetraitDAO extends Dao<Retrait> {
     void create(Retrait retrait, long noArticleVendu);
     List<Retrait> findAll();
     Retrait read(long noArticle);
-
 }

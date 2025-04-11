@@ -16,8 +16,11 @@ public class CategorieDAOImpl implements CategorieDAO {
     private static final String FIND_BY_ID = "SELECT no_categorie, libelle FROM CATEGORIES WHERE no_categorie = :no_categorie";
     private static final String FIND_ALL = "SELECT no_categorie, libelle FROM CATEGORIES";
 
-    @Autowired
-    private NamedParameterJdbcTemplate jdbcTemplate;
+    private final NamedParameterJdbcTemplate jdbcTemplate;
+
+    public CategorieDAOImpl(NamedParameterJdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
 
     @Override
     public Categorie read(long no_categorie) {

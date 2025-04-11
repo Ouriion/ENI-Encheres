@@ -1,5 +1,7 @@
 package eni.encheres.controller;
 
+import eni.encheres.bll.articlevendu.ArticleVenduService;
+import eni.encheres.bll.enchere.EnchereService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,9 +15,13 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 public class AdministrationController {
 
     private final UtilisateurService utilisateurService;
+    private final ArticleVenduService articleVenduService;
+    private final EnchereService enchereService;
 
-    public AdministrationController(UtilisateurService utilisateurService) {
+    public AdministrationController(UtilisateurService utilisateurService, ArticleVenduService articleVenduService, EnchereService enchereService) {
         this.utilisateurService = utilisateurService;
+        this.articleVenduService = articleVenduService;
+        this.enchereService = enchereService;
     }
 
     @GetMapping("administration")
@@ -41,6 +47,8 @@ public class AdministrationController {
     ) {
         System.out.println("user: " + userId);
         utilisateurService.desactivateUser(userId);
+        articleVenduService.supprimerArticlesParVendeur(userId);
+        enchereService.supprimerEncheresParEnchereur(userId);
         model.addAttribute("utilisateurs", utilisateurService.getAllUsers());
         return "/administration/administration.html";
     }

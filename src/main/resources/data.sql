@@ -16,53 +16,54 @@ DROP TABLE IF EXISTS  ARTICLES_VENDUS;
 DROP TABLE IF EXISTS  UTILISATEURS;
 DROP TABLE IF EXISTS  CATEGORIES;
 
---------- CREATION DES TABLES ----------
+    --------- CREATION DES TABLES ----------
 
 CREATE TABLE CATEGORIES (
-                            no_categorie   INTEGER IDENTITY(1,1) NOT NULL CONSTRAINT categorie_pk PRIMARY KEY,
-                            libelle        VARCHAR(250) NOT NULL
+    no_categorie   INTEGER IDENTITY(1,1) NOT NULL CONSTRAINT categorie_pk PRIMARY KEY,
+    libelle        VARCHAR(250) NOT NULL
 );
 
 CREATE TABLE ENCHERES (
-                          no_utilisateur   INTEGER NOT NULL,
-                          no_article       INTEGER NOT NULL,
-                          date_enchere     datetime NOT NULL,
-                          montant_enchere  INTEGER NOT NULL,
-                          constraint enchere_pk PRIMARY KEY (no_utilisateur, no_article)
+    no_utilisateur   INTEGER NOT NULL,
+    no_article       INTEGER NOT NULL,
+    date_enchere     datetime NOT NULL,
+    montant_enchere  INTEGER NOT NULL,
+    constraint enchere_pk PRIMARY KEY (no_utilisateur, no_article)
 );
 
 CREATE TABLE RETRAITS (
-                          no_article         INTEGER NOT NULL CONSTRAINT retrait_pk PRIMARY KEY,
-                          rue              VARCHAR(250) NOT NULL,
-                          code_postal      VARCHAR(5) NOT NULL,
-                          ville            VARCHAR(250) NOT NULL
+    no_article         INTEGER NOT NULL CONSTRAINT retrait_pk PRIMARY KEY,
+    rue              VARCHAR(250) NOT NULL,
+    code_postal      VARCHAR(5) NOT NULL,
+    ville            VARCHAR(250) NOT NULL
 );
 
 CREATE TABLE UTILISATEURS (
-                              no_utilisateur   INTEGER IDENTITY(1,1) NOT NULL CONSTRAINT utilisateur_pk PRIMARY KEY,
-                              pseudo           VARCHAR(250) NOT NULL,
-                              nom              VARCHAR(250) NOT NULL,
-                              prenom           VARCHAR(250) NOT NULL,
-                              email            VARCHAR(250) NOT NULL,
-                              telephone        VARCHAR(10),
-                              rue              VARCHAR(250) NOT NULL,
-                              code_postal      VARCHAR(5) NOT NULL,
-                              ville            VARCHAR(250) NOT NULL,
-                              mot_de_passe     VARCHAR(255) NOT NULL,
-                              credit           INTEGER NOT NULL,
-                              administrateur   bit NOT NULL
+    no_utilisateur   INTEGER IDENTITY(1,1) NOT NULL CONSTRAINT utilisateur_pk PRIMARY KEY,
+    pseudo           VARCHAR(250) NOT NULL,
+    nom              VARCHAR(250) NOT NULL,
+    prenom           VARCHAR(250) NOT NULL,
+    email            VARCHAR(250) NOT NULL,
+    telephone        VARCHAR(10),
+    rue              VARCHAR(250) NOT NULL,
+    code_postal      VARCHAR(5) NOT NULL,
+    ville            VARCHAR(250) NOT NULL,
+    mot_de_passe     VARCHAR(255) NOT NULL,
+    credit           INTEGER NOT NULL,
+    administrateur   bit NOT NULL
 );
 
 CREATE TABLE ARTICLES_VENDUS (
-                                 no_article                    INTEGER IDENTITY(1,1) NOT NULL CONSTRAINT articles_vendus_pk PRIMARY KEY,
-                                 nom_article                   VARCHAR(30) NOT NULL,
-                                 description                   VARCHAR(300) NOT NULL,
-                                 date_debut_encheres           DATE NOT NULL,
-                                 date_fin_encheres             DATE NOT NULL,
-                                 prix_initial                  INTEGER,
-                                 prix_vente                    INTEGER,
-                                 no_utilisateur                INTEGER NOT NULL,
-                                 no_categorie                  INTEGER NOT NULL
+    no_article                    INTEGER IDENTITY(1,1) NOT NULL CONSTRAINT articles_vendus_pk PRIMARY KEY,
+    nom_article                   VARCHAR(30) NOT NULL,
+    description                   VARCHAR(300) NOT NULL,
+    date_debut_encheres           DATE NOT NULL,
+    date_fin_encheres             DATE NOT NULL,
+    prix_initial                  INTEGER,
+    prix_vente                    INTEGER,
+    no_utilisateur                INTEGER NOT NULL,
+    no_categorie                  INTEGER NOT NULL
+
 );
 
 ALTER TABLE ARTICLES_VENDUS
@@ -98,7 +99,9 @@ ALTER TABLE ARTICLES_VENDUS
 
 
 -- NB : Les mots de passe sont password
-    INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur)
+
+INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur)
+
 VALUES ('admin', 'Mouse', 'Minnie', 'minnie.mouse@disney.com', '0123456789', '1 rue de Paris', '75001', 'Paris',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 1),
        ('user', 'Mouse', 'Mickey', 'mickey.mouse@disney.com', '0123456789', '1 rue de Brest', '29200', 'Brest',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 0);
 
@@ -143,7 +146,8 @@ IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 5) < 600
 UPDATE ARTICLES_VENDUS SET prix_vente = 600 WHERE no_article = 5;
 
 IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 6) < 50
-UPDATE ARTICLES_VENDUS SET prix_vente = 50, prix_initial = 30 WHERE no_article = 6;
+                                           UPDATE ARTICLES_VENDUS SET prix_vente = 50, prix_initial = 30 WHERE no_article = 6;
 
 IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 4) < 35
-UPDATE ARTICLES_VENDUS SET prix_vente = 35 WHERE no_article = 4;
+                                           UPDATE ARTICLES_VENDUS SET prix_vente = 35 WHERE no_article = 4;
+
