@@ -60,11 +60,6 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
                 "FROM ARTICLES_VENDUS A " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
                     "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie";
-    private static final String SELECT_BY_ID =
-            "SELECT *" +
-                    "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
-                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie" +
-                    "WHERE A.no_article = :noArticle";
 
     private static final String SELECT_BY_VENDEUR_NONDEBUTE =
             "SELECT "+ SELECTED + " " +
@@ -95,7 +90,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         MapSqlParameterSource namedParameters = new MapSqlParameterSource();
         namedParameters.addValue("noArticle", noArticle);
 
-        return jdbcTemplate.queryForObject(SELECT_BY_ID, namedParameters, new ArticleVenduRowMapper());
+        return namedParameterJdbcTemplate.queryForObject(SELECT_BY_ID, namedParameters, new ArticleVenduRowMapper());
     }
 
     @Override
@@ -142,7 +137,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         namedParameters.addValue("noUtilisateur", articleVendu.getUtilisateur().getNoUtilisateur());
         namedParameters.addValue("noCategorie", articleVendu.getCategorie().getNoCategorie());
 
-        jdbcTemplate.update(INSERT, namedParameters, keyHolder);
+        namedParameterJdbcTemplate.update(INSERT, namedParameters, keyHolder);
 
         if (keyHolder.getKey() != null) {
             // Mise à jour de l'identifiant du film auto-généré par la base

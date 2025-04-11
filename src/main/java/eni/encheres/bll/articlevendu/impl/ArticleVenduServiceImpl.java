@@ -93,6 +93,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         }
 
         if (isValid) {
+            articleVendu.setPrixVente(0);
             articleVenduDAO.creer(articleVendu);
 
             long noArticle = articleVendu.getNoArticle();
@@ -103,16 +104,6 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         } else {
             throw be;
         }
-    }
-
-    @Override
-    public List<Categorie> consulterCategories() {
-        return categorieDAO.findAll();
-    }
-
-    @Override
-    public Categorie consulterCategorieParId(int id) {
-        return categorieDAO.read(id);
     }
 
     /**

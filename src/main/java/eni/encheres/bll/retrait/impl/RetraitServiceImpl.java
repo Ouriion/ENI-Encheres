@@ -26,7 +26,7 @@ public class RetraitServiceImpl implements RetraitService {
         isValid &= validerdRetrait(retrait, be);
         isValid &= validerNoArticle(noArticle, be);
         isValid &= validerRue(retrait.getRue(), be);
-        isValid &= validerCodePostal(retrait.getCode_postal(), be);
+        isValid &= validerCodePostal(retrait.getCodePostal(), be);
         isValid &= validerVille(retrait.getVille(), be);
 
         if(!isValid) {

@@ -42,7 +42,7 @@ public class RetraitDAOImpl implements RetraitDAO {
         MapSqlParameterSource namedParameters = new MapSqlParameterSource();
         namedParameters.addValue("noArticle", noArticleVendu);
         namedParameters.addValue("rue", retrait.getRue());
-        namedParameters.addValue("codePostal", retrait.getCode_postal());
+        namedParameters.addValue("codePostal", retrait.getCodePostal());
         namedParameters.addValue("ville", retrait.getVille());
 
         jdbcTemplate.update(INSERT, namedParameters, keyHolder);
@@ -67,7 +67,7 @@ public class RetraitDAOImpl implements RetraitDAO {
         public Retrait mapRow(ResultSet rs, int rowNum) throws SQLException {
             Retrait r = new Retrait();
             r.setRue(rs.getString("rue"));
-            r.setCode_postal(rs.getString("code_postal"));
+            r.setCodePostal(rs.getString("code_postal"));
             r.setVille(rs.getString("ville"));
 
             // Association vers le membre

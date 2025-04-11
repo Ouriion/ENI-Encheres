@@ -40,15 +40,15 @@ public class ArticleVenduController {
     private final EnchereService enchereService;
     private final UtilisateurService utilisateurService;
     private final CategorieService categorieService;
-    private final UtilisateurService utilisateurService;
 
     public ArticleVenduController(ArticleVenduService articleVenduService, EnchereService enchereService, UtilisateurService utilisateurService, CategorieService categorieService) {
-    public ArticleVenduController(ArticleVenduService articleVenduService, UtilisateurService utilisateurService) {
         this.articleVenduService = articleVenduService;
         this.enchereService = enchereService;
         this.utilisateurService = utilisateurService;
         this.categorieService = categorieService;
     }
+
+    @GetMapping("/login")String displayLoginForm() {    return "utilisateur/login";}
 
     @ModelAttribute("utilisateurConnecte")
     public Utilisateur utilisateurConnecte() {
@@ -149,7 +149,6 @@ public class ArticleVenduController {
         model.addAttribute("today", LocalDate.now());
 
         return "index";
-        this.utilisateurService = utilisateurService;
     }
 
 
@@ -166,12 +165,6 @@ public class ArticleVenduController {
             return "vente/view-creer-vente";
         }
         return "redirect:/login";
-    }
-
-    @ModelAttribute("categoriesEnSession")
-    public List<Categorie> chargerGenres() {
-        System.out.println("Chargement en Session - CATEGORIES");
-        return articleVenduService.consulterCategories();
     }
 
     @PostMapping("/creer-vente")

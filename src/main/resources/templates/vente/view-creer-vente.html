@@ -31,7 +31,7 @@
         <div class="mb-3">
             <label for="inputCategorie" class="form-label">Catégorie</label>
             <select id="inputCategorie" class="form-select" th:field="*{categorie}">
-                <option th:each="categorie : ${categoriesEnSession}"
+                <option th:each="categorie : ${categoriesSession}"
                         th:text="${categorie.libelle}"
                         th:value="${categorie.noCategorie}">
                 </option>
@@ -42,8 +42,8 @@
         <!-- Prix -->
         <div class="mb-3">
             <label for="inputPrix" class="form-label">Mise à prix</label>
-            <input type="number" id="inputPrix" class="form-control" th:field="*{prixVente}"/>
-            <div th:replace="~{fragments/errors/error :: frag-error('prixVente')}"></div>
+            <input type="number" id="inputPrix" class="form-control" th:field="*{miseAPrix}"/>
+            <div th:replace="~{fragments/errors/error :: frag-error('miseAPrix')}"></div>
         </div>
 
         <!-- Début enchère -->
@@ -72,8 +72,8 @@
 
             <div class="mb-3">
                 <label for="inputCP" class="form-label">Code postal</label>
-                <input type="text" id="inputCP" class="form-control" th:field="*{retrait.code_postal}"/>
-                <div th:replace="~{fragments/errors/error :: frag-error('retrait.code_postal')}"></div>
+                <input type="text" id="inputCP" class="form-control" th:field="*{retrait.codePostal}"/>
+                <div th:replace="~{fragments/errors/error :: frag-error('retrait.codePostal')}"></div>
             </div>
 
             <div class="mb-3">
