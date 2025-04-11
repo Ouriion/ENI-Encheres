@@ -59,9 +59,12 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
             "SELECT "+ SELECTED + " " +
                 "FROM ARTICLES_VENDUS A " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
-                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie  " +
-                "WHERE A.no_utilisateur = ? AND " +
-                "(date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE));";
+                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie";
+    private static final String SELECT_BY_ID =
+            "SELECT *" +
+                    "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
+                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie" +
+                    "WHERE A.no_article = :noArticle";
 
     private static final String SELECT_BY_VENDEUR_NONDEBUTE =
             "SELECT "+ SELECTED + " " +
@@ -88,8 +91,11 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     }
 
     @Override
-    public ArticleVendu read(long id) {
-        return null;
+    public ArticleVendu read(long noArticle) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("noArticle", noArticle);
+
+        return jdbcTemplate.queryForObject(SELECT_BY_ID, namedParameters, new ArticleVenduRowMapper());
     }
 
     @Override
