@@ -154,10 +154,9 @@ public class ArticleVenduController {
         return "index";
     }
 
-
     @GetMapping("/creer-vente")
-    public String creerVente(Model model,
-                             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte) {
+    public String displayCreateArticle(Model model,
+                                       @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte) {
         if(utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() > 1) {
             ArticleVendu article = new ArticleVendu();
             Retrait retrait = new Retrait(utilisateurConnecte.getRue(),
@@ -171,9 +170,9 @@ public class ArticleVenduController {
     }
 
     @PostMapping("/creer-vente")
-    public String creerVente(@ModelAttribute("articleVendu") ArticleVendu articleVendu,
-                             BindingResult bindingResult,
-                              @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte) {
+    public String createArticle(@ModelAttribute("articleVendu") ArticleVendu articleVendu,
+                                BindingResult bindingResult,
+                                @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte) {
 
         if(utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() > 1) {
             System.out.println("Utilisateur connecté");
@@ -226,6 +225,4 @@ public class ArticleVenduController {
 
         return "vente/view-details-vente";
     }
-
-
 }

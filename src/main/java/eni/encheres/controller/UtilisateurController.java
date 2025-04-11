@@ -13,7 +13,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 
-import java.security.Principal;
 import java.util.List;
 
 @Controller
@@ -28,6 +27,7 @@ public class UtilisateurController {
         this.articleVenduService = articleVenduService;
     }
 
+    // Methode qui crée l'utilisateur après la connexion
     @GetMapping("/loginSuccess")
     String loginSuccess(
             @AuthenticationPrincipal UserDetails userDetails,
@@ -53,12 +53,14 @@ public class UtilisateurController {
         return "redirect:/";
     }
 
+    // Affiche le formulaire d'inscription
     @GetMapping("/register")
     String displayRegisterForm( Model model) {
         model.addAttribute("utilisateur", new Utilisateur());
         return "utilisateur/register";
     }
 
+    // Envoie les données du formulaire d'inscription
     @PostMapping("/register")
     String registerUser(
             @ModelAttribute("confirmationMdp") String confirmationMdp,
@@ -85,7 +87,8 @@ public class UtilisateurController {
         }
     }
 
-    @GetMapping("/deleteUser")
+    // Supprime un compte
+    @GetMapping("/delete-user")
     String deleteUser(
             @RequestParam("id") Long idUtilisateur
     ) {
@@ -93,15 +96,18 @@ public class UtilisateurController {
         return "redirect:/";
     }
 
-    @GetMapping("/myProfile")
+    // Affiche mon profil
+    @GetMapping("/my-profile")
     String displayProfile(
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
-//        System.out.println("username: " + utilisateurConnecte.getPseudo());
-//        model.addAttribute("utilisateur", utilisateurConnecte);
-        return "utilisateur/displayProfile";
+        Utilisateur user = utilisateurService.getUserByPseudo(utilisateurConnecte.getPseudo());
+        model.addAttribute("user", user);
+        return "utilisateur/display-profile";
     }
 
+    // Affiche le profil d'un autre utilisateur
     @GetMapping("/profile")
     String displayProfileUser(
             Model model,
@@ -114,7 +120,7 @@ public class UtilisateurController {
         model.addAttribute("user", user);
         List<ArticleVendu> articleVendus = articleVenduService.consulterArticlesParVendeurEnCours(user.getNoUtilisateur());
         model.addAttribute("articles", articleVendus);
-        return "utilisateur/displayProfile";
+        return "utilisateur/display-profile";
     }
 
 }
