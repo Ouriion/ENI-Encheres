@@ -1,8 +1,10 @@
 package eni.encheres.bll.utilisateur.impl;
 
+import ch.qos.logback.core.boolex.Matcher;
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.utilisateur.UtilisateurDAO;
+import eni.encheres.dao.utilisateur.impl.UtilisateurDAOImpl;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
@@ -10,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class UtilisateurServiceImpl implements UtilisateurService {
@@ -53,6 +56,44 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
+    public void updateUser(Utilisateur utilisateur, long  id, String confirmationMdp) throws BusinessException {
+        BusinessException businessException = new BusinessException();
+        boolean isValid = true;
+        isValid &= checkUsernameForUpdate(utilisateur.getPseudo(), id, businessException);
+        isValid &= checkEmailForUpdate(utilisateur.getEmail(), id, businessException);
+        isValid &= checkPassword(utilisateur.getMotDePasse(), confirmationMdp, businessException);
+
+        System.out.println("isValid " + isValid);
+
+        if(isValid) {
+            PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+            utilisateur.setMotDePasse(encoder.encode(utilisateur.getMotDePasse()));
+            System.out.println(utilisateur.getMotDePasse());
+            System.out.println("service : " + utilisateur);
+            utilisateurDAO.updateUser(utilisateur);
+        } else {
+            throw businessException;
+        }
+    }
+
+    @Override
+    public void updateUser(Utilisateur utilisateur, long  id, String confirmationMdp) throws BusinessException {
+        BusinessException businessException = new BusinessException();
+        boolean isValid = true;
+        isValid &= checkUsernameForUpdate(utilisateur.getPseudo(), id, businessException);
+        isValid &= checkEmailForUpdate(utilisateur.getEmail(), id, businessException);
+        isValid &= checkPassword(utilisateur.getMotDePasse(), confirmationMdp, businessException);
+
+        if(isValid) {
+            PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+            utilisateur.setMotDePasse(encoder.encode(utilisateur.getMotDePasse()));
+            utilisateurDAO.updateUser(utilisateur);
+        } else {
+            throw businessException;
+        }
+    }
+
+    @Override
     public void updateUserCredit(Utilisateur utilisateur, float nouveauCredit) {
         utilisateur.setCredit(nouveauCredit);
         utilisateurDAO.updateUserCredit(utilisateur);
@@ -61,6 +102,16 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     @Override
     public void deleteUser(Long idUtilisateur) {
         utilisateurDAO.deleteUser(idUtilisateur);
+    }
+
+    @Override
+    public void checkActualPassword(long noUtilisateur, String motDePasseActuel) throws BusinessException {
+        BusinessException businessException = new BusinessException();
+        System.out.println("service 2 : " + noUtilisateur);
+        Utilisateur utilisateurBDD = utilisateurDAO.findUserById(noUtilisateur);
+        if(!utilisateurBDD.getMotDePasse().equals(motDePasseActuel)){
+            businessException.addKey(BusinessCode.VALIDATION_USER_ACTUAL_PASSWORD_NOT_MATCH);
+        }
     }
 
     @Override
@@ -82,10 +133,10 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         List<String> usernameList = utilisateurDAO.getAllUsernames();
 
         for (String username : usernameList) {
-            if (username.equals(pseudo)) {
-                businessException.addKey(BusinessCode.VALIDATION_USER_PSEUDO_ALREADY_EXISTS);
-                return false;
-            }
+                if (username.equals(pseudo)) {
+                    businessException.addKey(BusinessCode.VALIDATION_USER_PSEUDO_ALREADY_EXISTS);
+                    return false;
+                }
         }
 
         if (!pseudo.matches(REGEX_USERNAME)) {
@@ -100,10 +151,10 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         List<String> emailList = utilisateurDAO.getAllEmails();
 
         for (String email1 : emailList) {
-            if (email1.equals(email)) {
-                businessException.addKey(BusinessCode.VALIDATION_USER_EMAIL_ALREADY_EXISTS);
-                return false;
-            }
+                if (email1.equals(email)) {
+                    businessException.addKey(BusinessCode.VALIDATION_USER_EMAIL_ALREADY_EXISTS);
+                    return false;
+                }
         }
 
         if(!email.matches(REGEX_EMAIL)) {
@@ -119,6 +170,42 @@ public class UtilisateurServiceImpl implements UtilisateurService {
             businessException.addKey(BusinessCode.VALIDATION_USER_PASSWORD_NOT_MATCH);
             return false;
         }
+        return true;
+    }
+
+    private boolean checkUsernameForUpdate(String pseudo, Long id, BusinessException businessException) {
+        List<Utilisateur> users = utilisateurDAO.findAll();
+
+        for (Utilisateur user : users) {
+            if (user.getPseudo().equals(pseudo) && user.getNoUtilisateur() != id) {
+                businessException.addKey(BusinessCode.VALIDATION_USER_PSEUDO_ALREADY_EXISTS);
+                return false;
+            }
+        }
+
+        if (!pseudo.matches(REGEX_USERNAME)) {
+            businessException.addKey(BusinessCode.VALIDATION_USER_INVALID_PSEUDO);
+            return false;
+        }
+
+        return true;
+    }
+
+    private boolean checkEmailForUpdate(String email, Long id, BusinessException businessException) {
+        List<Utilisateur> users = utilisateurDAO.findAll();
+
+        for (Utilisateur user : users) {
+            if (user.getEmail().equals(email) && user.getNoUtilisateur() != id) {
+                businessException.addKey(BusinessCode.VALIDATION_USER_EMAIL_ALREADY_EXISTS);
+                return false;
+            }
+        }
+
+        if(!email.matches(REGEX_EMAIL)) {
+            businessException.addKey(BusinessCode.VALIDATION_USER_INVALID_EMAIL);
+            return false;
+        }
+
         return true;
     }
 

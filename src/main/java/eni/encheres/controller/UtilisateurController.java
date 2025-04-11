@@ -93,28 +93,54 @@ public class UtilisateurController {
         return "redirect:/";
     }
 
-    @GetMapping("/myProfile")
+    @GetMapping("/profile")
     String displayProfile(
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
-//        System.out.println("username: " + utilisateurConnecte.getPseudo());
-//        model.addAttribute("utilisateur", utilisateurConnecte);
-        return "utilisateur/displayProfile";
-    }
-
-    @GetMapping("/profile")
-    String displayProfileUser(
-            Model model,
-            @RequestParam(name="user", required = true, defaultValue = "") String pseudo
-            ) {
-        if(pseudo.isBlank()) {
-            return "redirect:/";
+        if(utilisateurConnecte.getPseudo() == null) {
+            return "utilisateur/login";
         }
-        Utilisateur user = utilisateurService.getUserByPseudo(pseudo);
-        model.addAttribute("user", user);
-        List<ArticleVendu> articleVendus = articleVenduService.consulterArticlesParVendeurEnCours(user.getNoUtilisateur());
-        model.addAttribute("articles", articleVendus);
+        Utilisateur user = utilisateurService.getUserByPseudo(utilisateurConnecte.getPseudo());
+        model.addAttribute("utilisateur", user);
         return "utilisateur/displayProfile";
     }
 
-}
+    @GetMapping("/profile/modify")
+    public String editForm(
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            Model model
+    ) {
+        System.out.println("modify " + utilisateurConnecte.getNoUtilisateur());
+        Utilisateur user = utilisateurService.getUserById(utilisateurConnecte.getNoUtilisateur());
+        model.addAttribute("utilisateur", user);
+        return "utilisateur/modifyProfile";
+
+    }
+
+    @PostMapping("/modifyProfile")
+    public String updateUser(
+            @ModelAttribute("utilisateur") Utilisateur utilisateur,
+            @RequestParam("confirmationMdp") String confirmationMdp,
+            @RequestParam("noUtilisateur") Long noUtilisateur,
+            @RequestParam("motDePasseActuel") String motDePasseActuel,
+            BindingResult result
+    ) {
+        System.out.println("modifié : " + utilisateur);
+        if (result.hasErrors()) {
+            return "utilisateur/login";
+        }
+        try {
+            utilisateurService.checkActualPassword(utilisateur.getNoUtilisateur(), motDePasseActuel);
+            utilisateurService.updateUser(utilisateur, noUtilisateur, confirmationMdp);
+            return "redirect:/";
+        } catch (BusinessException e) {
+            e.getKeys().forEach(key -> {
+                ObjectError objectError = new ObjectError("globalError", key);
+                result.addError(objectError);
+            });
+            return "utilisateur/modifyProfile";
+            }
+        }
+   }
+

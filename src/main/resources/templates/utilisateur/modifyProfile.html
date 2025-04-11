@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr"
+      data-th-replace="~{layouts/layout :: layout(pageContent=~{:: .main-content}, pageTitle=~{:: title})}"
+>
+
+<title data-th-text="#{eni-encheres.modifyProfile.title}"></title>
+
+<main class="main-content">
+  <form th:action="@{/modifyProfile}"
+        method="POST"
+        data-th-object="${utilisateur}"
+        class="d-flex flex-column w-50 justify-content-center m-auto mb-3"
+  >
+    <input type="hidden" data-th-field="*{noUtilisateur}" />
+<!--    <input type="hidden" data-th-field="*{pseudo}" />-->
+    <div data-th-replace="~{fragments/errors :: frag-errors}"></div>
+    <div class="d-flex justify-content-center mb-3"><h2 data-th-text="#{eni-encheres.register.profil}"></h2></div>
+    <div class="d-flex mb-3">
+      <div class="col-md-6 px-2">
+        <label for="nom" class="flex-fill form-label" data-th-text="#{eni-encheres.register.nom}"></label>
+        <input id="nom" class="flex-fill form-control" type="text" name="nom" data-th-field="*{nom}" required>
+      </div>
+      <div class="col-md-6 px-2">
+        <label for="prenom" class="flex-fill form-label" data-th-text="#{eni-encheres.register.prenom}"></label>
+        <input id="prenom" class="flex-fill form-control" type="text" name="prenom" data-th-field="*{prenom}" required>
+      </div>
+    </div>
+    <div class="d-flex mb-3">
+      <div class="col-md-6 px-2">
+        <label for="pseudo" class="flex-fill form-label" data-th-text="#{eni-encheres.register.pseudo}"></label>
+        <input id="pseudo" class="flex-fill form-control" type="text" name="pseudo" data-th-field="*{pseudo}" required>
+      </div>
+      <div class="col-md-6 px-2">
+        <label for="email" class="flex-fill form-label" data-th-text="#{eni-encheres.register.email}"></label>
+        <input id="email" class="flex-fill form-control" type="email" name="email" data-th-field="*{email}" required>
+      </div>
+    </div>
+
+    <div class="d-flex mb-3">
+      <div class="col-md-6 px-2">
+        <label for="telephone" class="flex-fill form-label" data-th-text="#{eni-encheres.register.telephone}"></label>
+        <input id="telephone" class="flex-fill form-control" type="text" name="telephone" data-th-field="*{telephone}" required>
+      </div>
+      <div class="col-md-6 px-2">
+        <label for="rue" class="flex-fill form-label" data-th-text="#{eni-encheres.register.rue}"></label>
+        <input id="rue" class="flex-fill form-control" type="text" name="rue" data-th-field="*{rue}" required>
+      </div>
+    </div>
+    <div class="d-flex mb-3">
+      <div class="col-md-6 px-2">
+        <label for="codePostal" class="flex-fill form-label" data-th-text="#{eni-encheres.register.code-postal}"></label>
+        <input id="codePostal" class="flex-fill form-control" type="text" name="codePostal" data-th-field="*{codePostal}" required>
+      </div>
+      <div class="col-md-6 px-2">
+        <label for="ville" class="flex-fill form-label" data-th-text="#{eni-encheres.register.ville}"></label>
+        <input id="ville" class="flex-fill form-control" type="text" name="ville" data-th-field="*{ville}" required>
+      </div>
+    </div>
+    <div class="d-flex mb-3">
+      <div class="col-md-6 px-2">
+        <label for="motDePasseActuel" class="flex-fill form-label" data-th-text="#{eni-encheres.modifyProfile.mot-de-passe-actuel}"></label>
+        <input id="motDePasseActuel" class="flex-fill form-control" type="password" name="motDePasseActuel">
+      </div>
+    </div>
+    <div class="d-flex mb-3">
+      <div class="col-md-6 px-2">
+        <label for="motDePasseNouveau" class="flex-fill form-label" data-th-text="#{eni-encheres.modifyProfile.mot-de-passe-nouveau}"></label>
+        <input id="motDePasseNouveau" class="flex-fill form-control" type="password" name="motDePasseNouveau" data-th-field="*{motDePasse}">
+      </div>
+      <div class="col-md-6 px-2">
+        <label for="confirmationMdp" class="flex-fill form-label" data-th-text="#{eni-encheres.modifyProfile.confirmation-mot-de-passe}"></label>
+        <input id="confirmationMdp" class="flex-fill form-control" type="password" name="confirmationMdp">
+      </div>
+    </div>
+    <div class="d-flex justify-content-center py-2">
+      <button class="btn btn-primary m-2" type="submit" data-th-text="#{eni-encheres.modifyProfile.modifier}"></button>
+      <a class="btn btn-primary m-2" data-th-href="@{/}" data-th-text="#{eni-encheres.register.annuler}"></a>
+    </div>
+  </form>
+</main>
+
+</html>
