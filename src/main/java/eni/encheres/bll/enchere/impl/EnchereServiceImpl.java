@@ -9,6 +9,7 @@ import eni.encheres.dao.encheres.EnchereDAO;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class EnchereServiceImpl implements EnchereService {
@@ -26,6 +27,7 @@ public class EnchereServiceImpl implements EnchereService {
     }
 
     @Override
+    @Transactional
     public void createEnchere(Enchere enchere) throws BusinessException {
         BusinessException businessException = new BusinessException();
         boolean isValid = true;
@@ -53,22 +55,15 @@ public class EnchereServiceImpl implements EnchereService {
              // Ajout de l'enchere en BDD
             enchereDAO.insertEnchere(enchere);
 
+            // Mise à jour du prix de l'article par rapport au prix de l'enchère
+            enchere.getArticleVendu().setPrixVente(enchere.getMontantEnchere());
+
             // Maj du prix_vente de l'article
             articleVenduService.updatePrixVente(enchere.getArticleVendu());
         } else {
             throw businessException;
         }
 
-    }
-
-    @Override
-    public Enchere getHighestPriceByNoArticle(Long noArticle) {
-        Enchere enchere = enchereDAO.getHigherPriceByNoArticle(noArticle);
-        if(enchere != null) {
-            Utilisateur user = utilisateurService.getUserById(enchere.getUtilisateur().getNoUtilisateur());
-            enchere.setUtilisateur(user);
-        }
-        return enchere;
     }
 
     private boolean checkUserPoints(float credit, float montantEnchere, BusinessException businessException) {
@@ -85,5 +80,15 @@ public class EnchereServiceImpl implements EnchereService {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public Enchere getHighestPriceByNoArticle(Long noArticle) {
+        Enchere enchere = enchereDAO.getHigherPriceByNoArticle(noArticle);
+        if(enchere != null) {
+            Utilisateur user = utilisateurService.getUserById(enchere.getUtilisateur().getNoUtilisateur());
+            enchere.setUtilisateur(user);
+        }
+        return enchere;
     }
 }

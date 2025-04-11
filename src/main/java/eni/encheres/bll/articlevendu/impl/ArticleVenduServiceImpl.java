@@ -1,23 +1,37 @@
 package eni.encheres.bll.articlevendu.impl;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
+import eni.encheres.bll.retrait.RetraitService;
 import eni.encheres.bo.ArticleVendu;
-import eni.encheres.bo.Categorie;
+import eni.encheres.bo.Retrait;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import eni.encheres.dao.categorie.CategorieDAO;
-import org.springframework.beans.factory.annotation.Autowired;
+import eni.encheres.dao.retrait.RetraitDAO;
+import eni.encheres.exception.BusinessCode;
+import eni.encheres.exception.BusinessException;
+import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
+import eni.encheres.bo.Categorie;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
 public class ArticleVenduServiceImpl implements ArticleVenduService {
-  
-    private ArticleVenduDAO articleVenduDAO;
+
+    private  final RetraitService retraitService;
+    private final ArticleVenduDAO articleVenduDAO;
+    private final CategorieDAO categorieDAO;
+    private final RetraitDAO retraitDAO;
 
 
-    public ArticleVenduServiceImpl(ArticleVenduDAO articleVenduDAO) {
+    public ArticleVenduServiceImpl(RetraitService retraitService, ArticleVenduDAO articleVenduDAO,
+                                   CategorieDAO categorieDAO, RetraitDAO retraitDAO) {
+        this.retraitService = retraitService;
         this.articleVenduDAO = articleVenduDAO;
+        this.categorieDAO = categorieDAO;
+        this.retraitDAO = retraitDAO;
     }
 
     @Override
@@ -55,12 +69,121 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
 
     @Override
     public ArticleVendu consulterArticleVenduParId(long id) {
-        return null;
+        return articleVenduDAO.getArticleVenduById(id);
     }
 
     @Override
+    @Transactional
     public void creerArticleVendu(ArticleVendu articleVendu) {
-        articleVenduDAO.creer(articleVendu);
+
+        BusinessException be = new BusinessException();
+        boolean isValid = true;
+        isValid &= validerArticleVendu(articleVendu, be);
+        isValid &= validerNomArticle(articleVendu.getNomArticle(), be);
+        isValid &= validerDescriptionArticle(articleVendu.getDescription(), be);
+        isValid &= validerCategorie(articleVendu.getCategorie(), be);
+        isValid &= validerdDateDebutEncheres(articleVendu.getDateDebutEncheres(), be);
+        isValid &= validerdDateFinEncheres(articleVendu.getDateFinEncheres(), be);
+
+        try {
+            isValid &= retraitService.validerRetrait(articleVendu.getRetrait(), articleVendu.getNoArticle());
+        } catch (BusinessException e) {
+            List<String> exceptions = e.getKeys();
+            be.getKeys().addAll(exceptions);
+        }
+
+        if (isValid) {
+            articleVendu.setPrixVente(0);
+            articleVenduDAO.creer(articleVendu);
+
+            long noArticle = articleVendu.getNoArticle();
+            Retrait retrait = articleVendu.getRetrait();
+            retraitDAO.create(retrait, noArticle);
+
+
+        } else {
+            throw be;
+        }
     }
+
+    /**
+     * Validation d'un article vendu
+     */
+    private boolean validerArticleVendu(ArticleVendu a, BusinessException be) {
+        if (a == null) {
+            be.addKey(BusinessCode.VALIDATION_ARTICLE_NULL);
+            return false;
+        }
+        return true;
+    }
+
+    // Nom doit tree non nul
+    private boolean validerNomArticle(String nomArticle, BusinessException be) {
+        if (nomArticle == null || nomArticle.isBlank()) {
+            be.addKey(BusinessCode.VALIDATION_ARTICLE_NOM_NULL);
+            return false;
+        }
+        return true;
+    }
+
+    // Description doit être non nulle
+    private boolean validerDescriptionArticle(String description, BusinessException be) {
+        if (description == null || description.isBlank()) {
+            be.addKey(BusinessCode.VALIDATION_ARTICLE_DESCRIPTION_NULL);
+            return false;
+        }
+        return true;
+    }
+
+    private boolean validerCategorie(Categorie categorie, BusinessException be) {
+        if (categorie == null) {
+            be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_NULL);
+            return false;
+        }
+
+        // Valider que l'identifiant de la categorie est valide
+        if (categorie.getNoCategorie() <= 0) {
+            be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU);
+            return false;
+        }
+
+        // Valider que l'identifiant de la catégorie existe en base
+        // L'id doit exister - s'il n'existe pas il y aura levée de l'exception
+        // DataAccessException
+        // Il faut gérer les 2 cas
+        try {
+            Categorie categorieEnBase = categorieDAO.read(categorie.getNoCategorie());
+            if (categorieEnBase == null) {
+                be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU);
+                return false;
+            }
+        } catch (DataAccessException e) {
+            // Impossible de trouver le genre
+            be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU);
+            return false;
+        }
+
+        return true;
+    }
+
+    // DateDebutEncheres doit être non nulle
+    private boolean validerdDateDebutEncheres(LocalDate dateDebutEncheres, BusinessException be) {
+        if (dateDebutEncheres == null) {
+            be.addKey(BusinessCode.VALIDATION_ARTICLE_DDENCH_NULL);
+            return false;
+        }
+        return true;
+    }
+
+    // dateFinEncheres doit être non nulle
+    private boolean validerdDateFinEncheres(LocalDate dateFinEncheres, BusinessException be) {
+        if (dateFinEncheres == null) {
+            be.addKey(
+                    BusinessCode.VALIDATION_ARTICLE_DFENCH_NULL);
+            return false;
+        }
+        return true;
+    }
+
 }
 

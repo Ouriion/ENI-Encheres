@@ -74,10 +74,12 @@ public class UtilisateurController {
                 utilisateurService.createUser(utilisateur, confirmationMdp);
                 return "redirect:/";
             } catch (BusinessException e) {
+                System.out.println("Error 1" + e.getKeys());
                 e.getKeys().forEach(key -> {
                     ObjectError objectError = new ObjectError("globalError", key);
                     result.addError(objectError);
                 });
+                System.out.println("Error 2" + result.getAllErrors());
                 return "utilisateur/register";
             }
         }

@@ -31,24 +31,6 @@ IF (SELECT COUNT(*) FROM ARTICLES_VENDUS) < 4
         ('Canapé en cuir', 'Canapé 3 places en cuir véritable.', '2023-10-03', '2023-10-12', 800, NULL, 2, 3),
         ('Jeu de société', 'Jeu de société pour toute la famille.', '2023-10-07', '2023-10-17', 30, NULL, 2, 4);
 
-IF (SELECT COUNT(*) FROM ENCHERES) < 4
-    INSERT INTO ENCHERES (no_utilisateur, no_article, date_enchere, montant_enchere)
-    VALUES
-        (1, 5, '2023-10-02 10:00:00', 550),
-        (2, 5, '2023-10-03 11:00:00', 600),
-        (2, 6, '2023-10-06 12:00:00', 25),
-        (1, 6, '2023-10-08 14:00:00', 50),
-        (2, 4, '2023-10-09 15:00:00', 35);
-
-
-IF (SELECT COUNT(*) FROM RETRAITS) < 4
-    INSERT INTO RETRAITS (no_article, rue, code_postal, ville)
-    VALUES
-        (5, '1 rue de Paris', '75001', 'Paris'),
-        (6, '2 rue de Lyon', '69001', 'Lyon'),
-        (7, '3 rue de Marseille', '13001', 'Marseille'),
-        (4, '4 rue de Lille', '59000', 'Lille');
-
 -- Mettre à jour les dates de fin des enchères
 UPDATE ARTICLES_VENDUS
 SET date_fin_encheres = DATEADD(DAY, ABS(CHECKSUM(NEWID()) % 10), DATEADD(DAY, -1, GETDATE()))
@@ -56,7 +38,7 @@ WHERE date_fin_encheres < DATEADD(DAY, -1, GETDATE())
    OR date_fin_encheres > DATEADD(DAY, 20, GETDATE());
 
 -- Un article pas encore mis en vente
-UPDATE ARTICLES_VENDUS SET date_debut_encheres = DATEADD(DAY, 1, GETDATE()) WHERE no_article = 10;
+UPDATE ARTICLES_VENDUS SET date_debut_encheres = DATEADD(DAY, 1, GETDATE()) WHERE no_article = 6;
 -- Un article dont la vente est finie
 UPDATE ARTICLES_VENDUS SET date_fin_encheres = DATEADD(DAY, -1, GETDATE()) WHERE no_article = 3;
 
@@ -69,7 +51,36 @@ IF (SELECT COUNT(*) FROM ARTICLES_VENDUS) < 6
         ('Chaise de bureau', 'Chaise ergonomique pour le télétravail.', '2023-09-10', '2023-09-20', 80, NULL, 2, 3),
         ('Console de jeux', 'Console de jeux dernière génération.', '2023-09-12', '2023-09-22', 400, NULL, 2, 1);
 
-
 IF (COL_LENGTH('UTILISATEURS', 'actif') IS NULL)
     ALTER TABLE UTILISATEURS
     ADD actif bit NOT NULL DEFAULT 1;
+    
+IF (SELECT COUNT(*) FROM RETRAITS) < 8
+    INSERT INTO RETRAITS (no_article, rue, code_postal, ville)
+    VALUES
+        (1, '1 rue de Paris', '75001', 'Paris'),
+        (2, '2 rue de Lyon', '69001', 'Lyon'),
+        (3, '3 rue de Marseille', '13001', 'Marseille'),
+        (4, '4 rue de Lille', '59000', 'Lille'),
+        (5, '1 rue de Paris', '75001', 'Paris'),
+        (6, '2 rue de Lyon', '69001', 'Lyon'),
+        (7, '3 rue de Marseille', '13001', 'Marseille'),
+        (8, '4 rue de Lille', '59000', 'Lille');
+
+IF (SELECT COUNT(*) FROM ENCHERES) < 4
+    INSERT INTO ENCHERES (no_utilisateur, no_article, date_enchere, montant_enchere)
+    VALUES
+        (1, 5, '2023-10-02 10:00:00', 550),
+        (2, 5, '2023-10-03 11:00:00', 600),
+        (2, 6, '2023-10-06 12:00:00', 25),
+        (1, 6, '2023-10-08 14:00:00', 50),
+        (2, 4, '2023-10-09 15:00:00', 35);
+
+IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 5) < 600
+                                           UPDATE ARTICLES_VENDUS SET prix_vente = 600 WHERE no_article = 5;
+
+IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 6) < 50
+                                           UPDATE ARTICLES_VENDUS SET prix_vente = 50, prix_initial = 30 WHERE no_article = 5;
+
+IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 4) < 35
+                                           UPDATE ARTICLES_VENDUS SET prix_vente = 35 WHERE no_article = 5;

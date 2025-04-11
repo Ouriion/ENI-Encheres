@@ -15,6 +15,11 @@ public class BusinessException extends RuntimeException {
         super();
     }
 
+    public BusinessException(String message, List<String> keys) {
+        super(message);
+        this.keys = keys;
+    }
+
     public void addKey(String key) {
         keys.add(key);
     }

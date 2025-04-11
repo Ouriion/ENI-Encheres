@@ -5,6 +5,7 @@ import eni.encheres.bo.Categorie;
 import eni.encheres.bo.Retrait;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -59,9 +60,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
             "SELECT "+ SELECTED + " " +
                 "FROM ARTICLES_VENDUS A " +
                     "INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur " +
-                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie  " +
-                "WHERE A.no_utilisateur = ? AND " +
-                "(date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE));";
+                    "INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie";
 
     private static final String SELECT_BY_VENDEUR_NONDEBUTE =
             "SELECT "+ SELECTED + " " +
@@ -88,8 +87,11 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     }
 
     @Override
-    public ArticleVendu read(long id) {
-        return null;
+    public ArticleVendu read(long noArticle) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("noArticle", noArticle);
+
+        return namedParameterJdbcTemplate.queryForObject(SELECT_BY_ID, namedParameters, new ArticleVenduRowMapper());
     }
 
     @Override
@@ -136,7 +138,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         namedParameters.addValue("noUtilisateur", articleVendu.getUtilisateur().getNoUtilisateur());
         namedParameters.addValue("noCategorie", articleVendu.getCategorie().getNoCategorie());
 
-        jdbcTemplate.update(INSERT, namedParameters, keyHolder);
+        namedParameterJdbcTemplate.update(INSERT, namedParameters, keyHolder);
 
         if (keyHolder.getKey() != null) {
             // Mise à jour de l'identifiant du film auto-généré par la base
@@ -161,7 +163,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("prix_vente", articleVendu.getPrixVente());
         params.addValue("no_article", articleVendu.getNoArticle());
-        this.jdbcTemplate.update(UPDATE_PRICE, params);
+        this.namedParameterJdbcTemplate.update(UPDATE_PRICE, params);
     }
 
   static class ArticleVenduRowMapper implements RowMapper<ArticleVendu> {
