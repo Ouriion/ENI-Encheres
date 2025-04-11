@@ -83,7 +83,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         isValid &= validerDescriptionArticle(articleVendu.getDescription(), be);
         isValid &= validerCategorie(articleVendu.getCategorie(), be);
         isValid &= validerdDateDebutEncheres(articleVendu.getDateDebutEncheres(), be);
-        isValid &= validerdDateFinEncheres(articleVendu.getDateFinEncheres(), be);
+        isValid &= validerdDateFinEncheres(articleVendu.getDateFinEncheres(), articleVendu.getDateDebutEncheres(),be);
 
         try {
             isValid &= retraitService.validerRetrait(articleVendu.getRetrait(), articleVendu.getNoArticle());
@@ -176,12 +176,19 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     }
 
     // dateFinEncheres doit être non nulle
-    private boolean validerdDateFinEncheres(LocalDate dateFinEncheres, BusinessException be) {
+    private boolean validerdDateFinEncheres(LocalDate dateFinEncheres, LocalDate dateDebutEncheres,BusinessException be) {
         if (dateFinEncheres == null) {
             be.addKey(
                     BusinessCode.VALIDATION_ARTICLE_DFENCH_NULL);
             return false;
         }
+
+        if (dateFinEncheres.isBefore(dateDebutEncheres)) {
+            be.addKey(
+                    BusinessCode.VALIDATION_ARTICLE_DENCH_INVALIDE);
+            return false;
+        }
+
         return true;
     }
 
