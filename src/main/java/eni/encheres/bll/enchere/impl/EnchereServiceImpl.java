@@ -28,12 +28,12 @@ public class EnchereServiceImpl implements EnchereService {
 
     @Override
     @Transactional
-    public void createEnchere(Enchere enchere) throws BusinessException {
+    public void createEnchere(Enchere enchere, float minValue) throws BusinessException {
         BusinessException businessException = new BusinessException();
         boolean isValid = true;
 
         isValid &= checkUserPoints(enchere.getUtilisateur().getCredit(), enchere.getMontantEnchere(), businessException);
-        isValid &= checkMontantEnchere(enchere.getMontantEnchere(), enchere.getArticleVendu().getPrixVente(), businessException);
+        isValid &= checkMontantEnchere(enchere.getMontantEnchere(), minValue, businessException);
 
         if (isValid) {
              // recupere la dernière enchere la plus haute pour cet article

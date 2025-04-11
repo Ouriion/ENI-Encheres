@@ -18,7 +18,6 @@ import java.util.Map;
 public class UtilisateurServiceImpl implements UtilisateurService {
 
     private static final String REGEX_USERNAME = "^[a-zA-Z0-9]+$";
-
     private static final String REGEX_EMAIL = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
 
     private final UtilisateurDAO utilisateurDAO;
