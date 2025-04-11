@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class UtilisateurServiceImpl implements UtilisateurService {
@@ -49,6 +50,27 @@ public class UtilisateurServiceImpl implements UtilisateurService {
             PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
             utilisateur.setMotDePasse(encoder.encode(utilisateur.getMotDePasse()));
             utilisateurDAO.insertUser(utilisateur);
+        } else {
+            throw businessException;
+        }
+    }
+
+    @Override
+    public void updateUser(Utilisateur utilisateur, long  id, String confirmationMdp) throws BusinessException {
+        BusinessException businessException = new BusinessException();
+        boolean isValid = true;
+        isValid &= checkUsernameForUpdate(utilisateur.getPseudo(), id, businessException);
+        isValid &= checkEmailForUpdate(utilisateur.getEmail(), id, businessException);
+        isValid &= checkPassword(utilisateur.getMotDePasse(), confirmationMdp, businessException);
+
+        System.out.println("isValid " + isValid);
+
+        if(isValid) {
+            PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+            utilisateur.setMotDePasse(encoder.encode(utilisateur.getMotDePasse()));
+            System.out.println(utilisateur.getMotDePasse());
+            System.out.println("service : " + utilisateur);
+            utilisateurDAO.updateUser(utilisateur);
         } else {
             throw businessException;
         }
