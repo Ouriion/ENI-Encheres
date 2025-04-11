@@ -22,7 +22,6 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     private final static String DELETE_USER_BY_ID = "DELETE FROM UTILISATEURS WHERE no_utilisateur=:idUtilisateur";
     private final static String UPDATE_USER = "UPDATE UTILISATEURS SET credit = :credit WHERE no_utilisateur = :no_utilisateur";
 
-
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
     public UtilisateurDAOImpl(NamedParameterJdbcTemplate jdbcTemplate) {
@@ -67,7 +66,6 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         params.addValue("mot_de_passe", utilisateur.getMotDePasse());
         params.addValue("credit", utilisateur.getCredit());
         params.addValue("administrateur", utilisateur.isAdministrateur());
-
         jdbcTemplate.update(INSERT_USER, params);
     }
 
@@ -76,7 +74,6 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("no_utilisateur", utilisateur.getNoUtilisateur());
         params.addValue("credit", utilisateur.getCredit());
-
         this.jdbcTemplate.update(UPDATE_USER, params);
     }
 

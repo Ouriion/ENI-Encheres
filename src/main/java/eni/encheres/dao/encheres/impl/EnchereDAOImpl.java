@@ -4,7 +4,6 @@ import eni.encheres.bo.Enchere;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.encheres.EnchereDAO;
 import org.springframework.dao.DataAccessException;
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -32,7 +31,6 @@ public class EnchereDAOImpl implements EnchereDAO {
         params.addValue("no_article", enchere.getArticleVendu().getNoArticle());
         params.addValue("date_enchere", enchere.getDateEnchere());
         params.addValue("montant_enchere", enchere.getMontantEnchere());
-
         this.jdbcTemplate.update(INSERT_ENCHERE, params);
     }
 
@@ -53,8 +51,8 @@ public class EnchereDAOImpl implements EnchereDAO {
                 Enchere enchere = new Enchere();
                 Utilisateur utilisateur = new Utilisateur();
                 utilisateur.setNoUtilisateur(rs.getLong(2));
-                enchere.setMontantEnchere(rs.getFloat(1));  // Premier champ, MAX(montant_enchere)
-                enchere.setUtilisateur(utilisateur);   // Deuxième champ, no_utilisateur
+                enchere.setMontantEnchere(rs.getFloat(1));
+                enchere.setUtilisateur(utilisateur);
                 return enchere;
             }
 
