@@ -122,23 +122,25 @@ public class UtilisateurController {
     public String updateUser(
             @ModelAttribute("utilisateur") Utilisateur utilisateur,
             @RequestParam("confirmationMdp") String confirmationMdp,
-            @RequestParam("motDePasseNouveau") String motDePasseNouveau,
+            @RequestParam("noUtilisateur") Long noUtilisateur,
+            @RequestParam("motDePasseActuel") String motDePasseActuel,
             BindingResult result
     ) {
+        System.out.println("modifié : " + utilisateur);
         if (result.hasErrors()) {
             return "utilisateur/login";
-        } else {
-            try {
-                utilisateurService.updateUser(utilisateur, confirmationMdp);
-                return "redirect:/";
-            } catch (BusinessException e) {
-                e.getKeys().forEach(key -> {
-                    ObjectError objectError = new ObjectError("globalError", key);
-                    result.addError(objectError);
-                });
-                return "utilisateur/modifyProfile";
+        }
+        try {
+            utilisateurService.checkActualPassword(utilisateur.getNoUtilisateur(), motDePasseActuel);
+            utilisateurService.updateUser(utilisateur, noUtilisateur, confirmationMdp);
+            return "redirect:/";
+        } catch (BusinessException e) {
+            e.getKeys().forEach(key -> {
+                ObjectError objectError = new ObjectError("globalError", key);
+                result.addError(objectError);
+            });
+            return "utilisateur/modifyProfile";
             }
         }
    }
 
-}

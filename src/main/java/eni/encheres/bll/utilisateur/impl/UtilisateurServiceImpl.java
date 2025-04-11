@@ -55,10 +55,11 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
-    public void updateUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException {
+    public void updateUser(Utilisateur utilisateur, long  id, String confirmationMdp) throws BusinessException {
         BusinessException businessException = new BusinessException();
         boolean isValid = true;
-
+        isValid &= checkUsernameForUpdate(utilisateur.getPseudo(), id, businessException);
+        isValid &= checkEmailForUpdate(utilisateur.getEmail(), id, businessException);
         isValid &= checkPassword(utilisateur.getMotDePasse(), confirmationMdp, businessException);
 
         if(isValid) {
@@ -79,6 +80,16 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     @Override
     public void deleteUser(Long idUtilisateur) {
         utilisateurDAO.deleteUser(idUtilisateur);
+    }
+
+    @Override
+    public void checkActualPassword(long noUtilisateur, String motDePasseActuel) throws BusinessException {
+        BusinessException businessException = new BusinessException();
+        System.out.println("service 2 : " + noUtilisateur);
+        Utilisateur utilisateurBDD = utilisateurDAO.findUserById(noUtilisateur);
+        if(!utilisateurBDD.getMotDePasse().equals(motDePasseActuel)){
+            businessException.addKey(BusinessCode.VALIDATION_USER_PASSWORD_ACTUAL_NOT_MATCH);
+        }
     }
 
     @Override
@@ -137,6 +148,42 @@ public class UtilisateurServiceImpl implements UtilisateurService {
             businessException.addKey(BusinessCode.VALIDATION_USER_PASSWORD_NOT_MATCH);
             return false;
         }
+        return true;
+    }
+
+    private boolean checkUsernameForUpdate(String pseudo, Long id, BusinessException businessException) {
+        List<Utilisateur> users = utilisateurDAO.findAll();
+
+        for (Utilisateur user : users) {
+            if (user.getPseudo().equals(pseudo) && user.getNoUtilisateur() != id) {
+                businessException.addKey(BusinessCode.VALIDATION_USER_PSEUDO_ALREADY_EXISTS);
+                return false;
+            }
+        }
+
+        if (!pseudo.matches(REGEX_USERNAME)) {
+            businessException.addKey(BusinessCode.VALIDATION_USER_INVALID_PSEUDO);
+            return false;
+        }
+
+        return true;
+    }
+
+    private boolean checkEmailForUpdate(String email, Long id, BusinessException businessException) {
+        List<Utilisateur> users = utilisateurDAO.findAll();
+
+        for (Utilisateur user : users) {
+            if (user.getEmail().equals(email) && user.getNoUtilisateur() != id) {
+                businessException.addKey(BusinessCode.VALIDATION_USER_EMAIL_ALREADY_EXISTS);
+                return false;
+            }
+        }
+
+        if(!email.matches(REGEX_EMAIL)) {
+            businessException.addKey(BusinessCode.VALIDATION_USER_INVALID_EMAIL);
+            return false;
+        }
+
         return true;
     }
 
