@@ -91,4 +91,9 @@ public class EnchereServiceImpl implements EnchereService {
         }
         return enchere;
     }
+
+    @Override
+    public void supprimerEncheresParEnchereur(long userId) {
+        enchereDAO.deleteEnchereByEnchereur(userId);
+    }
 }
