@@ -22,7 +22,7 @@ public class SpringSecurityConfiguration {
         JdbcUserDetailsManager jdbcUserDetailsManager = new JdbcUserDetailsManager(dataSource);
 
         jdbcUserDetailsManager.setUsersByUsernameQuery("SELECT pseudo, mot_de_passe, 1 FROM UTILISATEURS WHERE pseudo = ?");
-        jdbcUserDetailsManager.setAuthoritiesByUsernameQuery("SELECT pseudo, administrateur FROM UTILISATEURS WHERE pseudo = ?");
+        jdbcUserDetailsManager.setAuthoritiesByUsernameQuery("SELECT * FROM (SELECT pseudo, (CASE administrateur WHEN 1 THEN 'ROLE_ADMIN' ELSE 'ROLE_MEMBRE' END) as role FROM UTILISATEURS UNION SELECT pseudo, 'ROLE_MEMBRE' as role FROM UTILISATEURS WHERE administrateur = 1) as all_roles WHERE pseudo = ?");
 
         return jdbcUserDetailsManager;
     }
@@ -32,6 +32,7 @@ public class SpringSecurityConfiguration {
         http.authorizeHttpRequests(auth -> {
                     auth
                             .requestMatchers("/myProfile").authenticated()
+                            .requestMatchers("/administration").hasRole("ADMIN")
                             .anyRequest().permitAll();
 //                            .requestMatchers( "/css/*").permitAll()
 //                            .requestMatchers( "/images/*").permitAll();

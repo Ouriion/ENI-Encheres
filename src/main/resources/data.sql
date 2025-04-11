@@ -51,6 +51,10 @@ IF (SELECT COUNT(*) FROM ARTICLES_VENDUS) < 6
         ('Chaise de bureau', 'Chaise ergonomique pour le télétravail.', '2023-09-10', '2023-09-20', 80, NULL, 2, 3),
         ('Console de jeux', 'Console de jeux dernière génération.', '2023-09-12', '2023-09-22', 400, NULL, 2, 1);
 
+IF (COL_LENGTH('UTILISATEURS', 'actif') IS NULL)
+    ALTER TABLE UTILISATEURS
+    ADD actif bit NOT NULL DEFAULT 1;
+    
 IF (SELECT COUNT(*) FROM RETRAITS) < 8
     INSERT INTO RETRAITS (no_article, rue, code_postal, ville)
     VALUES

@@ -63,6 +63,21 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         utilisateurDAO.deleteUser(idUtilisateur);
     }
 
+    @Override
+    public void desactivateUser(long userId) {
+        utilisateurDAO.desactivateUser(userId);
+    }
+
+    @Override
+    public void reactivateUser(long userId) {
+        utilisateurDAO.reactivateUser(userId);
+    }
+
+    @Override
+    public List<Utilisateur> getAllUsers() {
+        return utilisateurDAO.findAll();
+    }
+
     private boolean checkUsername(String pseudo, BusinessException businessException) {
         List<String> usernameList = utilisateurDAO.getAllUsernames();
 

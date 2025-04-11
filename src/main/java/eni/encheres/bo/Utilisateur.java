@@ -14,6 +14,7 @@ public class Utilisateur {
     private String motDePasse;
     private float credit;
     private boolean administrateur;
+    private boolean actif;
 
     public Utilisateur(long noUtilisateur, String pseudo, String nom, String prenom, String email, String telephone, String rue, String codePostal, String ville, String motDePasse, float credit, boolean administrateur) {
         this.noUtilisateur = noUtilisateur;
@@ -28,6 +29,7 @@ public class Utilisateur {
         this.motDePasse = motDePasse;
         this.credit = 10;
         this.administrateur = false;
+        this.actif = true;
     }
 
     public Utilisateur() {
@@ -127,5 +129,13 @@ public class Utilisateur {
 
     public void setAdministrateur(boolean administrateur) {
         this.administrateur = administrateur;
+    }
+
+    public boolean isActif() {
+        return actif;
+    }
+
+    public void setActif(boolean actif) {
+        this.actif = actif;
     }
 }
