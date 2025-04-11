@@ -5,6 +5,8 @@ import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bll.enchere.EnchereService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -14,8 +16,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
-import java.util.List;
-
 import java.util.List;
 
 @Controller
@@ -34,15 +34,20 @@ public class ArticleVenduController {
         this.categorieService = categorieService;
     }
 
-    @ModelAttribute("utilisateurConnecte")
-    public Utilisateur utilisateurConnecte() {
-        return new Utilisateur();
+    @GetMapping("/login")
+    String displayLoginForm() {
+        return "utilisateur/login";
     }
 
     @ModelAttribute("categoriesSession")
     public List<Categorie> loadCategories() {
         System.out.println("Chargement des categories");
         return categorieService.consulterCategories();
+    }
+
+    @ModelAttribute("utilisateurConnecte")
+    public Utilisateur utilisateurConnecte(@AuthenticationPrincipal UserDetails userDetails) {
+        return userDetails == null ? new Utilisateur() : utilisateurService.getUserByPseudo(userDetails.getUsername());
     }
 
     @GetMapping()
@@ -56,6 +61,7 @@ public class ArticleVenduController {
         model.addAttribute("typeArticleRadio", "achats");
         model.addAttribute("status", null);
         model.addAttribute("today", LocalDate.now());
+
         return "index";
     }
 
@@ -147,7 +153,7 @@ public class ArticleVenduController {
                               @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte) {
         System.out.println(utilisateurConnecte.getPseudo());
         if(utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() > 1) {
-            System.out.println("Utilisateur connecté");
+            System.out.println("Utilisateur connecté " + utilisateurConnecte.getPseudo());
             try{
                 articleVendu.setUtilisateur(utilisateurConnecte);
                 articleVenduService.creerArticleVendu(articleVendu);

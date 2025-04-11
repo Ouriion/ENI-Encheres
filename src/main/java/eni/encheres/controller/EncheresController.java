@@ -61,7 +61,6 @@ public class EncheresController {
 
         try {
             enchereService.createEnchere(enchere);
-
         } catch (BusinessException e) {
             String errorMessage = e.getKeys().getFirst();
             // recupere toutes les données dont on a besoin
