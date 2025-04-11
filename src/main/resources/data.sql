@@ -142,12 +142,12 @@ VALUES
     (2, 6, '2023-10-08 14:00:00', 50),
     (1, 4, '2023-10-09 15:00:00', 35);
 
-IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 5) < 600
+IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 5) IS NULL
 UPDATE ARTICLES_VENDUS SET prix_vente = 600 WHERE no_article = 5;
 
-IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 6) < 50
+IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 6) IS NULL
                                            UPDATE ARTICLES_VENDUS SET prix_vente = 50, prix_initial = 30 WHERE no_article = 6;
 
-IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 4) < 35
+IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 4) IS NULL
                                            UPDATE ARTICLES_VENDUS SET prix_vente = 35 WHERE no_article = 4;
 

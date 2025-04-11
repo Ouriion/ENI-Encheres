@@ -6,7 +6,6 @@ import eni.encheres.exception.BusinessException;
 import java.util.List;
 
 public interface UtilisateurService {
-
     Utilisateur getUserByPseudo(String pseudo);
 
     Utilisateur getUserById(long noUtilisateur);

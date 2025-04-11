@@ -14,8 +14,6 @@ import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 @Controller
 @SessionAttributes({"utilisateurConnecte"})
@@ -60,7 +58,7 @@ public class EncheresController {
         model.addAttribute("enchere", new Enchere());
 
         try {
-            enchereService.createEnchere(enchere);
+            enchereService.createEnchere(enchere, minValue);
         } catch (BusinessException e) {
             String errorMessage = e.getKeys().getFirst();
             // recupere toutes les données dont on a besoin

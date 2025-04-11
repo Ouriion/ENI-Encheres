@@ -23,7 +23,7 @@ public class RetraitServiceImpl implements RetraitService {
         BusinessException be = new BusinessException();
 
         boolean isValid = true;
-        isValid &= validerdRetrait(retrait, be);
+        isValid &= validerRetrait(retrait, be);
         isValid &= validerNoArticle(noArticle, be);
         isValid &= validerRue(retrait.getRue(), be);
         isValid &= validerCodePostal(retrait.getCodePostal(), be);
@@ -82,7 +82,7 @@ public class RetraitServiceImpl implements RetraitService {
         return null;
     }
 
-    private boolean validerdRetrait(Retrait retrait, BusinessException be) {
+    private boolean validerRetrait(Retrait retrait, BusinessException be) {
         if (retrait == null) {
             be.addKey(BusinessCode.VALIDATION_RETRAIT_NULL);
             return false;
