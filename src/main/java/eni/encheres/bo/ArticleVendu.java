@@ -49,6 +49,7 @@ public class ArticleVendu {
 
     @Override
     public int hashCode() {
+        System.out.println("hash : " +noArticle + ' ' +nomArticle);
         return Objects.hash(noArticle, nomArticle);
     }
 
