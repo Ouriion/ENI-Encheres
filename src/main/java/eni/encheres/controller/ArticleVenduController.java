@@ -89,23 +89,7 @@ public class ArticleVenduController {
         LocalDate today = LocalDate.now();
         List<ArticleVendu> allArticles = articleVenduService.consulterArticles();
         List<ArticleVendu> todayArticles = allArticles.stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(today) || articleVendu.getDateFinEncheres().isEqual(today)).toList();
-
-        model.addAttribute("recherche", recherche);
-        if(recherche != null || !recherche.isEmpty()) {
-            String rechercheTraite = NameUtils.stripDiacritics(recherche).toLowerCase().trim();
-            todayArticles = todayArticles.stream().filter(articleVendu -> {
-                String nomTraite = NameUtils.stripDiacritics(articleVendu.getNomArticle()).toLowerCase();
-                return nomTraite.contains(rechercheTraite);
-            }).toList();
-        }
-
-        model.addAttribute("categorieSearch", categorieSearchNo);
-        if(categorieSearchNo != null) {
-            int numeroCategorie = Integer.parseInt(categorieSearchNo);
-            if(numeroCategorie != 0) {
-                todayArticles = todayArticles.stream().filter(articleVendu -> articleVendu.getCategorie().getNoCategorie() == numeroCategorie).toList();
-            }
-        }
+        List<ArticleVendu> articles;
 
         model.addAttribute("typeArticleRadio", typeArticleRadio);
         model.addAttribute("status", StringUtils.join(status, " "));
@@ -146,11 +130,29 @@ public class ArticleVenduController {
                     filteredArticles = todayArticles;
                     break;
             }
-            model.addAttribute("articles", new ArrayList<>(new LinkedHashSet<>(filteredArticles)));
+            articles = new ArrayList<>(new LinkedHashSet<>(filteredArticles));
         } else {
-            model.addAttribute("articles", todayArticles);
+            articles = todayArticles;
         }
 
+        model.addAttribute("recherche", recherche);
+        if(recherche != null || !recherche.isEmpty()) {
+            String rechercheTraite = NameUtils.stripDiacritics(recherche).toLowerCase().trim();
+            articles = articles.stream().filter(articleVendu -> {
+                String nomTraite = NameUtils.stripDiacritics(articleVendu.getNomArticle()).toLowerCase();
+                return nomTraite.contains(rechercheTraite);
+            }).toList();
+        }
+
+        model.addAttribute("categorieSearch", categorieSearchNo);
+        if(categorieSearchNo != null) {
+            int numeroCategorie = Integer.parseInt(categorieSearchNo);
+            if(numeroCategorie != 0) {
+                articles = articles.stream().filter(articleVendu -> articleVendu.getCategorie().getNoCategorie() == numeroCategorie).toList();
+            }
+        }
+
+        model.addAttribute("articles", articles);
         model.addAttribute("today", LocalDate.now());
 
         return "index";
