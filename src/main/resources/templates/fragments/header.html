@@ -16,7 +16,7 @@
             <a th:href="'/creer-vente'" data-th-text="#{eni-encheres.navigation.vendre}"></a>
         </li>
         <li th:if="${#authorization.expression('isAuthenticated()')}">
-            <a th:href="'/profile'" data-th-text="#{eni-encheres.navigation.profil}"></a>
+            <a th:href="'/my-profile'" data-th-text="#{eni-encheres.navigation.profil}"></a>
         </li>
         <li th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
             <a th:href="'/administration'" data-th-text="#{eni-encheres.navigation.administration}"></a>

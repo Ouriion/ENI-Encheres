@@ -93,16 +93,25 @@ public class UtilisateurController {
         return "redirect:/";
     }
 
-    @GetMapping("/profile")
-    String displayProfile(
+    @GetMapping("/my-profile")
+    String displayMyProfile(
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
         if(utilisateurConnecte.getPseudo() == null) {
             return "utilisateur/login";
         }
-        Utilisateur user = utilisateurService.getUserByPseudo(utilisateurConnecte.getPseudo());
-        model.addAttribute("utilisateur", user);
+        return "utilisateur/displayProfile";
+    }
+
+    @GetMapping("/profile")
+    String displayProfile(
+            @RequestParam(value = "user", required = false) String pseudo,
+            Model model
+    ) {
+        Utilisateur user = utilisateurService.getUserByPseudo(pseudo);
+        model.addAttribute("user", user);
+        model.addAttribute("articles", articleVenduService.consulterArticlesParVendeurEnCours(user.getNoUtilisateur()));
         return "utilisateur/displayProfile";
     }
 
