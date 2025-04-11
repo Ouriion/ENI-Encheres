@@ -14,13 +14,15 @@ import java.util.List;
 @Repository
 public class UtilisateurDAOImpl implements UtilisateurDAO {
 
+    private final static String SELECT_ALL = "SELECT * FROM UTILISATEURS";
     private final static String SELECT_USER_BY_USERNAME = "SELECT * FROM UTILISATEURS WHERE pseudo=:pseudo";
     private final static String SELECT_USER_BY_ID = "SELECT * FROM UTILISATEURS WHERE no_utilisateur=:id";
     private final static String SELECT_ALL_USERNAMES = "SELECT pseudo FROM UTILISATEURS";
     private final static String SELECT_ALL_EMAILS = "SELECT email FROM UTILISATEURS";
+    private final static String SELECT_ALL_ID_BY_PSEUDO = "SELECT no_utilisateur FROM UTILISATEURS WHERE pseudo = :pseudo";
     private final static String INSERT_USER = "INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur)";
     private final static String DELETE_USER_BY_ID = "DELETE FROM UTILISATEURS WHERE no_utilisateur=:idUtilisateur";
-    private final static String UPDATE_USER = "UPDATE utilisateurs SET pseudo = :pseudo, nom = :nom, prenom = :prenom, email = :email, telephone = :telephone, rue = :rue, code_postal = :code_postal, ville = :ville, mot_de_passe = :mot_de_passe, credit = :credit, administrateur = :administrateur WHERE no_utilisateur=:id";
+    private final static String UPDATE_USER = "UPDATE utilisateurs SET pseudo = :pseudo, nom = :nom, prenom = :prenom, email = :email, telephone = :telephone, rue = :rue, code_postal = :code_postal, ville = :ville, mot_de_passe = :mot_de_passe, administrateur = :administrateur WHERE no_utilisateur=:id";
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
     public UtilisateurDAOImpl(NamedParameterJdbcTemplate jdbcTemplate) {
@@ -53,13 +55,24 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     }
 
     @Override
-    public void insertUser(Utilisateur utilisateur) {
-        MapSqlParameterSource params = new MapSqlParameterSource();
-        params.addValue("pseudo", utilisateur.getPseudo());
-        params.addValue("nom", utilisateur.getNom());
-        params.addValue("prenom", utilisateur.getPrenom());
-        params.addValue("email", utilisateur.getEmail());
-        params.addValue("telephone", utilisateur.getTelephone());
+    public List<Long> getUserIdByUsername(String pseudo) {
+        return jdbcTemplate.query(SELECT_ALL_ID_BY_PSEUDO, (rs, rowNum) -> rs.getLong("no_utilisateur"));
+    }
+
+    @Override
+    public List<Utilisateur> findAll() {
+        return this.jdbcTemplate.query(SELECT_ALL, new UtilisateurRowMapper());
+    }
+
+
+@Override
+public void insertUser(Utilisateur utilisateur) {
+    MapSqlParameterSource params = new MapSqlParameterSource();
+    params.addValue("pseudo", utilisateur.getPseudo());
+    params.addValue("nom", utilisateur.getNom());
+    params.addValue("prenom", utilisateur.getPrenom());
+    params.addValue("email", utilisateur.getEmail());
+    params.addValue("telephone", utilisateur.getTelephone());
         params.addValue("rue", utilisateur.getRue());
         params.addValue("code_postal", utilisateur.getCodePostal());
         params.addValue("ville", utilisateur.getVille());
@@ -82,12 +95,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         params.addValue("rue", utilisateur.getRue());
         params.addValue("code_postal", utilisateur.getCodePostal());
         params.addValue("ville", utilisateur.getVille());
-
-        Utilisateur utilisateurDAO = findUserById(utilisateur.getNoUtilisateur());
-        if (utilisateurDAO.getMotDePasse().equals(utilisateur.getMotDePasse())) {
-            params.addValue("mot_de_passe", utilisateur.getMotDePasse());
-        }
-        params.addValue("credit", utilisateur.getCredit());
+        params.addValue("mot_de_passe", utilisateur.getMotDePasse());
         params.addValue("administrateur", utilisateur.isAdministrateur());
         params.addValue("id", utilisateur.getNoUtilisateur());
 

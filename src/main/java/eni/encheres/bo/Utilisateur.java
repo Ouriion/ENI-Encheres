@@ -14,6 +14,7 @@ public class Utilisateur {
     private String motDePasse;
     private float credit;
     private boolean administrateur;
+    private String motDePasseNouveau;
 
     public Utilisateur(long noUtilisateur, String pseudo, String nom, String prenom, String email, String telephone, String rue, String codePostal, String ville, String motDePasse, float credit, boolean administrateur) {
         this.noUtilisateur = noUtilisateur;
@@ -113,6 +114,12 @@ public class Utilisateur {
         this.motDePasse = motDePasse;
     }
 
+    public String getMotDePasseNouveau() { return motDePasseNouveau; }
+
+    public void setMotDePasseNouveau(String motDePasseNouveau) {
+        this.motDePasseNouveau = motDePasseNouveau;
+    }
+
     public float getCredit() {
         return credit;
     }
@@ -127,5 +134,24 @@ public class Utilisateur {
 
     public void setAdministrateur(boolean administrateur) {
         this.administrateur = administrateur;
+    }
+
+    @Override
+    public String toString() {
+        return "Utilisateur{" +
+                "noUtilisateur=" + noUtilisateur +
+                ", pseudo='" + pseudo + '\'' +
+                ", nom='" + nom + '\'' +
+                ", prenom='" + prenom + '\'' +
+                ", email='" + email + '\'' +
+                ", telephone='" + telephone + '\'' +
+                ", rue='" + rue + '\'' +
+                ", codePostal='" + codePostal + '\'' +
+                ", ville='" + ville + '\'' +
+                ", motDePasse='" + motDePasse + '\'' +
+                ", credit=" + credit +
+                ", administrateur=" + administrateur +
+                ", motDePasseNouveau='" + motDePasseNouveau + '\'' +
+                '}';
     }
 }
