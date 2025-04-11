@@ -1,8 +1,0 @@
-<div data-th-fragment="frag-errors" class="alert alert-danger">
-    <p data-th-each="error: ${#fields.errors('global')}" data-th-text="${error}"></p>
-</div>
-
-
-<ul data-th-fragment="frag-error(inputName)" data-th-if="${#fields.hasErrors(inputName)}">
-    <li class="error" data-th-each="error : ${#fields.errors(inputName)}" data-th-text="${error}"></li>
-</ul>
