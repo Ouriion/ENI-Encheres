@@ -11,3 +11,9 @@ textarea {
 td, th {
     vertical-align: middle;
 }
+
+.details-vente {
+    background-color: rgba(245, 245, 245, 0.5) !important;
+    padding: 5px;
+    border-radius: 8px;
+}
