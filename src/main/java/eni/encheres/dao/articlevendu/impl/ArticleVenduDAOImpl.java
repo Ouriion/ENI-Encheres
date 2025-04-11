@@ -5,6 +5,7 @@ import eni.encheres.bo.Categorie;
 import eni.encheres.bo.Retrait;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -150,6 +151,11 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("id", id);
         return this.namedParameterJdbcTemplate.queryForObject(SELECT_BY_ID, params, new ArticleVenduRowMapper());
+    }
+
+    @Override
+    public void deleteArticlesVenduByVendeur(long userId) {
+
     }
 
     @Override

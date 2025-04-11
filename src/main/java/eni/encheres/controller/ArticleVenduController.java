@@ -1,7 +1,6 @@
 package eni.encheres.controller;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
-import eni.encheres.bll.retrait.RetraitService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
@@ -11,8 +10,9 @@ import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bll.enchere.EnchereService;
-import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -28,8 +28,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
-import java.util.List;
-
 import java.util.List;
 
 @Controller
@@ -48,17 +46,20 @@ public class ArticleVenduController {
         this.categorieService = categorieService;
     }
 
-    @GetMapping("/login")String displayLoginForm() {    return "utilisateur/login";}
-
-    @ModelAttribute("utilisateurConnecte")
-    public Utilisateur utilisateurConnecte() {
-        return new Utilisateur();
+    @GetMapping("/login")
+    String displayLoginForm() {
+        return "utilisateur/login";
     }
 
     @ModelAttribute("categoriesSession")
     public List<Categorie> loadCategories() {
         System.out.println("Chargement des categories");
         return categorieService.consulterCategories();
+    }
+
+    @ModelAttribute("utilisateurConnecte")
+    public Utilisateur utilisateurConnecte(@AuthenticationPrincipal UserDetails userDetails) {
+        return userDetails == null ? new Utilisateur() : utilisateurService.getUserByPseudo(userDetails.getUsername());
     }
 
     @GetMapping()
@@ -72,6 +73,7 @@ public class ArticleVenduController {
         model.addAttribute("typeArticleRadio", "achats");
         model.addAttribute("status", null);
         model.addAttribute("today", LocalDate.now());
+
         return "index";
     }
 
