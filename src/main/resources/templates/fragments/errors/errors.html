@@ -1,5 +1,5 @@
 <div xmlns:th="http://www.thymeleaf.org" data-th-fragment="frag-errors"
      class="cards alert alert-danger" th:if="${#fields.hasErrors('*')}">
     <!-- Affichage des Exceptions Métiers -->
-    <p data-th-each="err : ${#fields.errors('global')}" data-th-text="${err}"/>
+    <p data-th-each="err : ${#fields.errors('global')}" data-th-text="#{${err}}"/>
 </div>

@@ -19,6 +19,7 @@ public class BusinessCode {
     public static final String VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU = "eni-encheres.creer-vente.error.categorie.id";
     public static final String VALIDATION_ARTICLE_DDENCH_NULL = "eni-encheres.creer-vente.error.ddench";
     public static final String VALIDATION_ARTICLE_DFENCH_NULL = "eni-encheres.creer-vente.error.dfench";
+    public static final String VALIDATION_ARTICLE_DENCH_INVALIDE = "eni-encheres.creer-vente.error.dench";
     public static final String VALIDATION_RETRAIT_RUE_NULL = "eni-encheres.creer-vente.error.rue";
     public static final String VALIDATION_RETRAIT_CP_NULL = "eni-encheres.creer-vente.error.cp";
     public static final String VALIDATION_RETRAIT_VILLE_NULL = "eni-encheres.creer-vente.error.ville";
