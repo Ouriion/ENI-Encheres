@@ -107,11 +107,12 @@
             </div>
         </div>
         <div class="mt-5 mx-auto text-align-center">
-            <button
-                    data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour}"
+            <a
+                   data-th-href="@{/}"
+                    data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour || utilisateur.getPseudo() == null}"
                     data-th-text="#{eni-encheres.details-vente.bouton-back}"
                     class="btn btn-primary btn-back"
-            ></button>
+            ></a>
         </div>
     </div>
 </main>
