@@ -233,6 +233,32 @@ public class ArticleVenduController {
         }
     }
 
+    @GetMapping("/annuler-vente")
+    public String confirmAnnulerVente(
+            RedirectAttributes redirectAttributes,
+            @RequestParam("id") Long idArticleVendu
+    ) {
+        redirectAttributes.addFlashAttribute("question", true);
+        redirectAttributes.addFlashAttribute("modalMessage", "eni-encheres.modal.confirmer-annuler-vente");
+        return "redirect:/details-vente?id=" + idArticleVendu;
+    }
+
+    @PostMapping("/annuler-vente")
+    public String annulerVente(
+            RedirectAttributes redirectAttributes,
+            @RequestParam("id") Long idArticleVendu
+    ) {
+        ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
+
+        if(articleVendu != null && articleVendu.getDateDebutEncheres().isBefore(LocalDate.now())) {
+            articleVenduService.supprimerArticleParNoArticle(idArticleVendu);
+            redirectAttributes.addFlashAttribute("success", true);
+            redirectAttributes.addFlashAttribute("modalMessage", "eni-encheres.modal.vente-annulee");
+        }
+
+        return "redirect:/";
+    }
+
     @GetMapping("/details-vente")
     public String displayDetailVente(
             @RequestParam("id") Long idArticleVendu,

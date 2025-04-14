@@ -31,6 +31,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     private static final String DELETE_BY_VENDEUR = "DELETE FROM ARTICLES_VENDUS WHERE no_utilisateur = :no_utilisateur";
     private static final String UPDATE_ARTICLE = "UPDATE ARTICLES_VENDUS SET nom_article = :nomArticle, description = :description, date_debut_encheres = :dateDebutEncheres, date_fin_encheres = :dateFinEncheres, prix_initial = :miseAPrix, prix_vente = :prixVente, no_utilisateur = :noUtilisateur, no_categorie = :noCategorie WHERE no_article = :idArticle";
     private static final String DELETE_BY_VENDEUR = "DELETE FROM ARTICLES_VENDUS WHERE no_utilisateur = :no_utilisateur AND (date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE))";
+    private static final String DELETE_BY_NUM = "DELETE FROM ARTICLES_VENDUS WHERE no_article = :no_article";
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -122,6 +123,13 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("no_utilisateur", userId);
         this.namedParameterJdbcTemplate.update(DELETE_BY_VENDEUR, params);
+    }
+
+    @Override
+    public void deleteArticlesVenduByNum(long idArticleVendu) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("no_article", idArticleVendu);
+        this.namedParameterJdbcTemplate.update(DELETE_BY_NUM, params);
     }
 
     @Override

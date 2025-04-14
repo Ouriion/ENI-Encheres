@@ -17,4 +17,5 @@ public interface ArticleVenduDAO extends Dao<ArticleVendu> {
     ArticleVendu getArticleVenduById(long id);
     void deleteArticlesVenduByVendeur(long userId);
     void updateArticleVendu(ArticleVendu articleVendu, long idArticle);
+    void deleteArticlesVenduByNum(long idArticleVendu);
 }
