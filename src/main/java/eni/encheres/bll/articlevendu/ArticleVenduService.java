@@ -17,4 +17,5 @@ public interface ArticleVenduService {
     void creerArticleVendu(ArticleVendu articleVendu);
     void updatePrixVente(ArticleVendu articleVendu);
     void supprimerArticlesParVendeur(long userId);
+    void supprimerArticleParNoArticle(long idArticleVendu);
 }

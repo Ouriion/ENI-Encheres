@@ -1,0 +1,8 @@
+<dialog th:fragment="modal-question" th:open="${question != null && question == true}" id="questionModal">
+  <form method="dialog">
+    <h3 th:text="#{eni-encheres.modal.confirmer-annuler-vente.btn.confirmer} + ' ?'"></h3>
+    <p th:if="${messageModal != null}" th:text="#{${messageModal}}"></p>
+    <button th:text="#{eni-encheres.modal.confirmer-annuler-vente.btn.annuler}" class="btn btn-outline-light" id="close" type="reset"></button>
+    <button th:text="#{eni-encheres.modal.confirmer-annuler-vente.btn.confirmer}" class="btn btn-outline-primary" id="confirm" type="submit"></button>
+  </form>
+</dialog>

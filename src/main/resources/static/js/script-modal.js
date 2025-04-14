@@ -1,10 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
     const closeButton = document.getElementById("close");
-    const dialog = document.getElementById("successModal");
+    let dialog = document.getElementById("successModal");
+
+    if(dialog === null){
+        dialog = document.getElementById("questionModal");
+    }
 
     function openCheck(dialog) {
         if (dialog.open) {
-            console.log("Dialog open");
             dialog.close();
             dialog.showModal();
             //close then open to trigger ::backdrop css
