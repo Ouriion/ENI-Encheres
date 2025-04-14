@@ -19,6 +19,11 @@
         class="mb-5 mt-5"
         data-th-text="${derniereEnchere.getUtilisateur().getPseudo()} + ' ' + #{eni-encheres.details-vente.h1-vente-finie-non-remportee}">
     </h1>
+    <p class="alert alert-primary text-center mb-4"
+       data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour}"
+       data-th-text="#{eni-encheres.details-vente.alerte-vente-non-commencee} + ' ' + ${(articleVendu.getDateDebutEncheres().getDayOfMonth() <= 9 ? '0'+articleVendu.getDateDebutEncheres().getDayOfMonth() : articleVendu.getDateDebutEncheres().getDayOfMonth())
+                      + '-' + (articleVendu.getDateDebutEncheres().getMonthValue() <= 9 ? '0'+articleVendu.getDateDebutEncheres().getMonthValue() : articleVendu.getDateDebutEncheres().getMonthValue())
+                      + '-' + articleVendu.getDateDebutEncheres().getYear()}"></p>
     <div class="d-flex flex-column">
         <div class="d-flex justify-content-center details-vente">
             <!-- PHOTO -->
@@ -89,7 +94,10 @@
                         <th data-th-text="#{eni-encheres.details-vente.acquereur}"></th>
                         <td data-th-text="${derniereEnchere.getUtilisateur().getPseudo() + ' ('  + derniereEnchere.getUtilisateur().getTelephone() + ')'}"></td>
                     </tr>
-                    <tr class="lh-lg" data-th-if="${utilisateur.getPseudo() != null && articleVendu.getDateFinEncheres() >= dateDuJour}">
+                    <tr class="lh-lg" data-th-if="${
+                    utilisateur.getPseudo() != null &&
+                    articleVendu.getDateFinEncheres() >= dateDuJour &&
+                    articleVendu.getDateDebutEncheres() < dateDuJour}">
                         <th data-th-text="#{eni-encheres.details-vente.proposition}"></th>
                         <td>
                             <div data-th-if="${!errorMessage.isEmpty()}" class="alert alert-danger" data-th-text="${errorMessage}"></div>
@@ -103,7 +111,7 @@
                                   class="col-md-5 row form-encherir"
                             >
                                 <input type=number style="max-width: fit-content; min-width: max-content;" class="form-control col" data-th-field="*{montantEnchere}"
-                                       data-th-disabled="${utilisateurConnecte.isActif() == false}">
+                                       data-th-disabled="${utilisateurConnecte.isActif() == false || utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur}">
                                 <button
                                         type="submit"
                                         class="btn btn-primary col-md-auto margin-left-btn"
@@ -124,8 +132,20 @@
                    data-th-href="@{/}"
                     data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour || utilisateur.getPseudo() == null}"
                     data-th-text="#{eni-encheres.details-vente.bouton-back}"
-                    class="btn btn-primary btn-back"
+                    class="btn btn-primary btn-back m-2"
             ></a>
+            <a
+                    data-th-href="@{/modifier-vente(id=${articleVendu.noArticle})}"
+                    class="btn btn-primary m-2"
+                    data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}"
+                    data-th-text="#{eni-encheres.details-vente.modifier-vente}">
+            </a>
+            <a
+                    data-th-href="@{/}"
+                    class="btn btn-primary m-2"
+                    data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}"
+                    data-th-text="#{eni-encheres.details-vente.annuler-vente}">
+            </a>
         </div>
     </div>
 </main>
