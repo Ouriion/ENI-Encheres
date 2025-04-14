@@ -120,11 +120,5 @@
         </div>
         <output></output>
     </div>
-    <dialog th:open="${success != null && success == true}" id="successModal">
-        <form method="dialog">
-            <h3 th:text="#{eni-encheres.modal.succes} + ' !'"></h3>
-            <p th:text="#{eni-encheres.modal.enchere} + ', ' + ${utilisateurConnecte.pseudo} + '.'"></p>
-            <button th:text="#{eni-encheres.modal.fermer}" class="btn btn-outline-light" id="close" type="reset">Close</button>
-        </form>
-    </dialog>
+    <dialog th:replace="~{fragments/modal-success :: modal-success}"></dialog>
 </main>
