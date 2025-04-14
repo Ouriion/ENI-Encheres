@@ -46,7 +46,6 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
             cookie.setMaxAge(0);
         }
         cookie.setPath("/");
-        System.out.println(request.getSession().getMaxInactiveInterval());
         response.addCookie(cookie);
         // Redirection vers l'accueil (ou autre)
         response.sendRedirect("/");
