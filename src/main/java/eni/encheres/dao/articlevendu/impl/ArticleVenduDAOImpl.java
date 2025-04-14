@@ -28,6 +28,8 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     private static final String SELECT_BY_VENDEUR_NONDEBUTE = "SELECT "+ SELECTED + " FROM ARTICLES_VENDUS A INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie WHERE A.no_utilisateur = :vendeur AND date_debut_encheres > CAST(GETDATE() AS DATE);";
     private static final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente,  no_utilisateur, no_categorie) VALUES (:nomArticle, :description, :dateDebutEncheres, :dateFinEncheres, :miseAPrix, :prixVente, :noUtilisateur,:noCategorie)";
     private static final String UPDATE_PRICE = "UPDATE ARTICLES_VENDUS SET prix_vente = :prix_vente WHERE no_article = :no_article";
+    private static final String DELETE_BY_VENDEUR = "DELETE FROM ARTICLES_VENDUS WHERE no_utilisateur = :no_utilisateur";
+    private static final String UPDATE_ARTICLE = "UPDATE ARTICLES_VENDUS SET nom_article = :nomArticle, description = :description, date_debut_encheres = :dateDebutEncheres, date_fin_encheres = :dateFinEncheres, prix_initial = :miseAPrix, prix_vente = :prixVente, no_utilisateur = :noUtilisateur, no_categorie = :noCategorie WHERE no_article = :idArticle";
     private static final String DELETE_BY_VENDEUR = "DELETE FROM ARTICLES_VENDUS WHERE no_utilisateur = :no_utilisateur AND (date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE))";
 
     private final JdbcTemplate jdbcTemplate;
@@ -120,6 +122,21 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("no_utilisateur", userId);
         this.namedParameterJdbcTemplate.update(DELETE_BY_VENDEUR, params);
+    }
+
+    @Override
+    public void updateArticleVendu(ArticleVendu articleVendu, long idArticle) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("idArticle", idArticle);
+        params.addValue("nomArticle", articleVendu.getNomArticle());
+        params.addValue("description", articleVendu.getDescription());
+        params.addValue("dateDebutEncheres", articleVendu.getDateDebutEncheres());
+        params.addValue("dateFinEncheres", articleVendu.getDateFinEncheres());
+        params.addValue("miseAPrix", articleVendu.getMiseAPrix());
+        params.addValue("prixVente", articleVendu.getPrixVente());
+        params.addValue("noUtilisateur", articleVendu.getUtilisateur().getNoUtilisateur());
+        params.addValue("noCategorie", articleVendu.getCategorie().getNoCategorie());
+        this.namedParameterJdbcTemplate.update(UPDATE_ARTICLE, params);
     }
 
     @Override

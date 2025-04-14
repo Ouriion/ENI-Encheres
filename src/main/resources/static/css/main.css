@@ -149,7 +149,7 @@ button {
     display: inline-block;
     font-size: 16px;
     border-radius: 12px;
-    cursor: inherit !important;
+    cursor: pointer;
 }
 
 a:has(*) {
