@@ -4,16 +4,12 @@ import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.enchere.EnchereService;
 import eni.encheres.bll.retrait.RetraitService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
-import eni.encheres.bo.ArticleVendu;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Controller
 @SessionAttributes({ "utilisateurConnecte" })
@@ -52,10 +48,8 @@ public class AdministrationController {
             Model model,
             @RequestParam(value = "user", required = true) long userId
     ) {
-        List<ArticleVendu> articlesConcernes =  new ArrayList<>(articleVenduService.consulterArticlesParVendeurEnCours(userId));
-        articlesConcernes.addAll(articleVenduService.consulterArticlesParVendeurNonDebutees(userId));
         utilisateurService.desactivateUser(userId);
-        if(!articlesConcernes.isEmpty()) retraitService.supprimerRetraitsParNoArticles(articlesConcernes.stream().map(ArticleVendu::getNoArticle).toList());
+        retraitService.supprimerRetraitsParVendeur(userId);
         enchereService.supprimerEncheresParEnchereur(userId);
         articleVenduService.supprimerArticlesParVendeur(userId);
         model.addAttribute("utilisateurs", utilisateurService.getAllUsers());

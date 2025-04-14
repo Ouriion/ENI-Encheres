@@ -9,5 +9,5 @@ public interface RetraitService {
     boolean validerRetrait(Retrait retrait, long noArticle) throws BusinessException;
     Retrait consulterRetraitParNoArticle(long noArticle);
     List<Retrait> consulterRetraits();
-    void supprimerRetraitsParNoArticles(List<Long> noArticles);
+    void supprimerRetraitsParVendeur(long userId);
 }

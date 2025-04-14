@@ -19,8 +19,8 @@ public class RetraitServiceImpl implements RetraitService {
     }
 
     @Override
-    public void supprimerRetraitsParNoArticles(List<Long> noArticles) {
-        retraitDAO.deleteByNoArticles(noArticles);
+    public void supprimerRetraitsParVendeur(long userId) {
+        retraitDAO.deleteByVendeur(userId);
     }
 
     @Override
