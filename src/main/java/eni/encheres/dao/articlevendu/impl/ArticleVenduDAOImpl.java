@@ -28,7 +28,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     private static final String SELECT_BY_VENDEUR_NONDEBUTE = "SELECT "+ SELECTED + " FROM ARTICLES_VENDUS A INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie WHERE A.no_utilisateur = :vendeur AND date_debut_encheres > CAST(GETDATE() AS DATE);";
     private static final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente,  no_utilisateur, no_categorie) VALUES (:nomArticle, :description, :dateDebutEncheres, :dateFinEncheres, :miseAPrix, :prixVente, :noUtilisateur,:noCategorie)";
     private static final String UPDATE_PRICE = "UPDATE ARTICLES_VENDUS SET prix_vente = :prix_vente WHERE no_article = :no_article";
-    private static final String DELETE_BY_VENDEUR = "DELETE FROM ARTICLES_VENDUS WHERE no_utilisateur = :no_utilisateur";
+    private static final String DELETE_BY_VENDEUR = "DELETE FROM ARTICLES_VENDUS WHERE no_utilisateur = :no_utilisateur AND (date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE))";
 
     private final JdbcTemplate jdbcTemplate;
 

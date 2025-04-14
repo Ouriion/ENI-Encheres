@@ -49,4 +49,14 @@ public class Retrait {
     public void setArticleVendu(ArticleVendu articleVendu) {
         this.articleVendu = articleVendu;
     }
+
+    @Override
+    public String toString() {
+        return "Retrait{" +
+                "articleVendu=" + articleVendu +
+                ", rue='" + rue + '\'' +
+                ", codePostal='" + codePostal + '\'' +
+                ", ville='" + ville + '\'' +
+                '}';
+    }
 }
