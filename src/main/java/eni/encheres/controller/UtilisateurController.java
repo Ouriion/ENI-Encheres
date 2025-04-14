@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class UtilisateurController {
@@ -33,6 +34,7 @@ public class UtilisateurController {
     String registerUser(
             @ModelAttribute("confirmationMdp") String confirmationMdp,
             @ModelAttribute("utilisateur") Utilisateur utilisateur,
+            RedirectAttributes redirectAttributes,
             BindingResult result
     ) {
         if(result.hasErrors()) {
@@ -42,14 +44,15 @@ public class UtilisateurController {
                 utilisateur.setCredit(10);
                 utilisateur.setAdministrateur(false);
                 utilisateurService.createUser(utilisateur, confirmationMdp);
+
+                redirectAttributes.addFlashAttribute("messageModal", "eni-encheres.modal.register");
+                redirectAttributes.addFlashAttribute("success", true);
                 return "redirect:/";
             } catch (BusinessException e) {
-                System.out.println("Error 1" + e.getKeys());
                 e.getKeys().forEach(key -> {
                     ObjectError objectError = new ObjectError("globalError", key);
                     result.addError(objectError);
                 });
-                System.out.println("Error 2" + result.getAllErrors());
                 return "utilisateur/register";
             }
         }

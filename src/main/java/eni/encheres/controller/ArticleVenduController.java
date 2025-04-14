@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.thymeleaf.util.StringUtils;
 
 import java.time.LocalDate;
@@ -181,20 +182,21 @@ public class ArticleVenduController {
     }
 
     @PostMapping("/creer-vente")
-    public String createArticle(@ModelAttribute("articleVendu") ArticleVendu articleVendu,
-                                BindingResult bindingResult,
-                                @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte) {
-
+    public String createArticle(
+            @ModelAttribute("articleVendu") ArticleVendu articleVendu,
+            BindingResult bindingResult,
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            RedirectAttributes redirectAttributes
+    ) {
         if(utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() >= 1) {
-            System.out.println("Utilisateur connecté");
-
             if (!bindingResult.hasErrors()) {
                 try{
                     articleVendu.setUtilisateur(utilisateurConnecte);
                     articleVenduService.creerArticleVendu(articleVendu);
+                    redirectAttributes.addFlashAttribute("success", true);
+                    redirectAttributes.addFlashAttribute("messageModal", "eni-encheres.modal.article");
                     return "redirect:/";
                 } catch (BusinessException e) {
-                    System.err.println(e.getKeys());
                     e.getKeys().forEach(key -> {
                         ObjectError error = new ObjectError("globalError", key);
                         bindingResult.addError(error);

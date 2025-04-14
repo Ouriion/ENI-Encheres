@@ -72,6 +72,7 @@ public class EncheresController {
             return "vente/view-details-vente";
         }
 
+        redirectAttributes.addFlashAttribute("messageModal", "eni-encheres.modal.enchere");
         redirectAttributes.addFlashAttribute("success", true);
         return "redirect:/details-vente?id=" + idArticle;
     }
