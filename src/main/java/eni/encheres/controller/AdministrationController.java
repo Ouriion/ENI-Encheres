@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 
 @Controller
-@SessionAttributes({ "utilisateurConnecte" })
 public class AdministrationController {
 
     private final UtilisateurService utilisateurService;
@@ -27,7 +26,7 @@ public class AdministrationController {
     @GetMapping("administration")
     String getAdministration(Model model) {
         model.addAttribute("utilisateurs", utilisateurService.getAllUsers());
-        return "administration/administration.html";
+        return "administration/administration";
     }
 
     @RequestMapping("/administration/delete")
@@ -37,7 +36,7 @@ public class AdministrationController {
     ) {
         utilisateurService.deleteUser(userId);
         model.addAttribute("utilisateurs", utilisateurService.getAllUsers());
-        return "/administration/administration.html";
+        return "/administration/administration";
     }
 
     @RequestMapping("/administration/desactivate")
@@ -50,7 +49,7 @@ public class AdministrationController {
         articleVenduService.supprimerArticlesParVendeur(userId);
         enchereService.supprimerEncheresParEnchereur(userId);
         model.addAttribute("utilisateurs", utilisateurService.getAllUsers());
-        return "/administration/administration.html";
+        return "/administration/administration";
     }
 
     @RequestMapping("/administration/reactivate")
@@ -61,6 +60,6 @@ public class AdministrationController {
         System.out.println("user: " + userId);
         utilisateurService.reactivateUser(userId);
         model.addAttribute("utilisateurs", utilisateurService.getAllUsers());
-        return "/administration/administration.html";
+        return "/administration/administration";
     }
 }
