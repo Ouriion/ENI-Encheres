@@ -31,7 +31,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 
 @Controller
-@SessionAttributes({ "categoriesSession", "utilisateurConnecte" })
+@SessionAttributes({ "categoriesSession" })
 public class ArticleVenduController {
 
     private final ArticleVenduService articleVenduService;
@@ -47,7 +47,11 @@ public class ArticleVenduController {
     }
 
     @GetMapping("/login")
-    String displayLoginForm() {
+    String displayLoginForm(
+            @CookieValue(name = "rememberedUsername", defaultValue = "") String rememberedUsername,
+            Model model
+    ) {
+        model.addAttribute("username", rememberedUsername);
         return "utilisateur/login";
     }
 

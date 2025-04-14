@@ -1,5 +1,7 @@
 package eni.encheres.configuration;
 
+import eni.encheres.security.CustomAuthenticationSuccessHandler;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -16,6 +18,9 @@ import javax.sql.DataSource;
 @EnableWebSecurity
 @Profile("dev")
 public class SpringSecurityConfiguration {
+
+    @Autowired
+    private CustomAuthenticationSuccessHandler successHandler;
 
     @Bean
     UserDetailsManager userDetailsManager(DataSource dataSource) {
@@ -34,13 +39,12 @@ public class SpringSecurityConfiguration {
                             .requestMatchers("/my-profile").authenticated()
                             .requestMatchers("/administration").hasRole("ADMIN")
                             .anyRequest().permitAll();
-//                            .requestMatchers( "/css/*").permitAll()
-//                            .requestMatchers( "/images/*").permitAll();
                 });
 
         http.formLogin(form -> {
-            form.loginPage("/login").permitAll();
-            form.defaultSuccessUrl("/loginSuccess", true);
+            form
+                    .loginPage("/login").permitAll()
+                    .successHandler(successHandler);
         });
 
         http.logout(logout -> {
