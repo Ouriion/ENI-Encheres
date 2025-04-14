@@ -143,7 +143,36 @@ public class UtilisateurController {
                 result.addError(objectError);
             });
             return "utilisateur/modify-profile";
+            }
+        }
+
+    @GetMapping("/find-password")
+    public String emailForm(
+            @ModelAttribute("utilisateur") Utilisateur utilisateur
+    ) {
+        return "utilisateur/find-password";
+    }
+
+    @PostMapping("/find-password")
+    public String sendEmail(
+            @ModelAttribute("email") String email,
+            @ModelAttribute("utilisateur") Utilisateur utilisateur,
+            BindingResult result
+    ) {
+        if(result.hasErrors()) {
+            return "utilisateur/register";
+        } else {
+            try {
+                utilisateurService.sendEmail(email);
+                return "utilisateur/find-password";
+            } catch (BusinessException e) {
+                e.getKeys().forEach(key -> {
+                    ObjectError objectError = new ObjectError("globalError", key);
+                    result.addError(objectError);
+                });
+                return "utilisateur/register";
+            }
         }
     }
-}
+   }
 

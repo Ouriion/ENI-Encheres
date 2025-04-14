@@ -37,6 +37,19 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
+    public Utilisateur getUserByEmail(String email) { return utilisateurDAO.findUserByEmail(email);}
+
+    @Override
+    public void sendEmail(String email) throws BusinessException {
+        BusinessException businessException = new BusinessException();
+        if (utilisateurDAO.findUserByEmail(email) == null) {
+            businessException.addKey(BusinessCode.VALIDATION_EMAIL_NOT_FOUND);
+        } else {
+            utilisateurDAO.sendEmail(email);
+        }
+    }
+
+    @Override
     public void createUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException {
         BusinessException businessException = new BusinessException();
         boolean isValid = true;

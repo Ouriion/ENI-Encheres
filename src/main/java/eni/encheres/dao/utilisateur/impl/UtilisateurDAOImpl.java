@@ -27,6 +27,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     private final static String UPDATE_USER_DESACTIVE = "UPDATE UTILISATEURS SET actif = 0 WHERE no_utilisateur = :no_utilisateur";
     private final static String UPDATE_USER_REACTIVE = "UPDATE UTILISATEURS SET actif = 1 WHERE no_utilisateur = :no_utilisateur";
     private final static String UPDATE_USER = "UPDATE UTILISATEURS SET credit = :credit WHERE no_utilisateur = :no_utilisateur";
+    private static final String SELECT_USER_BY_EMAIL = "SELECT * FROM UTILISATEURS WHERE email=:email";
 
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -49,6 +50,13 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     }
 
     @Override
+    public Utilisateur findUserByEmail(String email) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("email", email);
+        return jdbcTemplate.queryForObject(SELECT_USER_BY_EMAIL, params, new UtilisateurRowMapper());
+    }
+
+    @Override
     public List<String> getAllUsernames() {
         return jdbcTemplate.query(SELECT_ALL_USERNAMES, (rs, rowNum) -> rs.getString("pseudo"));
     }
@@ -67,7 +75,6 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     public List<Utilisateur> findAll() {
         return this.jdbcTemplate.query(SELECT_ALL, new UtilisateurRowMapper());
     }
-
 
 @Override
 public void insertUser(Utilisateur utilisateur) {
@@ -135,6 +142,9 @@ public void insertUser(Utilisateur utilisateur) {
         params.addValue("no_utilisateur", userId);
         this.jdbcTemplate.update(UPDATE_USER_REACTIVE, params);
     }
+
+    @Override
+    public void sendEmail(String email) {}
 
     static class UtilisateurRowMapper implements RowMapper<Utilisateur> {
 
