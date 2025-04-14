@@ -61,25 +61,10 @@ public class ArticleVenduController {
         this.categorieService = categorieService;
     }
 
-    @GetMapping("/login")
-    String displayLoginForm(
-            @CookieValue(name = "rememberedUsername", defaultValue = "") String rememberedUsername,
-            Model model
-    ) {
-        model.addAttribute("username", rememberedUsername);
-        model.addAttribute("rememberMeChecked", !rememberedUsername.isEmpty());
-        return "utilisateur/login";
-    }
-
     @ModelAttribute("categoriesSession")
     public List<Categorie> loadCategories() {
         System.out.println("Chargement des categories");
         return categorieService.consulterCategories();
-    }
-
-    @ModelAttribute("utilisateurConnecte")
-    public Utilisateur utilisateurConnecte(@AuthenticationPrincipal UserDetails userDetails) {
-        return userDetails == null ? new Utilisateur() : utilisateurService.getUserByPseudo(userDetails.getUsername());
     }
 
     @GetMapping()
