@@ -214,6 +214,7 @@ public class ArticleVenduController {
     public String displayDetailVente(
             @RequestParam("id") Long idArticleVendu,
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            @ModelAttribute("success") String success,
             Model model
     ) {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
