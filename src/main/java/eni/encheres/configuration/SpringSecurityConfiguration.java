@@ -37,23 +37,22 @@ public class SpringSecurityConfiguration {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/my-profile").authenticated()
                 .requestMatchers("/administration").hasRole("ADMIN")
-                .anyRequest().permitAll());
+                .anyRequest().permitAll()
+        );
 
-        http.formLogin(form -> {
-            form
-                    .loginPage("/login").permitAll()
-                    .successHandler(successHandler);
-        });
+        http.formLogin(form -> form
+                .loginPage("/login").permitAll()
+                .successHandler(successHandler)
+        );
 
-        http.logout(logout -> {
-            logout
-                    .invalidateHttpSession(true)
-                    .deleteCookies("JSESSIONID")
-                    .clearAuthentication(true)
-                    .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
-                    .logoutSuccessUrl("/")
-                    .permitAll();
-        });
+        http.logout(logout -> logout
+                .invalidateHttpSession(true)
+                .deleteCookies("JSESSIONID")
+                .clearAuthentication(true)
+                .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
+                .logoutSuccessUrl("/")
+                .permitAll()
+        );
 
         return http.build();
     }
