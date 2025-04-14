@@ -218,7 +218,7 @@ public class ArticleVenduController {
     ) {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
         // A garder pour les tests
-//        articleVendu.setDateFinEncheres(LocalDate.now().minusDays(1));
+//        articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
         Enchere enchere = enchereService.getHighestPriceByNoArticle(idArticleVendu);
         float minValue;
         if(enchere != null) {
@@ -236,4 +236,30 @@ public class ArticleVenduController {
 
         return "vente/view-details-vente";
     }
+
+    @GetMapping("/modifier-vente")
+    String displayModifyVente(
+            @RequestParam("id") Long idArticleVendu,
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            Model model
+    ) {
+        model.addAttribute("utilisateur", utilisateurConnecte);
+        ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
+        System.out.println("date 1 : " + articleVendu.getDateDebutEncheres());
+        model.addAttribute("dateDuJour", LocalDate.now());
+        model.addAttribute("articleVendu", articleVendu);
+        return "vente/view-modifier-vente";
+    }
+
+    @PostMapping("/modifier-vente")
+    String updateVente(
+            @ModelAttribute("articleVendu") ArticleVendu articleVendu,
+            @RequestParam("id") long idArticle,
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte
+    ) {
+        articleVendu.setUtilisateur(utilisateurConnecte);
+        articleVenduService.modifierArticleVendu(articleVendu, idArticle);
+        return "redirect:/details-vente?id=" + idArticle;
+    }
+
 }

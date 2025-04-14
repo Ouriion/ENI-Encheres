@@ -2,6 +2,7 @@ package eni.encheres.bo;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.util.Objects;
@@ -11,7 +12,9 @@ public class ArticleVendu {
     private long noArticle;
     private String nomArticle;
     private String description;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate dateDebutEncheres;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate dateFinEncheres;
     private float miseAPrix;
     private float prixVente;
