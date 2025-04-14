@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 
 @Controller
-@SessionAttributes({"utilisateurConnecte"})
 public class EncheresController {
 
     private final EnchereService enchereService;

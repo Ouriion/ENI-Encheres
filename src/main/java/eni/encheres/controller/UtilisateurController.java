@@ -4,8 +4,6 @@ import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.exception.BusinessException;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -13,7 +11,6 @@ import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@SessionAttributes({"utilisateurConnecte"})
 public class UtilisateurController {
 
     private final UtilisateurService utilisateurService;
@@ -22,31 +19,6 @@ public class UtilisateurController {
     public UtilisateurController(UtilisateurService utilisateurService, ArticleVenduService articleVenduService) {
         this.utilisateurService = utilisateurService;
         this.articleVenduService = articleVenduService;
-    }
-
-    // Methode qui crée l'utilisateur après la connexion
-    @GetMapping("/loginSuccess")
-    String loginSuccess(
-            @AuthenticationPrincipal UserDetails userDetails,
-            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte
-    ) {
-        Utilisateur user = utilisateurService.getUserByPseudo(userDetails.getUsername());
-
-        utilisateurConnecte.setNoUtilisateur(user.getNoUtilisateur());
-        utilisateurConnecte.setPseudo(user.getPseudo());
-        utilisateurConnecte.setNom(user.getNom());
-        utilisateurConnecte.setPrenom(user.getPrenom());
-        utilisateurConnecte.setEmail(user.getEmail());
-        utilisateurConnecte.setTelephone(user.getTelephone());
-        utilisateurConnecte.setRue(user.getRue());
-        utilisateurConnecte.setCodePostal(user.getCodePostal());
-        utilisateurConnecte.setVille(user.getVille());
-        utilisateurConnecte.setCredit(user.getCredit());
-        utilisateurConnecte.setAdministrateur(user.isAdministrateur());
-
-        System.out.println("Connexion réussie : " + user.getPseudo());
-
-        return "redirect:/";
     }
 
     // Affiche le formulaire d'inscription
@@ -96,9 +68,19 @@ public class UtilisateurController {
     String displayMyProfile(
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte
     ) {
-        // Maj du crédit de l'utilisateur
         Utilisateur user = utilisateurService.getUserByPseudo(utilisateurConnecte.getPseudo());
+
+        utilisateurConnecte.setNoUtilisateur(user.getNoUtilisateur());
+        utilisateurConnecte.setPseudo(user.getPseudo());
+        utilisateurConnecte.setNom(user.getNom());
+        utilisateurConnecte.setPrenom(user.getPrenom());
+        utilisateurConnecte.setEmail(user.getEmail());
+        utilisateurConnecte.setTelephone(user.getTelephone());
+        utilisateurConnecte.setRue(user.getRue());
+        utilisateurConnecte.setCodePostal(user.getCodePostal());
+        utilisateurConnecte.setVille(user.getVille());
         utilisateurConnecte.setCredit(user.getCredit());
+        utilisateurConnecte.setActif(user.isActif());
 
         if(utilisateurConnecte.getPseudo() == null) {
             return "utilisateur/login";
@@ -150,7 +132,7 @@ public class UtilisateurController {
                 result.addError(objectError);
             });
             return "utilisateur/modify-profile";
-            }
         }
-   }
+    }
+}
 
