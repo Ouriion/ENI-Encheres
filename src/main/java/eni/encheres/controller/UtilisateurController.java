@@ -96,6 +96,10 @@ public class UtilisateurController {
     String displayMyProfile(
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte
     ) {
+        // Maj du crédit de l'utilisateur
+        Utilisateur user = utilisateurService.getUserByPseudo(utilisateurConnecte.getPseudo());
+        utilisateurConnecte.setCredit(user.getCredit());
+
         if(utilisateurConnecte.getPseudo() == null) {
             return "utilisateur/login";
         }

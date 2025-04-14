@@ -3,6 +3,11 @@
       th:replace="~{layouts/layout :: layout(pageContent=~{:: main}, pageTitle=~{:: title})}">
 <title data-th-text="#{eni-encheres.creer-vente.title}"></title>
 <main>
+    <div data-th-if="${utilisateurConnecte.isActif() == false}"
+         data-th-text="#{eni-encheres.creer-vente.utilisateur-inactif}"
+         class="alert alert-secondary"
+    >
+    </div>
     <form method="post" th:object="${articleVendu}"
           th:action="@{/creer-vente}"
           class="container mt-4">
@@ -15,7 +20,7 @@
         <!-- Nom -->
         <div class="mb-3">
             <label for="inputNom" class="form-label" data-th-text="#{eni-encheres.creer-vente.article}">Article</label>
-            <input type="text" id="inputNom" class="form-control" th:field="*{nomArticle}"/>
+            <input type="text" id="inputNom" class="form-control" th:field="*{nomArticle}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
             <div th:replace="~{fragments/errors/error :: frag-error('nomArticle')}"></div>
         </div>
 
@@ -23,14 +28,14 @@
         <div class="mb-3">
             <label for="inputDescription" class="form-label" data-th-text="#{eni-encheres.creer-vente.description}"></label>
             <textarea id="inputDescription" class="form-control"
-                      th:field="*{description}" rows="3" maxlength="250"></textarea>
+                      th:field="*{description}" rows="3" maxlength="250" data-th-disabled="${utilisateurConnecte.isActif() == false}"></textarea>
             <div th:replace="~{fragments/errors/error :: frag-error('description')}"></div>
         </div>
 
         <!-- Catégorie -->
         <div class="mb-3">
             <label for="inputCategorie" class="form-label" data-th-text="#{eni-encheres.creer-vente.categorie}"></label>
-            <select id="inputCategorie" class="form-select" th:field="*{categorie}">
+            <select id="inputCategorie" class="form-select" th:field="*{categorie}" data-th-disabled="${utilisateurConnecte.isActif() == false}">
                 <option th:each="categorie : ${categoriesSession}"
                         th:text="${categorie.libelle}"
                         th:value="${categorie.noCategorie}">
@@ -42,21 +47,21 @@
         <!-- Prix -->
         <div class="mb-3">
             <label for="inputPrix" class="form-label" data-th-text="#{eni-encheres.creer-vente.mise-a-prix}"></label>
-            <input type="number" id="inputPrix" class="form-control" th:field="*{miseAPrix}"/>
+            <input type="number" id="inputPrix" class="form-control" th:field="*{miseAPrix}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
             <div th:replace="~{fragments/errors/error :: frag-error('miseAPrix')}"></div>
         </div>
 
         <!-- Début enchère -->
         <div class="mb-3">
             <label for="inputDebutEnchere" class="form-label" data-th-text="#{eni-encheres.creer-vente.date-debut}"></label>
-            <input type="date" id="inputDebutEnchere" class="form-control" th:field="*{dateDebutEncheres}"/>
+            <input type="date" id="inputDebutEnchere" class="form-control" th:field="*{dateDebutEncheres}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
             <div th:replace="~{fragments/errors/error :: frag-error('dateDebutEncheres')}"></div>
         </div>
 
         <!-- Fin enchère -->
         <div class="mb-3">
             <label for="inputFinEnchere" class="form-label" data-th-text="#{eni-encheres.creer-vente.date-fin}"></label>
-            <input type="date" id="inputFinEnchere" class="form-control" th:field="*{dateFinEncheres}"/>
+            <input type="date" id="inputFinEnchere" class="form-control" th:field="*{dateFinEncheres}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
             <div th:replace="~{fragments/errors/error :: frag-error('dateFinEncheres')}"></div>
         </div>
 
@@ -66,26 +71,28 @@
 
             <div class="mb-3">
                 <label for="inputRue" class="form-label" data-th-text="#{eni-encheres.creer-vente.rue}"></label>
-                <input type="text" id="inputRue" class="form-control" th:field="*{retrait.rue}"/>
+                <input type="text" id="inputRue" class="form-control" th:field="*{retrait.rue}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
                 <div th:replace="~{fragments/errors/error :: frag-error('retrait.rue')}"></div>
             </div>
 
             <div class="mb-3">
                 <label for="inputCP" class="form-label" data-th-text="#{eni-encheres.creer-vente.code-postal}"></label>
-                <input type="text" id="inputCP" class="form-control" th:field="*{retrait.codePostal}"/>
+                <input type="text" id="inputCP" class="form-control" th:field="*{retrait.codePostal}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
                 <div th:replace="~{fragments/errors/error :: frag-error('retrait.codePostal')}"></div>
             </div>
 
             <div class="mb-3">
                 <label for="inputVille" class="form-label" data-th-text="#{eni-encheres.creer-vente.ville}"></label>
-                <input type="text" id="inputVille" class="form-control" th:field="*{retrait.ville}"/>
+                <input type="text" id="inputVille" class="form-control" th:field="*{retrait.ville}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
                 <div th:replace="~{fragments/errors/error :: frag-error('retrait.ville')}"></div>
             </div>
         </div>
 
         <!-- Boutons -->
         <div class="d-flex justify-content-center gap-2 mt-4">
-            <button type="submit" class="btn btn-primary" data-th-text="#{eni-encheres.creer-vente.enregistrer}"></button>
+            <button type="submit" class="btn btn-primary"
+                    data-th-text="#{eni-encheres.creer-vente.enregistrer}"
+                    data-th-disabled="${utilisateurConnecte.isActif() == false}"></button>
             <button type="button" class="btn btn-secondary"
                     data-th-onclick="|location.href='@{/}'|"
                     data-th-text="#{eni-encheres.creer-vente.annuler}"

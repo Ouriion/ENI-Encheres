@@ -19,7 +19,6 @@
         class="mb-5 mt-5"
         data-th-text="${derniereEnchere.getUtilisateur().getPseudo()} + ' ' + #{eni-encheres.details-vente.h1-vente-finie-non-remportee}">
     </h1>
-
     <div class="d-flex flex-column">
         <div class="d-flex justify-content-center details-vente">
             <!-- PHOTO -->
@@ -76,29 +75,43 @@
                           <div data-th-text="${articleVendu.getRetrait().getCodePostal()} + ' ' + ${articleVendu.getRetrait().getVille()}"></div>
                         </td>
                     </tr>
-                    <tr class="lh-lg">
+                    <tr class="lh-lg" >
                         <th data-th-text="#{eni-encheres.details-vente.vendeur}"></th>
                         <td data-th-text="${articleVendu.getUtilisateur().getPseudo()}"></td>
                     </tr>
+                    <!-- Telephone du vendre pour l'acquéreur -->
                     <tr class="lh-lg" data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur()}">
                         <th data-th-text="#{eni-encheres.details-vente.telephone}"></th>
                         <td data-th-text="${articleVendu.getUtilisateur().getTelephone()}"></td>
+                    </tr>
+                    <!-- Telephone de l'acquereur pour le vendeur -->
+                    <tr class="lh-lg" data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}">
+                        <th data-th-text="#{eni-encheres.details-vente.acquereur}"></th>
+                        <td data-th-text="${derniereEnchere.getUtilisateur().getPseudo() + ' ('  + derniereEnchere.getUtilisateur().getTelephone() + ')'}"></td>
                     </tr>
                     <tr class="lh-lg" data-th-if="${utilisateur.getPseudo() != null && articleVendu.getDateFinEncheres() >= dateDuJour}">
                         <th data-th-text="#{eni-encheres.details-vente.proposition}"></th>
                         <td>
                             <div data-th-if="${!errorMessage.isEmpty()}" class="alert alert-danger" data-th-text="${errorMessage}"></div>
+                            <div data-th-if="${utilisateurConnecte.isActif() == false}"
+                                 data-th-text="#{eni-encheres.details-vente.utilisateur-inactif}"
+                                 class="alert alert-secondary"
+                            ></div>
                             <form data-th-action="@{/creer-enchere(idUser=${utilisateur.noUtilisateur},idArticle=${articleVendu.noArticle})}"
                                   method="POST"
                                   data-th-object="${enchere}"
                                   class="col-md-5 row form-encherir"
                             >
-                                <input type=number style="max-width: fit-content; min-width: max-content;" class="form-control col" data-th-field="*{montantEnchere}">
+                                <input type=number style="max-width: fit-content; min-width: max-content;" class="form-control col" data-th-field="*{montantEnchere}"
+                                       data-th-disabled="${utilisateurConnecte.isActif() == false}">
                                 <button
                                         type="submit"
                                         class="btn btn-primary col-md-auto margin-left-btn"
                                         data-th-text="#{eni-encheres.details-vente.bouton-encherir}"
-                                        data-th-disabled="${(derniereEnchere != null && utilisateur.noUtilisateur == derniereEnchere.utilisateur.noUtilisateur) || utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur}"
+                                        data-th-disabled="${
+                                        (derniereEnchere != null && utilisateur.noUtilisateur == derniereEnchere.utilisateur.noUtilisateur) ||
+                                        (utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur) ||
+                                        (utilisateur.isActif() == false)}"
                                 ></button>
                             </form>
                         </td>
