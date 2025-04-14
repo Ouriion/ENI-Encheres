@@ -19,6 +19,21 @@ public class RetraitServiceImpl implements RetraitService {
     }
 
     @Override
+    public void supprimerRetraitsParNoArticles(List<Long> noArticles) {
+        retraitDAO.deleteByNoArticles(noArticles);
+    }
+
+    @Override
+    public Retrait consulterRetraitParNoArticle(long noArticle) {
+        return retraitDAO.read(noArticle);
+    }
+
+    @Override
+    public List<Retrait> consulterRetraits() {
+        return retraitDAO.findAll();
+    }
+
+    @Override
     public boolean validerRetrait(Retrait retrait, long noArticle) throws BusinessException {
         BusinessException be = new BusinessException();
 
@@ -70,16 +85,6 @@ public class RetraitServiceImpl implements RetraitService {
             return false;
         }
         return true;
-    }
-
-    @Override
-    public String consulterRetraitParNoArticle(long noArticle) {
-        return null;
-    }
-
-    @Override
-    public List<Retrait> consulterRetraits() {
-        return null;
     }
 
     private boolean validerRetrait(Retrait retrait, BusinessException be) {

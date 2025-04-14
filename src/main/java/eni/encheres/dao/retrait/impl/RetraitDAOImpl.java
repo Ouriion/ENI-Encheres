@@ -6,6 +6,7 @@ import eni.encheres.dao.retrait.RetraitDAO;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
@@ -19,6 +20,7 @@ public class RetraitDAOImpl implements RetraitDAO {
     private static final String SELECT_ALL = "SELECT * FROM RETRAITS R INNER JOIN ARTICLES_VENDUS A ON R.no_article = A.no_article";
     private static final String FIND_BY_ARTICLE = "SELECT  no_article, rue, code_postal, ville FROM RETRAITS R INNER JOIN ARTICLES_VENDUS A ON R.no_article = A.no_article WHERE R.no_article = :noArticle";
     private static final String INSERT = "INSERT INTO RETRAITS(no_article, rue, code_postal, ville) VALUES (:noArticle, :rue, :codePostal, :ville)";
+    private static final String DELETE_BY_NO_ARTICLES = "DELETE FROM RETRAITS WHERE no_article IN (:no_articles)";
 
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -44,6 +46,12 @@ public class RetraitDAOImpl implements RetraitDAO {
         MapSqlParameterSource namedParameters = new MapSqlParameterSource();
         namedParameters.addValue("noArticle", noArticle);
         return jdbcTemplate.queryForObject(FIND_BY_ARTICLE, namedParameters, new RetraitRowMapper());
+    }
+
+    @Override
+    public void deleteByNoArticles(List<Long> noArticles) {
+        SqlParameterSource parameters = new MapSqlParameterSource("no_articles", noArticles);
+        jdbcTemplate.update(DELETE_BY_NO_ARTICLES, parameters);
     }
 
     @Override
