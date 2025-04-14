@@ -31,7 +31,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 
 @Controller
-@SessionAttributes({ "categoriesSession", "utilisateurConnecte" })
+@SessionAttributes({ "categoriesSession" })
 public class ArticleVenduController {
 
     private final ArticleVenduService articleVenduService;
@@ -47,7 +47,12 @@ public class ArticleVenduController {
     }
 
     @GetMapping("/login")
-    String displayLoginForm() {
+    String displayLoginForm(
+            @CookieValue(name = "rememberedUsername", defaultValue = "") String rememberedUsername,
+            Model model
+    ) {
+        model.addAttribute("username", rememberedUsername);
+        model.addAttribute("rememberMeChecked", !rememberedUsername.isEmpty());
         return "utilisateur/login";
     }
 
@@ -136,7 +141,7 @@ public class ArticleVenduController {
         }
 
         model.addAttribute("recherche", recherche);
-        if(recherche != null || !recherche.isEmpty()) {
+        if(recherche != null && !recherche.isEmpty()) {
             String rechercheTraite = NameUtils.stripDiacritics(recherche).toLowerCase().trim();
             articles = articles.stream().filter(articleVendu -> {
                 String nomTraite = NameUtils.stripDiacritics(articleVendu.getNomArticle()).toLowerCase();

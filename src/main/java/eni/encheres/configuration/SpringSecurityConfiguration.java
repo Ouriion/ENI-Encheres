@@ -1,5 +1,7 @@
 package eni.encheres.configuration;
 
+import eni.encheres.security.CustomAuthenticationSuccessHandler;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -17,6 +19,9 @@ import javax.sql.DataSource;
 @Profile("dev")
 public class SpringSecurityConfiguration {
 
+    @Autowired
+    private CustomAuthenticationSuccessHandler successHandler;
+
     @Bean
     UserDetailsManager userDetailsManager(DataSource dataSource) {
         JdbcUserDetailsManager jdbcUserDetailsManager = new JdbcUserDetailsManager(dataSource);
@@ -29,29 +34,25 @@ public class SpringSecurityConfiguration {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(auth -> {
-                    auth
-                            .requestMatchers("/my-profile").authenticated()
-                            .requestMatchers("/administration").hasRole("ADMIN")
-                            .anyRequest().permitAll();
-//                            .requestMatchers( "/css/*").permitAll()
-//                            .requestMatchers( "/images/*").permitAll();
-                });
+        http.authorizeHttpRequests(auth -> auth
+                .requestMatchers("/my-profile").authenticated()
+                .requestMatchers("/administration").hasRole("ADMIN")
+                .anyRequest().permitAll()
+        );
 
-        http.formLogin(form -> {
-            form.loginPage("/login").permitAll();
-            form.defaultSuccessUrl("/loginSuccess", true);
-        });
+        http.formLogin(form -> form
+                .loginPage("/login").permitAll()
+                .successHandler(successHandler)
+        );
 
-        http.logout(logout -> {
-            logout
-                    .invalidateHttpSession(true)
-                    .deleteCookies("JSESSIONID")
-                    .clearAuthentication(true)
-                    .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
-                    .logoutSuccessUrl("/")
-                    .permitAll();
-        });
+        http.logout(logout -> logout
+                .invalidateHttpSession(true)
+                .deleteCookies("JSESSIONID")
+                .clearAuthentication(true)
+                .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
+                .logoutSuccessUrl("/")
+                .permitAll()
+        );
 
         return http.build();
     }

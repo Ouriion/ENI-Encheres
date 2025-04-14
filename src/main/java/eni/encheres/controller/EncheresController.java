@@ -17,7 +17,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.time.LocalDate;
 
 @Controller
-@SessionAttributes({"utilisateurConnecte"})
 public class EncheresController {
 
     private final EnchereService enchereService;
