@@ -33,6 +33,7 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
         // Stockage en session (nécessaire pour ModelAttribute @SessionAttributes)
         HttpSession session = request.getSession();
         session.setAttribute("utilisateurConnecte", utilisateur);
+        session.setMaxInactiveInterval(300);
 
         // Gestion du remember-me
         String remember = request.getParameter("remember-me");
@@ -46,7 +47,6 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
         }
         cookie.setPath("/");
         response.addCookie(cookie);
-
         // Redirection vers l'accueil (ou autre)
         response.sendRedirect("/");
     }
