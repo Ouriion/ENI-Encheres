@@ -52,6 +52,7 @@ public class ArticleVenduController {
             Model model
     ) {
         model.addAttribute("username", rememberedUsername);
+        model.addAttribute("rememberMeChecked", !rememberedUsername.isEmpty());
         return "utilisateur/login";
     }
 
