@@ -42,11 +42,11 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     @Override
     public void sendEmail(String email) throws BusinessException {
         BusinessException businessException = new BusinessException();
-        if (utilisateurDAO.findUserByEmail(email) == null) {
-            businessException.addKey(BusinessCode.VALIDATION_EMAIL_NOT_FOUND);
-        } else {
-            utilisateurDAO.sendEmail(email);
-        }
+        Utilisateur utilisateur = getUserByEmail(email);
+        if (utilisateur != null) {
+            utilisateurDAO.sendEmail(utilisateur.getEmail()) ;
+            System.out.println("email envoyé avec succès!");
+            }
     }
 
     @Override

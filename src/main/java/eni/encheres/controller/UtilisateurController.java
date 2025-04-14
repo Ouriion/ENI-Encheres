@@ -147,32 +147,32 @@ public class UtilisateurController {
         }
 
     @GetMapping("/find-password")
-    public String emailForm(
-            @ModelAttribute("utilisateur") Utilisateur utilisateur
-    ) {
+    public String emailForm(Model model) {
+        model.addAttribute("utilisateur", new Utilisateur());
         return "utilisateur/find-password";
     }
 
     @PostMapping("/find-password")
     public String sendEmail(
-            @ModelAttribute("email") String email,
+            @RequestParam("email") String email,
             @ModelAttribute("utilisateur") Utilisateur utilisateur,
-            BindingResult result
+            BindingResult result,
+            Model model
     ) {
-        if(result.hasErrors()) {
-            return "utilisateur/register";
-        } else {
-            try {
-                utilisateurService.sendEmail(email);
-                return "utilisateur/find-password";
-            } catch (BusinessException e) {
-                e.getKeys().forEach(key -> {
-                    ObjectError objectError = new ObjectError("globalError", key);
-                    result.addError(objectError);
-                });
-                return "utilisateur/register";
-            }
+        if (result.hasErrors()) {
+            return "utilisateur/find-password";
         }
+
+        try {
+            utilisateurService.sendEmail(email);
+            model.addAttribute("infoMessage", "eni-encheres.findPassword.infoMessage");
+        } catch (BusinessException e) {
+            e.getKeys().forEach(key -> {
+                result.addError(new ObjectError("globalError", key));
+            });
+        }
+
+        return "utilisateur/find-password";
     }
    }
 

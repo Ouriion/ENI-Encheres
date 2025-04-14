@@ -3,6 +3,7 @@ package eni.encheres.dao.utilisateur.impl;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.articlevendu.impl.ArticleVenduDAOImpl;
 import eni.encheres.dao.utilisateur.UtilisateurDAO;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -53,7 +54,11 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     public Utilisateur findUserByEmail(String email) {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("email", email);
-        return jdbcTemplate.queryForObject(SELECT_USER_BY_EMAIL, params, new UtilisateurRowMapper());
+        try {
+            return this.jdbcTemplate.queryForObject(SELECT_USER_BY_EMAIL, params, new UtilisateurRowMapper());
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
     }
 
     @Override
@@ -64,11 +69,6 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     @Override
     public List<String> getAllEmails() {
         return jdbcTemplate.query(SELECT_ALL_EMAILS, (rs, rowNum) -> rs.getString("email"));
-    }
-
-    @Override
-    public List<Long> getUserIdByUsername(String pseudo) {
-        return jdbcTemplate.query(SELECT_ALL_ID_BY_PSEUDO, (rs, rowNum) -> rs.getLong("no_utilisateur"));
     }
 
     @Override
