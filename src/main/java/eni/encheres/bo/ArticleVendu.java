@@ -1,16 +1,16 @@
 package eni.encheres.bo;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-
+import org.springframework.web.multipart.MultipartFile;
 import java.time.LocalDate;
 import java.util.Objects;
+
 
 public class ArticleVendu {
 
     private long noArticle;
     private String nomArticle;
     private String description;
+    private MultipartFile photo;
     private LocalDate dateDebutEncheres;
     private LocalDate dateFinEncheres;
     private float miseAPrix;
@@ -21,7 +21,12 @@ public class ArticleVendu {
     private Enchere enchere;
     private Utilisateur utilisateur;
 
-    public ArticleVendu(long noArticle, String nomArticle, String description, LocalDate dateDebutEncheres, LocalDate dateFinEncheres, float miseAPrix, float prixVente, String etatVente, Categorie categorie, Retrait retrait, Enchere enchere, Utilisateur utilisateur) {
+    public ArticleVendu(long noArticle, String nomArticle, String description,
+                        LocalDate dateDebutEncheres, LocalDate dateFinEncheres,
+                        float miseAPrix, float prixVente, String etatVente,
+                        Categorie categorie, Retrait retrait,
+                        Enchere enchere, Utilisateur utilisateur,
+                        MultipartFile photo) {
         this.noArticle = noArticle;
         this.nomArticle = nomArticle;
         this.description = description;
@@ -34,6 +39,7 @@ public class ArticleVendu {
         this.retrait = retrait;
         this.enchere = enchere;
         this.utilisateur = utilisateur;
+        this.photo = photo;
     }
 
     public ArticleVendu() {
@@ -62,6 +68,14 @@ public class ArticleVendu {
 
     public String getNomArticle() {
         return nomArticle;
+    }
+
+    public MultipartFile getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(MultipartFile photo) {
+        this.photo = photo;
     }
 
     public void setNomArticle(String nomArticle) {
