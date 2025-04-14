@@ -12,6 +12,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 
@@ -34,6 +35,7 @@ public class EncheresController {
             @ModelAttribute("enchere") Enchere enchere,
             @RequestParam("idUser") long idUtilisateur,
             @RequestParam("idArticle") long idArticle,
+            RedirectAttributes redirectAttributes,
             BindingResult result,
             Model model
     ) {
@@ -58,7 +60,6 @@ public class EncheresController {
         model.addAttribute("enchere", new Enchere());
 
         try {
-            System.out.println(enchere.getMontantEnchere());
             enchereService.createEnchere(enchere, minValue);
         } catch (BusinessException e) {
             String errorMessage = e.getKeys().getFirst();
@@ -67,12 +68,12 @@ public class EncheresController {
                 ObjectError objectError = new ObjectError("globalError", key);
                 result.addError(objectError);
             });
-            model.addAttribute("success", true);
+            model.addAttribute("success", false);
             model.addAttribute("errorMessage", errorMessage);
             return "vente/view-details-vente";
         }
 
-        model.addAttribute("success", true);
+        redirectAttributes.addFlashAttribute("success", true);
         return "redirect:/details-vente?id=" + idArticle;
     }
 

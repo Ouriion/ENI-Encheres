@@ -209,6 +209,7 @@ public class ArticleVenduController {
     public String displayDetailVente(
             @RequestParam("id") Long idArticleVendu,
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            @ModelAttribute("success") String success,
             Model model
     ) {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
@@ -228,7 +229,6 @@ public class ArticleVenduController {
         model.addAttribute("dateDuJour", LocalDate.now());
         model.addAttribute("enchere", new Enchere());
         model.addAttribute("errorMessage", "");
-        model.addAttribute("success", false);
 
         return "vente/view-details-vente";
     }

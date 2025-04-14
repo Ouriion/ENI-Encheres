@@ -21,7 +21,7 @@
     </h1>
 
     <div class="d-flex flex-column">
-        <div class="d-flex justify-content-center details-vente">
+        <div class="d-flex justify-content-center details-vente row">
             <!-- PHOTO -->
             <div class="col-md-4 border border-black me-4">(Photo)</div>
 
@@ -72,8 +72,8 @@
                     <tr class="lh-lg">
                         <th data-th-text="#{eni-encheres.details-vente.retrait}"></th>
                         <td>
-                          <div data-th-text="${articleVendu.getRetrait().getRue()}"></div>
-                          <div data-th-text="${articleVendu.getRetrait().getCodePostal()} + ' ' + ${articleVendu.getRetrait().getVille()}"></div>
+                          <span data-th-text="${articleVendu.getRetrait().getRue()} + ', '"></span>
+                          <span data-th-text="${articleVendu.getRetrait().getCodePostal()} + ' ' + ${articleVendu.getRetrait().getVille()}"></span>
                         </td>
                     </tr>
                     <tr class="lh-lg">
@@ -84,8 +84,7 @@
                         <th data-th-text="#{eni-encheres.details-vente.telephone}"></th>
                         <td data-th-text="${articleVendu.getUtilisateur().getTelephone()}"></td>
                     </tr>
-<!--                    <tr class="lh-lg" data-th-if="${utilisateur.getPseudo() != null && articleVendu.getDateFinEncheres() >= dateDuJour}">-->
-                    <tr class="lh-lg">
+                    <tr class="lh-lg" data-th-if="${utilisateur.getPseudo() != null && articleVendu.getDateFinEncheres() >= dateDuJour}">
                         <th data-th-text="#{eni-encheres.details-vente.proposition}"></th>
                         <td>
                             <div data-th-if="${!errorMessage.isEmpty()}" class="alert alert-danger" data-th-text="${errorMessage}"></div>
@@ -94,13 +93,16 @@
                                   data-th-object="${enchere}"
                                   class="col-md-5 row form-encherir"
                             >
-                                <input type=number style="max-width: fit-content; min-width: max-content;" class="form-control col" data-th-field="*{montantEnchere}">
+                                <input  type=number style="max-width: fit-content; min-width: max-content;" class="form-control col" data-th-field="*{montantEnchere}"
+                                        data-th-disabled="${(derniereEnchere != null && utilisateur.noUtilisateur == derniereEnchere.utilisateur.noUtilisateur) || utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur}"
+                                >
                                 <button
                                         type="submit"
                                         class="btn btn-primary col-md-auto margin-left-btn"
                                         data-th-text="#{eni-encheres.details-vente.bouton-encherir}"
-                                        onclick="showModal('successModal')">
-<!--                                        data-th-disabled="${(derniereEnchere != null && utilisateur.noUtilisateur == derniereEnchere.utilisateur.noUtilisateur) || utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur}"-->
+                                        id="openModal"
+                                        data-th-disabled="${(derniereEnchere != null && utilisateur.noUtilisateur == derniereEnchere.utilisateur.noUtilisateur) || utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur}"
+                                >
                                 </button>
                             </form>
                         </td>
@@ -116,24 +118,13 @@
                     class="btn btn-primary btn-back"
             ></a>
         </div>
+        <output></output>
     </div>
-
-    <div id="successModal" th:style="'display:' + ${success ? 'block' : 'none'}">
-        <div>
-            <h3>Book Details</h3>
-            <p><strong>ID:</strong> <span th:text="${utilisateurConnecte.pseudo}"></span></p>
-            <a class="btn btn-outline-primary" role="button" onclick="hideModal('successModal')">Close</a>
-        </div>
-    </div>
-
-    <script>
-        function showModal(modalId) {
-            document.getElementById(modalId).style.display = 'block';
-        }
-
-        function hideModal(modalId) {
-            document.getElementById(modalId).style.display = 'none';
-        }
-    </script>
-
+    <dialog th:open="${success != null && success == true}" id="successModal">
+        <form method="dialog">
+            <h3 th:text="#{eni-encheres.modal.succes} + ' !'"></h3>
+            <p th:text="#{eni-encheres.modal.enchere} + ', ' + ${utilisateurConnecte.pseudo} + '.'"></p>
+            <button th:text="#{eni-encheres.modal.fermer}" class="btn btn-outline-light" id="close" type="reset">Close</button>
+        </form>
+    </dialog>
 </main>
