@@ -22,6 +22,16 @@ public class UtilisateurController {
         this.articleVenduService = articleVenduService;
     }
 
+    @GetMapping("/login")
+    String displayLoginForm(
+            @CookieValue(name = "rememberedUsername", defaultValue = "") String rememberedUsername,
+            Model model
+    ) {
+        model.addAttribute("username", rememberedUsername);
+        model.addAttribute("rememberMeChecked", !rememberedUsername.isEmpty());
+        return "utilisateur/login";
+    }
+
     // Affiche le formulaire d'inscription
     @GetMapping("/register")
     String displayRegisterForm( Model model) {
@@ -134,6 +144,7 @@ public class UtilisateurController {
                 ObjectError objectError = new ObjectError("globalError", key);
                 result.addError(objectError);
             });
+            System.out.println("test");
             return "utilisateur/modify-profile";
         }
     }
