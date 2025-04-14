@@ -2,6 +2,7 @@ package eni.encheres.controller;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.enchere.EnchereService;
+import eni.encheres.bll.retrait.RetraitService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,11 +16,13 @@ public class AdministrationController {
     private final UtilisateurService utilisateurService;
     private final ArticleVenduService articleVenduService;
     private final EnchereService enchereService;
+    private final RetraitService retraitService;
 
-    public AdministrationController(UtilisateurService utilisateurService, ArticleVenduService articleVenduService, EnchereService enchereService) {
+    public AdministrationController(UtilisateurService utilisateurService, ArticleVenduService articleVenduService, EnchereService enchereService, RetraitService retraitService) {
         this.utilisateurService = utilisateurService;
         this.articleVenduService = articleVenduService;
         this.enchereService = enchereService;
+        this.retraitService = retraitService;
     }
 
     @GetMapping("administration")
@@ -43,10 +46,10 @@ public class AdministrationController {
             Model model,
             @RequestParam(value = "user") long userId
     ) {
-        System.out.println("user: " + userId);
         utilisateurService.desactivateUser(userId);
-        articleVenduService.supprimerArticlesParVendeur(userId);
+        retraitService.supprimerRetraitsParVendeur(userId);
         enchereService.supprimerEncheresParEnchereur(userId);
+        articleVenduService.supprimerArticlesParVendeur(userId);
         model.addAttribute("utilisateurs", utilisateurService.getAllUsers());
         return "/administration/administration";
     }
@@ -56,7 +59,6 @@ public class AdministrationController {
             Model model,
             @RequestParam(value = "user") long userId
     ) {
-        System.out.println("user: " + userId);
         utilisateurService.reactivateUser(userId);
         model.addAttribute("utilisateurs", utilisateurService.getAllUsers());
         return "/administration/administration";

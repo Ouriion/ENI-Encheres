@@ -102,6 +102,38 @@ table#list {
     margin-left: 15px;
 }
 
+dialog#successModal {
+    background-color: rgb(var(--bs-success-rgb), 0.75);
+    color: white;
+}
+
+dialog {
+    text-align: center;
+    display: block;
+    inset: 0;
+    max-block-size: min(80vh, 100%);
+    overflow: hidden;
+    transition: opacity .5s;
+    animation: scale-down .5s cubic-bezier(.25,0,.3,1) forwards;
+    animation-timing-function: cubic-bezier(.5,-.5,.1,1.5);
+    border-radius: 0.5rem;
+    border: solid 1px #ccc;
+    box-shadow: 0 0 2rem 0 rgba(0, 0, 0, 0.5);
+}
+
+dialog[open] {
+    animation: slide-in-up .5s cubic-bezier(.25,0,.3,1) forwards !important;
+}
+
+dialog:not([open]) {
+    pointer-events: none;
+    opacity: 0;
+}
+
+dialog::backdrop {
+    backdrop-filter: blur(0.25rem);
+}
+
 .form-encherir {
     flex-wrap: nowrap;
     margin: 0;

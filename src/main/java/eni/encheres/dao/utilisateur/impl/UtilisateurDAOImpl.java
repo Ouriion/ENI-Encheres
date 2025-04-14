@@ -43,7 +43,6 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
 
     @Override
     public Utilisateur findUserById(long noUtilisateur) {
-        System.out.println("findUserById" + noUtilisateur);
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("id", noUtilisateur);
         return this.jdbcTemplate.queryForObject(SELECT_USER_BY_ID, params, new UtilisateurRowMapper());

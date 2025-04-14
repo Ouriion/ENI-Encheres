@@ -25,7 +25,7 @@
                       + '-' + (articleVendu.getDateDebutEncheres().getMonthValue() <= 9 ? '0'+articleVendu.getDateDebutEncheres().getMonthValue() : articleVendu.getDateDebutEncheres().getMonthValue())
                       + '-' + articleVendu.getDateDebutEncheres().getYear()}"></p>
     <div class="d-flex flex-column">
-        <div class="d-flex justify-content-center details-vente">
+        <div class="d-flex justify-content-center details-vente row">
             <!-- PHOTO -->
             <div class="col-md-4 border border-black me-4">(Photo)</div>
 
@@ -76,8 +76,8 @@
                     <tr class="lh-lg">
                         <th data-th-text="#{eni-encheres.details-vente.retrait}"></th>
                         <td>
-                          <div data-th-text="${articleVendu.getRetrait().getRue()}"></div>
-                          <div data-th-text="${articleVendu.getRetrait().getCodePostal()} + ' ' + ${articleVendu.getRetrait().getVille()}"></div>
+                          <span data-th-text="${articleVendu.getRetrait().getRue()} + ', '"></span>
+                          <span data-th-text="${articleVendu.getRetrait().getCodePostal()} + ' ' + ${articleVendu.getRetrait().getVille()}"></span>
                         </td>
                     </tr>
                     <tr class="lh-lg" >
@@ -112,10 +112,13 @@
                             >
                                 <input type=number style="max-width: fit-content; min-width: max-content;" class="form-control col" data-th-field="*{montantEnchere}"
                                        data-th-disabled="${utilisateurConnecte.isActif() == false || utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur}">
+                              <input type=number style="max-width: fit-content; min-width: max-content;" class="form-control col" data-th-field="*{montantEnchere}"
+                                       data-th-disabled="${utilisateurConnecte.isActif() == false}">
                                 <button
                                         type="submit"
                                         class="btn btn-primary col-md-auto margin-left-btn"
                                         data-th-text="#{eni-encheres.details-vente.bouton-encherir}"
+                                        id="openModal"
                                         data-th-disabled="${
                                         (derniereEnchere != null && utilisateur.noUtilisateur == derniereEnchere.utilisateur.noUtilisateur) ||
                                         (utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur) ||
@@ -147,5 +150,7 @@
                     data-th-text="#{eni-encheres.details-vente.annuler-vente}">
             </a>
         </div>
+        <output></output>
     </div>
+    <dialog th:replace="~{fragments/modal-success :: modal-success}"></dialog>
 </main>

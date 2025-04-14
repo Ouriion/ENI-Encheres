@@ -7,6 +7,7 @@ import java.util.List;
 
 public interface RetraitService {
     boolean validerRetrait(Retrait retrait, long noArticle) throws BusinessException;
-    String consulterRetraitParNoArticle(long noArticle);
+    Retrait consulterRetraitParNoArticle(long noArticle);
     List<Retrait> consulterRetraits();
+    void supprimerRetraitsParVendeur(long userId);
 }
