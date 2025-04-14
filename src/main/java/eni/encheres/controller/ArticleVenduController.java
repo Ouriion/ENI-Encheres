@@ -11,6 +11,7 @@ import eni.encheres.exception.BusinessException;
 import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bll.enchere.EnchereService;
 import eni.encheres.bo.*;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -22,14 +23,24 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.thymeleaf.util.StringUtils;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
+
+import static java.nio.file.Files.exists;
 
 @Controller
 @SessionAttributes({ "categoriesSession" })
@@ -39,6 +50,9 @@ public class ArticleVenduController {
     private final EnchereService enchereService;
     private final UtilisateurService utilisateurService;
     private final CategorieService categorieService;
+
+    @Value("${file.uploadDir}")
+    private String uploadDir;
 
     public ArticleVenduController(ArticleVenduService articleVenduService, EnchereService enchereService, UtilisateurService utilisateurService, CategorieService categorieService) {
         this.articleVenduService = articleVenduService;
@@ -142,7 +156,7 @@ public class ArticleVenduController {
         }
 
         model.addAttribute("recherche", recherche);
-        if(recherche != null && !recherche.isEmpty()) {
+        if(recherche != null || !recherche.isEmpty()) {
             String rechercheTraite = NameUtils.stripDiacritics(recherche).toLowerCase().trim();
             articles = articles.stream().filter(articleVendu -> {
                 String nomTraite = NameUtils.stripDiacritics(articleVendu.getNomArticle()).toLowerCase();
@@ -189,18 +203,24 @@ public class ArticleVenduController {
             RedirectAttributes redirectAttributes
     ) {
         if(utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() >= 1) {
+            System.out.println("Utilisateur connecté");
+
             if (!bindingResult.hasErrors()) {
                 try{
                     articleVendu.setUtilisateur(utilisateurConnecte);
                     articleVenduService.creerArticleVendu(articleVendu);
                     redirectAttributes.addFlashAttribute("success", true);
                     redirectAttributes.addFlashAttribute("messageModal", "eni-encheres.modal.article");
+                    saveImage(articleVendu.getPhoto(), articleVendu.getNoArticle());
                     return "redirect:/";
                 } catch (BusinessException e) {
-                    e.getKeys().forEach(key -> {
-                        ObjectError error = new ObjectError("globalError", key);
-                        bindingResult.addError(error);
-                    });
+                        System.err.println(e.getKeys());
+                        e.getKeys().forEach(key -> {
+                            ObjectError error = new ObjectError("globalError", key);
+                            bindingResult.addError(error);
+                        });
+                } catch (IOException e) {
+                    e.printStackTrace();
                 }
             }
         } else {
@@ -210,6 +230,22 @@ public class ArticleVenduController {
         }
 
       return "vente/view-creer-vente";
+    }
+
+    private void saveImage(MultipartFile photo, Long noArticle) throws IOException {
+        String fileExtension = photo.getOriginalFilename().substring(photo.getOriginalFilename().lastIndexOf("."));
+        String fileName = noArticle.toString() + fileExtension;
+
+        Path uploadPath = Paths.get(uploadDir);
+
+        if (!Files.exists(uploadPath)) {
+             Files.createDirectories(uploadPath);
+        }
+
+        try (InputStream inputStream = photo.getInputStream()){
+            Path filePath = uploadPath.resolve(fileName);
+            Files.copy(inputStream, filePath, StandardCopyOption.REPLACE_EXISTING);
+        }
     }
 
     @GetMapping("/details-vente")
