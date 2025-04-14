@@ -8,7 +8,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.SessionAttributes;
 
 @Controller
 public class AdministrationController {
@@ -32,7 +31,7 @@ public class AdministrationController {
     @RequestMapping("/administration/delete")
     String deleteUser(
             Model model,
-            @RequestParam(value = "user", required = true) long userId
+            @RequestParam(value = "user") long userId
     ) {
         utilisateurService.deleteUser(userId);
         model.addAttribute("utilisateurs", utilisateurService.getAllUsers());
@@ -42,7 +41,7 @@ public class AdministrationController {
     @RequestMapping("/administration/desactivate")
     String desactivateUser(
             Model model,
-            @RequestParam(value = "user", required = true) long userId
+            @RequestParam(value = "user") long userId
     ) {
         System.out.println("user: " + userId);
         utilisateurService.desactivateUser(userId);
@@ -55,7 +54,7 @@ public class AdministrationController {
     @RequestMapping("/administration/reactivate")
     String reactivateUser(
             Model model,
-            @RequestParam(value = "user", required = true) long userId
+            @RequestParam(value = "user") long userId
     ) {
         System.out.println("user: " + userId);
         utilisateurService.reactivateUser(userId);

@@ -140,7 +140,7 @@ public class ArticleVenduController {
         }
 
         model.addAttribute("recherche", recherche);
-        if(recherche != null || !recherche.isEmpty()) {
+        if(recherche != null && !recherche.isEmpty()) {
             String rechercheTraite = NameUtils.stripDiacritics(recherche).toLowerCase().trim();
             articles = articles.stream().filter(articleVendu -> {
                 String nomTraite = NameUtils.stripDiacritics(articleVendu.getNomArticle()).toLowerCase();

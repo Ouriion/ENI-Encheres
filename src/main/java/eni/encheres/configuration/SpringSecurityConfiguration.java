@@ -34,12 +34,10 @@ public class SpringSecurityConfiguration {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(auth -> {
-                    auth
-                            .requestMatchers("/my-profile").authenticated()
-                            .requestMatchers("/administration").hasRole("ADMIN")
-                            .anyRequest().permitAll();
-                });
+        http.authorizeHttpRequests(auth -> auth
+                .requestMatchers("/my-profile").authenticated()
+                .requestMatchers("/administration").hasRole("ADMIN")
+                .anyRequest().permitAll());
 
         http.formLogin(form -> {
             form
