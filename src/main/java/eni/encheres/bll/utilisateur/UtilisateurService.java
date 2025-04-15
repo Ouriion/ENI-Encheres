@@ -19,6 +19,5 @@ public interface UtilisateurService {
     void updateUser(Utilisateur utilisateur, long id, String confirmationMdp) throws BusinessException;
     void checkActualPassword(long noUtilisateur, String motDePasseActuel);
     void sendEmail(String email) throws BusinessException;
-
-
+    void changePassword(Utilisateur utilisateur, String confirmationMdp, Utilisateur userForm) throws BusinessException;
 }

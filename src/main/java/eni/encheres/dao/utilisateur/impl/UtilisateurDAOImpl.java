@@ -21,7 +21,6 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     private final static String SELECT_USER_BY_ID = "SELECT * FROM UTILISATEURS WHERE no_utilisateur=:id";
     private final static String SELECT_ALL_USERNAMES = "SELECT pseudo FROM UTILISATEURS";
     private final static String SELECT_ALL_EMAILS = "SELECT email FROM UTILISATEURS";
-    private final static String SELECT_ALL_ID_BY_PSEUDO = "SELECT no_utilisateur FROM UTILISATEURS WHERE pseudo = :pseudo";
     private final static String INSERT_USER = "INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur)";
     private final static String DELETE_USER_BY_ID = "DELETE FROM UTILISATEURS WHERE no_utilisateur=:idUtilisateur";
     private final static String UPDATE_USER_PROFILE = "UPDATE utilisateurs SET pseudo = :pseudo, nom = :nom, prenom = :prenom, email = :email, telephone = :telephone, rue = :rue, code_postal = :code_postal, ville = :ville, mot_de_passe = :mot_de_passe, administrateur = :administrateur WHERE no_utilisateur=:id";
@@ -29,6 +28,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     private final static String UPDATE_USER_REACTIVE = "UPDATE UTILISATEURS SET actif = 1 WHERE no_utilisateur = :no_utilisateur";
     private final static String UPDATE_USER = "UPDATE UTILISATEURS SET credit = :credit WHERE no_utilisateur = :no_utilisateur";
     private static final String SELECT_USER_BY_EMAIL = "SELECT * FROM UTILISATEURS WHERE email=:email";
+    private static final String UPDATE_USER_PASSWORD = "UPDATE UTILISATEURS SET mot_de_passe = :mot_de_passe WHERE no_utilisateur=:id";
 
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -120,6 +120,14 @@ public void insertUser(Utilisateur utilisateur) {
         params.addValue("no_utilisateur", utilisateur.getNoUtilisateur());
         params.addValue("credit", utilisateur.getCredit());
         this.jdbcTemplate.update(UPDATE_USER, params);
+    }
+
+    @Override
+    public void updateUserPassword(Utilisateur utilisateur){
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("mot_de_passe", utilisateur.getMotDePasse());
+        params.addValue("id", utilisateur.getNoUtilisateur());
+        this.jdbcTemplate.update(UPDATE_USER_PASSWORD, params);
     }
 
     @Override

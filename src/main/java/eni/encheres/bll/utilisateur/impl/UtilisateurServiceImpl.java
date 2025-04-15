@@ -57,6 +57,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         isValid &= checkUsername(utilisateur.getPseudo(), businessException);
         isValid &= checkEmail(utilisateur.getEmail(), businessException);
         isValid &= checkPassword(utilisateur.getMotDePasse(), confirmationMdp, businessException);
+        System.out.println(utilisateur.getMotDePasse());
 
         if(isValid) {
             PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
@@ -101,6 +102,19 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         Utilisateur utilisateurBDD = utilisateurDAO.findUserById(noUtilisateur);
         if(!utilisateurBDD.getMotDePasse().equals(motDePasseActuel)){
             businessException.addKey(BusinessCode.VALIDATION_USER_ACTUAL_PASSWORD_NOT_MATCH);
+        }
+    }
+
+    @Override
+    public void changePassword(Utilisateur utilisateur, String confirmationMdp, Utilisateur userForm) throws BusinessException {
+        BusinessException businessException = new BusinessException();
+        boolean isValid = true;
+        isValid &= checkPassword(userForm.getMotDePasse(), confirmationMdp, businessException);
+        System.out.println(utilisateur.getMotDePasse());
+        if (isValid) {
+            PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+            utilisateur.setMotDePasse(encoder.encode(userForm.getMotDePasse()));
+            utilisateurDAO.updateUserPassword(utilisateur);
         }
     }
 
