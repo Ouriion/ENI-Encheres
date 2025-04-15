@@ -13,8 +13,6 @@ import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bll.enchere.EnchereService;
 import eni.encheres.bo.*;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -28,7 +26,6 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.thymeleaf.util.StringUtils;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -40,8 +37,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
-
-import static java.nio.file.Files.exists;
 
 @Controller
 @SessionAttributes({ "categoriesSession" })
@@ -55,7 +50,10 @@ public class ArticleVenduController {
     @Value("${file.uploadDir}")
     private String uploadDir;
 
-    public ArticleVenduController(ArticleVenduService articleVenduService, EnchereService enchereService, CategorieService categorieService, RetraitService retraitService) {
+    public ArticleVenduController(
+            ArticleVenduService articleVenduService,
+            EnchereService enchereService,
+            CategorieService categorieService) {
         this.articleVenduService = articleVenduService;
         this.enchereService = enchereService;
         this.categorieService = categorieService;
@@ -142,7 +140,7 @@ public class ArticleVenduController {
         }
 
         model.addAttribute("recherche", recherche);
-        if(recherche != null || !recherche.isEmpty()) {
+        if(recherche != null && !recherche.isEmpty()) {
             String rechercheTraite = NameUtils.stripDiacritics(recherche).toLowerCase().trim();
             articles = articles.stream().filter(articleVendu -> {
                 String nomTraite = NameUtils.stripDiacritics(articleVendu.getNomArticle()).toLowerCase();
@@ -298,8 +296,8 @@ public class ArticleVenduController {
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
-        model.addAttribute("utilisateur", utilisateurConnecte);
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
+        model.addAttribute("utilisateur", utilisateurConnecte);
         model.addAttribute("dateDuJour", LocalDate.now());
         model.addAttribute("articleVendu", articleVendu);
         return "vente/view-modifier-vente";
@@ -308,12 +306,24 @@ public class ArticleVenduController {
     @PostMapping("/modifier-vente")
     String updateVente(
             @ModelAttribute("articleVendu") ArticleVendu articleVendu,
-            @RequestParam("id") long idArticle,
-            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte
+            @RequestParam("id") long idArticleVendu,
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            BindingResult bindingResult,
+            Model model
     ) {
         articleVendu.setUtilisateur(utilisateurConnecte);
-        articleVenduService.modifierArticleVendu(articleVendu, idArticle);
-        return "redirect:/details-vente?id=" + idArticle;
+        articleVendu.setNoArticle(idArticleVendu);
+        if (!bindingResult.hasErrors()) {
+            try {
+                articleVenduService.modifierArticleVendu(articleVendu);
+            } catch (BusinessException e) {
+                System.err.println(e.getKeys());
+                List<String> listErrors = e.getKeys();
+                model.addAttribute("listErrors", listErrors);
+                return "vente/view-modifier-vente";
+            }
+        }
+        return "redirect:/details-vente";
     }
 
 }

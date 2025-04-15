@@ -21,6 +21,7 @@ public class RetraitDAOImpl implements RetraitDAO {
     private static final String INSERT = "INSERT INTO RETRAITS(no_article, rue, code_postal, ville) VALUES (:noArticle, :rue, :codePostal, :ville)";
     private static final String DELETE_ENCOURS_BY_VENDEUR = "DELETE FROM RETRAITS WHERE no_article IN (SELECT no_article FROM ARTICLES_VENDUS WHERE no_utilisateur = :vendeur AND (date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE)))";
     private static final String DELETE_BY_NUM_ARTICLE = "DELETE FROM RETRAITS WHERE no_article = :no_article ";
+    private static final String UPDATE_RETRAIT = "UPDATE RETRAITS SET rue = :rue, code_postal = :code_postal, ville = :ville WHERE no_article = :no_article";
 
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -60,6 +61,15 @@ public class RetraitDAOImpl implements RetraitDAO {
         MapSqlParameterSource namedParameters = new MapSqlParameterSource();
         namedParameters.addValue("no_article", idArticleVendu);
         jdbcTemplate.update(DELETE_BY_NUM_ARTICLE, namedParameters);
+
+    @Override
+    public void updateRetrait(Retrait retrait, long idArticle) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("rue", retrait.getRue());
+        namedParameters.addValue("code_postal", retrait.getCodePostal());
+        namedParameters.addValue("ville", retrait.getVille());
+        namedParameters.addValue("no_article", idArticle);
+        jdbcTemplate.update(UPDATE_RETRAIT, namedParameters);
     }
 
     @Override

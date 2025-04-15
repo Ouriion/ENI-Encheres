@@ -1,12 +1,11 @@
 package eni.encheres.bll.articlevendu.impl;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
+import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bll.retrait.RetraitService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Retrait;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
-import eni.encheres.dao.categorie.CategorieDAO;
-import eni.encheres.dao.retrait.RetraitDAO;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import org.springframework.dao.DataAccessException;
@@ -22,16 +21,14 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
 
     private  final RetraitService retraitService;
     private final ArticleVenduDAO articleVenduDAO;
-    private final CategorieDAO categorieDAO;
-    private final RetraitDAO retraitDAO;
+    private final CategorieService categorieService;
 
 
     public ArticleVenduServiceImpl(RetraitService retraitService, ArticleVenduDAO articleVenduDAO,
-                                   CategorieDAO categorieDAO, RetraitDAO retraitDAO) {
+                                   CategorieService categorieService) {
         this.retraitService = retraitService;
         this.articleVenduDAO = articleVenduDAO;
-        this.categorieDAO = categorieDAO;
-        this.retraitDAO = retraitDAO;
+        this.categorieService = categorieService;
     }
 
     @Override
@@ -68,10 +65,6 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         articleVenduDAO.deleteArticlesVenduByNum(idArticleVendu);
     }
 
-    @Override
-    public void modifierArticleVendu(ArticleVendu articleVendu, long idArticle) {
-    }
-
     public List<ArticleVendu> consulterArticlesParVendeurNonDebutees(long vendeurId) {
         return articleVenduDAO.getArticleVenduByVendeurNonDebutees(vendeurId);
     }
@@ -88,8 +81,33 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
 
     @Override
     @Transactional
-    public void creerArticleVendu(ArticleVendu articleVendu) {
+    public void creerArticleVendu(ArticleVendu articleVendu) throws BusinessException {
+        verifierArticleVendu(articleVendu);
 
+        articleVendu.setPrixVente(0);
+        articleVenduDAO.creer(articleVendu);
+
+        long noArticle = articleVendu.getNoArticle();
+        Retrait retrait = articleVendu.getRetrait();
+        retraitService.creerRetrait(retrait, noArticle);
+    }
+
+    @Override
+    @Transactional
+    public void modifierArticleVendu(ArticleVendu articleVendu) throws BusinessException {
+        articleVendu.getRetrait().setArticleVendu(consulterArticleVenduParId(articleVendu.getNoArticle()));
+        verifierArticleVendu(articleVendu);
+        articleVendu.setPrixVente(0);
+        articleVenduDAO.updateArticleVendu(articleVendu);
+        retraitService.updateRetrait(articleVendu.getRetrait(), articleVendu.getNoArticle());
+    }
+
+    /**
+     * Méthode qui vérifie tous les paramètres de l'article enregistré et renvoie une exception si l'un des paramètres n'est pas validé
+     * @param articleVendu l'article à vérifier
+     * @throws BusinessException jetée si l'un des paramètres n'est pas valide
+     */
+    private void verifierArticleVendu(ArticleVendu articleVendu) throws BusinessException {
         BusinessException be = new BusinessException();
         boolean isValid = true;
         isValid &= validerArticleVendu(articleVendu, be);
@@ -97,7 +115,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         isValid &= validerDescriptionArticle(articleVendu.getDescription(), be);
         isValid &= validerCategorie(articleVendu.getCategorie(), be);
         isValid &= validerdDateDebutEncheres(articleVendu.getDateDebutEncheres(), be);
-        isValid &= validerdDateFinEncheres(articleVendu.getDateFinEncheres(), articleVendu.getDateDebutEncheres(),be);
+        isValid &= validerDateFinEncheres(articleVendu.getDateFinEncheres(), articleVendu.getDateDebutEncheres(),be);
 
         try {
             isValid &= retraitService.validerRetrait(articleVendu.getRetrait(), articleVendu.getNoArticle());
@@ -106,16 +124,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
             be.getKeys().addAll(exceptions);
         }
 
-        if (isValid) {
-            articleVendu.setPrixVente(0);
-            articleVenduDAO.creer(articleVendu);
-
-            long noArticle = articleVendu.getNoArticle();
-            Retrait retrait = articleVendu.getRetrait();
-            retraitDAO.create(retrait, noArticle);
-
-
-        } else {
+        if (!isValid) {
             throw be;
         }
     }
@@ -166,7 +175,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         // DataAccessException
         // Il faut gérer les 2 cas
         try {
-            Categorie categorieEnBase = categorieDAO.read(categorie.getNoCategorie());
+            Categorie categorieEnBase = categorieService.consulterCategorieParId(categorie.getNoCategorie());
             if (categorieEnBase == null) {
                 be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU);
                 return false;
@@ -190,7 +199,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     }
 
     // dateFinEncheres doit être non nulle
-    private boolean validerdDateFinEncheres(LocalDate dateFinEncheres, LocalDate dateDebutEncheres,BusinessException be) {
+    private boolean validerDateFinEncheres(LocalDate dateFinEncheres, LocalDate dateDebutEncheres, BusinessException be) {
         if (dateFinEncheres == null) {
             be.addKey(
                     BusinessCode.VALIDATION_ARTICLE_DFENCH_NULL);

@@ -91,19 +91,8 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     @Override
     public void creer(ArticleVendu articleVendu) {
         KeyHolder keyHolder = new GeneratedKeyHolder();
-
-        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
-        namedParameters.addValue("nomArticle", articleVendu.getNomArticle());
-        namedParameters.addValue("description", articleVendu.getDescription());
-        namedParameters.addValue("dateDebutEncheres", articleVendu.getDateDebutEncheres());
-        namedParameters.addValue("dateFinEncheres", articleVendu.getDateFinEncheres());
-        namedParameters.addValue("miseAPrix", articleVendu.getMiseAPrix());
-        namedParameters.addValue("prixVente", articleVendu.getPrixVente());
-        namedParameters.addValue("noUtilisateur", articleVendu.getUtilisateur().getNoUtilisateur());
-        namedParameters.addValue("noCategorie", articleVendu.getCategorie().getNoCategorie());
-
+        MapSqlParameterSource namedParameters = getMapSqlParameterSource(articleVendu);
         namedParameterJdbcTemplate.update(INSERT, namedParameters, keyHolder);
-
         if (keyHolder.getKey() != null) {
             // Mise à jour de l'identifiant du film auto-généré par la base
             articleVendu.setNoArticle(keyHolder.getKey().longValue());
@@ -113,6 +102,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     @Override
     public ArticleVendu getArticleVenduById(long id) {
         MapSqlParameterSource params = new MapSqlParameterSource();
+        System.out.println(id);
         params.addValue("id", id);
         return this.namedParameterJdbcTemplate.queryForObject(SELECT_BY_ID, params, new ArticleVenduRowMapper());
     }
@@ -131,18 +121,9 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         this.namedParameterJdbcTemplate.update(DELETE_BY_NUM, params);
     }
 
-    @Override
-    public void updateArticleVendu(ArticleVendu articleVendu, long idArticle) {
-        MapSqlParameterSource params = new MapSqlParameterSource();
-        params.addValue("idArticle", idArticle);
-        params.addValue("nomArticle", articleVendu.getNomArticle());
-        params.addValue("description", articleVendu.getDescription());
-        params.addValue("dateDebutEncheres", articleVendu.getDateDebutEncheres());
-        params.addValue("dateFinEncheres", articleVendu.getDateFinEncheres());
-        params.addValue("miseAPrix", articleVendu.getMiseAPrix());
-        params.addValue("prixVente", articleVendu.getPrixVente());
-        params.addValue("noUtilisateur", articleVendu.getUtilisateur().getNoUtilisateur());
-        params.addValue("noCategorie", articleVendu.getCategorie().getNoCategorie());
+    public void updateArticleVendu(ArticleVendu articleVendu) {
+        MapSqlParameterSource params = getMapSqlParameterSource(articleVendu);
+        params.addValue("idArticle", articleVendu.getNoArticle());
         this.namedParameterJdbcTemplate.update(UPDATE_ARTICLE, params);
     }
 
@@ -196,5 +177,18 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
 
             return articleVendu;
         }
+    }
+
+    private MapSqlParameterSource getMapSqlParameterSource(ArticleVendu articleVendu) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("nomArticle", articleVendu.getNomArticle());
+        params.addValue("description", articleVendu.getDescription());
+        params.addValue("dateDebutEncheres", articleVendu.getDateDebutEncheres());
+        params.addValue("dateFinEncheres", articleVendu.getDateFinEncheres());
+        params.addValue("miseAPrix", articleVendu.getMiseAPrix());
+        params.addValue("prixVente", articleVendu.getPrixVente());
+        params.addValue("noUtilisateur", articleVendu.getUtilisateur().getNoUtilisateur());
+        params.addValue("noCategorie", articleVendu.getCategorie().getNoCategorie());
+        return params;
     }
 }

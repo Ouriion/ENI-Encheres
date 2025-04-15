@@ -19,6 +19,11 @@ public class RetraitServiceImpl implements RetraitService {
     }
 
     @Override
+    public void creerRetrait(Retrait retrait, long noArticle) {
+        retraitDAO.create(retrait, noArticle);
+    }
+
+    @Override
     public void supprimerRetraitsParVendeur(long userId) {
         retraitDAO.deleteByVendeur(userId);
     }
@@ -90,6 +95,11 @@ public class RetraitServiceImpl implements RetraitService {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public void updateRetrait(Retrait retrait, long idArticle) {
+        retraitDAO.updateRetrait(retrait, idArticle);
     }
 
     private boolean validerRetrait(Retrait retrait, BusinessException be) {
