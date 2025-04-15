@@ -12,6 +12,7 @@ import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bll.enchere.EnchereService;
 import eni.encheres.bo.*;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -301,10 +302,21 @@ public class ArticleVenduController {
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
+        String fileName = idArticleVendu.toString();
+        Path uploadPath = Paths.get(uploadDir);
+        Path filePath = uploadPath.resolve(fileName);
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
+        try {
+            articleVendu.setPhoto(createMultipartFile(filePath));
+            System.out.println("Nom de l'image : " + articleVendu.getPhoto().getName());
+        } catch (IOException e) {
+            throw new BusinessException("Association de l'image a échouée");
+        }
         model.addAttribute("utilisateur", utilisateurConnecte);
         model.addAttribute("dateDuJour", LocalDate.now());
         model.addAttribute("articleVendu", articleVendu);
+        model.addAttribute("uploadPath", "ImageUpload/");
+
         return "vente/view-modifier-vente";
     }
 
@@ -336,5 +348,13 @@ public class ArticleVenduController {
             }
         }
         return "redirect:/details-vente";
+    }
+
+    private MultipartFile createMultipartFile(Path filePath) throws IOException {
+        String filename = filePath.getFileName().toString();
+        String contentType = Files.probeContentType(filePath); // par exemple "image/jpeg"
+        byte[] content = Files.readAllBytes(filePath);
+
+        return new MockMultipartFile(filename, filename, contentType, content);
     }
 }
