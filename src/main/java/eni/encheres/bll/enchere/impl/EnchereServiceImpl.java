@@ -15,9 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class EnchereServiceImpl implements EnchereService {
 
     private final EnchereDAO enchereDAO;
-
     private final UtilisateurService utilisateurService;
-
     private final ArticleVenduService articleVenduService;
 
     public EnchereServiceImpl(EnchereDAO enchereDAO, UtilisateurService utilisateurService, ArticleVenduService articleVenduService) {
@@ -93,7 +91,17 @@ public class EnchereServiceImpl implements EnchereService {
     }
 
     @Override
-    public void supprimerEncheresParEnchereur(long userId) {
-        enchereDAO.deleteEnchereByEnchereur(userId);
+    public void supprimerEncheresEnCoursParEnchereur(long userId) {
+        enchereDAO.deleteOngoingEncheresByEnchereur(userId);
+    }
+
+    @Override
+    public void supprimerToutesEncheresParEnchereur(long userId) {
+        enchereDAO.deleteAllEncheresByEnchereur(userId);
+    }
+
+    @Override
+    public void supprimerToutesEncheresParVendeur(long noArticle) {
+        enchereDAO.deleteAllEncheresByVendeur(noArticle);
     }
 }
