@@ -8,6 +8,7 @@ import eni.encheres.bo.Retrait;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.bo.utils.NameUtils;
 import eni.encheres.bo.utils.PaginationUtils;
+import eni.encheres.bo.helper.PaginationHelper;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import eni.encheres.bll.categorie.CategorieService;
@@ -70,14 +71,18 @@ public class ArticleVenduController {
     public String getListArticleVendu(
             Model model,
             @RequestParam(value = "page", required = false, defaultValue = "1") String page
+            @RequestParam(value = "page", required = false, defaultValue = "-1") String page
     ) {
-        LocalDate TODAY = LocalDate.now();
-
-        List<ArticleVendu> allArticles = articleVenduService.consulterArticles();
-        List<ArticleVendu> todayArticles = allArticles.stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(TODAY) || articleVendu.getDateFinEncheres().isEqual(TODAY)).toList();
-
-        int pagination = todayArticles.size() / 6;
         int pageNum = Integer.parseInt(page);
+        if(pageNum == -1) {
+            articleVenduService.initializeArticlesVenduList();
+            pageNum = 1;
+        }
+        List<ArticleVendu> todayArticles = articleVenduService.getArticlesVendu();
+        int pagination = todayArticles.size() / 6;
+        if(todayArticles.size() % 6 != 0) {
+            pagination++;
+        }
 
         if(pageNum > pagination || pageNum < 1) {
             return "redirect:/";
@@ -85,7 +90,8 @@ public class ArticleVenduController {
 
         List<ArticleVendu> articles = todayArticles.subList((pageNum - 1) * 6, Math.min(todayArticles.size(), pageNum * 6));
 
-        model.addAttribute("pagination", new PaginationUtils(pagination, pageNum));
+        model.addAttribute("pagination", new PaginationHelper(pagination, pageNum));
+
         model.addAttribute("articles", articles);
         model.addAttribute("categorieSearch", null);
         model.addAttribute("recherche", null);
@@ -103,13 +109,10 @@ public class ArticleVenduController {
             @RequestParam("categorieSearchNo") String categorieSearchNo,
             @RequestParam("recherche") String recherche,
             @RequestParam(value = "typeArticleRadio", required = false) String typeArticleRadio,
-            @RequestParam(value = "status", required = false) String[] status,
-            @RequestParam(value = "page", required = false, defaultValue = "1") String page
+            @RequestParam(value = "status", required = false) String[] status
     ) {
-        LocalDate TODAY = LocalDate.now();
-        List<ArticleVendu> allArticles = articleVenduService.consulterArticles();
-        List<ArticleVendu> todayArticles = allArticles.stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(TODAY) || articleVendu.getDateFinEncheres().isEqual(TODAY)).toList();
-        List<ArticleVendu> articles;
+        articleVenduService.initializeArticlesVenduList();
+        List<ArticleVendu> todayArticles = articleVenduService.getArticlesVendu();
 
         model.addAttribute("typeArticleRadio", typeArticleRadio);
         model.addAttribute("status", StringUtils.join(status, " "));
@@ -172,9 +175,15 @@ public class ArticleVenduController {
             }
         }
 
-        model.addAttribute("pagination", new PaginationUtils(articles.size() / 6, 1));
+        int pagination = articles.size() / 6;
+        if(articles.size() % 6 != 0) {
+            pagination++;
+        }
+        model.addAttribute("pagination", new PaginationHelper(pagination, 1));
+
+        articleVenduService.setArticlesVenduList(articles);
         model.addAttribute("articles", articles.subList(0, Math.min(articles.size(), 6)));
-        model.addAttribute("today", TODAY);
+        model.addAttribute("today", LocalDate.now());
 
         return "index";
     }

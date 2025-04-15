@@ -14,21 +14,42 @@ import eni.encheres.bo.Categorie;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class ArticleVenduServiceImpl implements ArticleVenduService {
+    
+    private List<ArticleVendu> articlesVenduList;
 
     private  final RetraitService retraitService;
     private final ArticleVenduDAO articleVenduDAO;
     private final CategorieService categorieService;
-
-
-    public ArticleVenduServiceImpl(RetraitService retraitService, ArticleVenduDAO articleVenduDAO,
-                                   CategorieService categorieService) {
+    
+    public ArticleVenduServiceImpl(
+            RetraitService retraitService, 
+            ArticleVenduDAO articleVenduDAO,
+            CategorieService categorieService) {
         this.retraitService = retraitService;
         this.articleVenduDAO = articleVenduDAO;
         this.categorieService = categorieService;
+    }
+    
+    public List<ArticleVendu> getArticlesVendu() {
+        if(articlesVenduList == null) {
+            initializeArticlesVenduList();
+        }
+        return articlesVenduList;
+    }
+
+    public void setArticlesVenduList(List<ArticleVendu> articlesVenduList) {
+        this.articlesVenduList = articlesVenduList;
+    }
+
+    public void initializeArticlesVenduList() {
+        LocalDate TODAY = LocalDate.now();
+        articlesVenduList = consulterArticles()
+                .stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(TODAY) || articleVendu.getDateFinEncheres().isEqual(TODAY)).toList();
     }
 
     @Override

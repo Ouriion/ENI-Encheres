@@ -20,4 +20,8 @@ public interface ArticleVenduService {
     void supprimerArticlesParVendeur(long userId);
     void supprimerArticleParNoArticle(long idArticleVendu);
     void modifierArticleVendu(ArticleVendu articleVendu) throws BusinessException;
+    List<ArticleVendu> getArticlesVendu();
+    void setArticlesVenduList(List<ArticleVendu> articlesVenduList);
+    void initializeArticlesVenduList();
+
 }

@@ -1,15 +1,15 @@
-package eni.encheres.bo.utils;
+package eni.encheres.bo.helper;
 
-public class PaginationUtils {
+public class PaginationHelper {
     int totalPages;
     int currentPage;
 
-    public PaginationUtils(int totalPages, int currentPage) {
+    public PaginationHelper(int totalPages, int currentPage) {
         this.totalPages = totalPages;
         this.currentPage = currentPage;
     }
 
-    public PaginationUtils() {
+    public PaginationHelper() {
     }
 
     public int addPage(int page) {
