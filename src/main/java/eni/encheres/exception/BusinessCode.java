@@ -8,24 +8,25 @@ public class BusinessCode {
     public static final String VALIDATION_USER_INVALID_EMAIL = "Le format de l'email est incorrect (xxx@xxx.xx)";
     public static final String VALIDATION_USER_PASSWORD_NOT_MATCH = "Les mot de passes ne sont pas identiques";
 
-
     public static final String VALIDATION_USER_ACTUAL_PASSWORD_NOT_MATCH = "Le mot de passe actuel est incorrect";
+
+    public static final String VALIDATION_EMAIL_NOT_FOUND = "Le mail renseigné est inconnu";
 
     public static final String VALIDATION_ENCHERE_NOT_ENOUGH_CREDIT = "Vous n'avez pas assez de points pour réaliser cette enchère";
     public static final String VALIDATION_ENCHERE_UNDER_MINIMAL_PRICE = "Le prix renseigné est inférieur au prix de la plus haute enchère sur cet article";
 
-    public static final String VALIDATION_UTILISATEUR = "eni-encheres.creer-vente.error.utilisateur";
-    public static final String VALIDATION_ARTICLE_NULL = "eni-encheres.creer-vente.error.article";
-    public static final String VALIDATION_ARTICLE_NOM_NULL = "eni-encheres.creer-vente.error.nom";
-    public static final String VALIDATION_ARTICLE_DESCRIPTION_NULL = "eni-encheres.creer-vente.error.description";
-    public static final String VALIDATION_ARTICLE_CATEGORIE_NULL = "eni-encheres.creer-vente.error.categorie";
-    public static final String VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU = "eni-encheres.creer-vente.error.categorie.id";
-    public static final String VALIDATION_ARTICLE_DDENCH_NULL = "eni-encheres.creer-vente.error.ddench";
-    public static final String VALIDATION_ARTICLE_DFENCH_NULL = "eni-encheres.creer-vente.error.dfench";
-    public static final String VALIDATION_ARTICLE_DENCH_INVALIDE = "eni-encheres.creer-vente.error.dench";
-    public static final String VALIDATION_RETRAIT_RUE_NULL = "eni-encheres.creer-vente.error.rue";
-    public static final String VALIDATION_RETRAIT_CP_NULL = "eni-encheres.creer-vente.error.cp";
-    public static final String VALIDATION_RETRAIT_VILLE_NULL = "eni-encheres.creer-vente.error.ville";
-    public static final String VALIDATION_RETRAIT_NULL = "eni-encheres.creer-vente.error.retrait";
-    public static final String VALIDATION_ARTICLE_RETRAIT_ID_INCONNU = "eni-encheres.creer-vente.error.retrait.id";
+    public static final String VALIDATION_UTILISATEUR = "eni-encheres.form-vente.error.utilisateur";
+    public static final String VALIDATION_ARTICLE_NULL = "eni-encheres.form-vente.error.article";
+    public static final String VALIDATION_ARTICLE_NOM_NULL = "eni-encheres.form-vente.error.nom";
+    public static final String VALIDATION_ARTICLE_DESCRIPTION_NULL = "eni-encheres.form-vente.error.description";
+    public static final String VALIDATION_ARTICLE_CATEGORIE_NULL = "eni-encheres.form-vente.error.categorie";
+    public static final String VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU = "eni-encheres.form-vente.error.categorie.id";
+    public static final String VALIDATION_ARTICLE_DDENCH_NULL = "eni-encheres.form-vente.error.ddench";
+    public static final String VALIDATION_ARTICLE_DFENCH_NULL = "eni-encheres.form-vente.error.dfench";
+    public static final String VALIDATION_ARTICLE_DENCH_INVALIDE = "eni-encheres.form-vente.error.dench";
+    public static final String VALIDATION_RETRAIT_RUE_NULL = "eni-encheres.form-vente.error.rue";
+    public static final String VALIDATION_RETRAIT_CP_NULL = "eni-encheres.form-vente.error.cp";
+    public static final String VALIDATION_RETRAIT_VILLE_NULL = "eni-encheres.form-vente.error.ville";
+    public static final String VALIDATION_RETRAIT_NULL = "eni-encheres.form-vente.error.retrait";
+    public static final String VALIDATION_ARTICLE_RETRAIT_ID_INCONNU = "eni-encheres.form-vente.error.retrait.id";
 }

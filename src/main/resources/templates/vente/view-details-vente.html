@@ -19,6 +19,10 @@
         class="mb-5 mt-5"
         data-th-text="${derniereEnchere.getUtilisateur().getPseudo()} + ' ' + #{eni-encheres.details-vente.h1-vente-finie-non-remportee}">
     </h1>
+    <h1 data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && derniereEnchere == null}"
+        class="mb-5 mt-5"
+        data-th-text="#{eni-encheres.details-vente.h1-vente-finie-aucune-enchere}">
+    </h1>
     <p class="alert alert-primary text-center mb-4"
        data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour}"
        data-th-text="#{eni-encheres.details-vente.alerte-vente-non-commencee} + ' ' + ${(articleVendu.getDateDebutEncheres().getDayOfMonth() <= 9 ? '0'+articleVendu.getDateDebutEncheres().getDayOfMonth() : articleVendu.getDateDebutEncheres().getDayOfMonth())
@@ -27,7 +31,10 @@
     <div class="d-flex flex-column">
         <div class="d-flex justify-content-center details-vente row">
             <!-- PHOTO -->
-            <div class="col-md-4 border border-black me-4">(Photo)</div>
+            <div class="col-md-4 text-center m-auto">
+                    <img id="inputPhoto" th:src="|/${uploadPath}${articleVendu.noArticle}|" th:alt="#{eni-encheres.details-vente.photo}"
+                         class="img-fluid rounded shadow-sm" style="max-height: 800px;">
+            </div>
 
             <div class="col-md-5">
                 <div class="mb-3 text-align-center">
@@ -85,12 +92,12 @@
                         <td data-th-text="${articleVendu.getUtilisateur().getPseudo()}"></td>
                     </tr>
                     <!-- Telephone du vendre pour l'acquéreur -->
-                    <tr class="lh-lg" data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur()}">
+                    <tr class="lh-lg" data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && derniereEnchere != null && utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur()}">
                         <th data-th-text="#{eni-encheres.details-vente.telephone}"></th>
                         <td data-th-text="${articleVendu.getUtilisateur().getTelephone()}"></td>
                     </tr>
                     <!-- Telephone de l'acquereur pour le vendeur -->
-                    <tr class="lh-lg" data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}">
+                    <tr class="lh-lg" data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && derniereEnchere != null && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}">
                         <th data-th-text="#{eni-encheres.details-vente.acquereur}"></th>
                         <td data-th-text="${derniereEnchere.getUtilisateur().getPseudo() + ' ('  + derniereEnchere.getUtilisateur().getTelephone() + ')'}"></td>
                     </tr>
@@ -112,8 +119,6 @@
                             >
                                 <input type=number style="max-width: fit-content; min-width: max-content;" class="form-control col" data-th-field="*{montantEnchere}"
                                        data-th-disabled="${utilisateurConnecte.isActif() == false || utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur}">
-                              <input type=number style="max-width: fit-content; min-width: max-content;" class="form-control col" data-th-field="*{montantEnchere}"
-                                       data-th-disabled="${utilisateurConnecte.isActif() == false}">
                                 <button
                                         type="submit"
                                         class="btn btn-primary col-md-auto margin-left-btn"
@@ -133,7 +138,6 @@
         <div class="mt-5 mx-auto text-align-center">
             <a
                    data-th-href="@{/}"
-                    data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour || utilisateur.getPseudo() == null}"
                     data-th-text="#{eni-encheres.details-vente.bouton-back}"
                     class="btn btn-primary btn-back m-2"
             ></a>

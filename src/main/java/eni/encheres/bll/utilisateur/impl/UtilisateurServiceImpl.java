@@ -1,10 +1,8 @@
 package eni.encheres.bll.utilisateur.impl;
 
-import ch.qos.logback.core.boolex.Matcher;
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.utilisateur.UtilisateurDAO;
-import eni.encheres.dao.utilisateur.impl.UtilisateurDAOImpl;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
@@ -12,7 +10,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class UtilisateurServiceImpl implements UtilisateurService {
@@ -37,6 +34,19 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
+    public Utilisateur getUserByEmail(String email) { return utilisateurDAO.findUserByEmail(email);}
+
+    @Override
+    public void sendEmail(String email) throws BusinessException {
+        BusinessException businessException = new BusinessException();
+        Utilisateur utilisateur = getUserByEmail(email);
+        if (utilisateur != null) {
+            utilisateurDAO.sendEmail(utilisateur.getEmail()) ;
+            System.out.println("lien de réinitialisation : http://localhost:8080/reset-password/"+ utilisateur.getNoUtilisateur()+" email envoyé avec succès!");
+            }
+    }
+
+    @Override
     public void createUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException {
         BusinessException businessException = new BusinessException();
         boolean isValid = true;
@@ -44,6 +54,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         isValid &= checkUsername(utilisateur.getPseudo(), businessException);
         isValid &= checkEmail(utilisateur.getEmail(), businessException);
         isValid &= checkPassword(utilisateur.getMotDePasse(), confirmationMdp, businessException);
+        System.out.println(utilisateur.getMotDePasse());
 
         if(isValid) {
             PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
@@ -88,6 +99,19 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         Utilisateur utilisateurBDD = utilisateurDAO.findUserById(noUtilisateur);
         if(!utilisateurBDD.getMotDePasse().equals(motDePasseActuel)){
             businessException.addKey(BusinessCode.VALIDATION_USER_ACTUAL_PASSWORD_NOT_MATCH);
+        }
+    }
+
+    @Override
+    public void changePassword(Utilisateur utilisateur, String confirmationMdp, Utilisateur userForm) throws BusinessException {
+        BusinessException businessException = new BusinessException();
+        boolean isValid = true;
+        isValid &= checkPassword(userForm.getMotDePasse(), confirmationMdp, businessException);
+        System.out.println(utilisateur.getMotDePasse());
+        if (isValid) {
+            PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+            utilisateur.setMotDePasse(encoder.encode(userForm.getMotDePasse()));
+            utilisateurDAO.updateUserPassword(utilisateur);
         }
     }
 

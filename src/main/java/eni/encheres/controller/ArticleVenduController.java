@@ -15,6 +15,7 @@ import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bll.enchere.EnchereService;
 import eni.encheres.bo.*;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -108,6 +109,7 @@ public class ArticleVenduController {
         model.addAttribute("status", status);
 
         model.addAttribute("today", LocalDate.now());
+        model.addAttribute("uploadPath", "ImageUpload/");
 
         return "index";
     }
@@ -139,7 +141,7 @@ public class ArticleVenduController {
                             articles.addAll(todayArticles);
                         }
                         if (Arrays.stream(status).toList().contains("encheresEnCours")) {
-                            articles.addAll(articleVenduService.consulterArticlesParEnchereur(utilisateurConnecte.getNoUtilisateur()));
+                            articles.addAll(articleVenduService.consulterArticlesEnCoursParEnchereur(utilisateurConnecte.getNoUtilisateur()));
                         }
                         if (Arrays.stream(status).toList().contains("encheresRemportees")) {
                             articles.addAll(articleVenduService.consulterArticlesParEnchereurRemportee(utilisateurConnecte.getNoUtilisateur()));
@@ -197,6 +199,7 @@ public class ArticleVenduController {
         articleVenduService.setArticlesVenduList(articles);
         model.addAttribute("articles", articles.subList(0, Math.min(articles.size(), 6)));
         model.addAttribute("today", LocalDate.now());
+        model.addAttribute("uploadPath", "ImageUpload/");
 
         return "index";
     }
@@ -243,7 +246,7 @@ public class ArticleVenduController {
                             bindingResult.addError(error);
                         });
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    throw new BusinessException("Erreur lors de l'enregistrement de l'image");
                 }
             }
         } else {
@@ -256,9 +259,7 @@ public class ArticleVenduController {
     }
 
     private void saveImage(MultipartFile photo, Long noArticle) throws IOException {
-        String fileExtension = photo.getOriginalFilename().substring(photo.getOriginalFilename().lastIndexOf("."));
-        String fileName = noArticle.toString() + fileExtension;
-
+        String fileName = noArticle.toString();
         Path uploadPath = Paths.get(uploadDir);
 
         if (!Files.exists(uploadPath)) {
@@ -267,6 +268,9 @@ public class ArticleVenduController {
 
         try (InputStream inputStream = photo.getInputStream()){
             Path filePath = uploadPath.resolve(fileName);
+            if(Files.exists(filePath)) {
+                Files.delete(filePath);
+            }
             Files.copy(inputStream, filePath, StandardCopyOption.REPLACE_EXISTING);
         }
     }
@@ -310,7 +314,8 @@ public class ArticleVenduController {
     ) {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
         // A garder pour les tests
-        //articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
+//        articleVendu.setDateFinEncheres(LocalDate.now().minusDays(1));
+        articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
         Enchere enchere = enchereService.getHighestPriceByNoArticle(idArticleVendu);
         float minValue;
         if(enchere != null) {
@@ -325,6 +330,7 @@ public class ArticleVenduController {
         model.addAttribute("dateDuJour", LocalDate.now());
         model.addAttribute("enchere", new Enchere());
         model.addAttribute("errorMessage", "");
+        model.addAttribute("uploadPath", "ImageUpload/");
 
         return "vente/view-details-vente";
     }
@@ -335,10 +341,21 @@ public class ArticleVenduController {
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
+        String fileName = idArticleVendu.toString();
+        Path uploadPath = Paths.get(uploadDir);
+        Path filePath = uploadPath.resolve(fileName);
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
+        try {
+            articleVendu.setPhoto(createMultipartFile(filePath));
+            System.out.println("Nom de l'image : " + articleVendu.getPhoto().getName());
+        } catch (IOException e) {
+            throw new BusinessException("Association de l'image a échouée");
+        }
         model.addAttribute("utilisateur", utilisateurConnecte);
         model.addAttribute("dateDuJour", LocalDate.now());
         model.addAttribute("articleVendu", articleVendu);
+        model.addAttribute("uploadPath", "ImageUpload/");
+
         return "vente/view-modifier-vente";
     }
 
@@ -352,6 +369,13 @@ public class ArticleVenduController {
     ) {
         articleVendu.setUtilisateur(utilisateurConnecte);
         articleVendu.setNoArticle(idArticleVendu);
+
+        try {
+            saveImage(articleVendu.getPhoto(), articleVendu.getNoArticle());
+        } catch (IOException e) {
+            throw new BusinessException("Erreur lors de la mise à jour de l'image");
+        }
+
         if (!bindingResult.hasErrors()) {
             try {
                 articleVenduService.modifierArticleVendu(articleVendu);
@@ -365,4 +389,11 @@ public class ArticleVenduController {
         return "redirect:/details-vente";
     }
 
+    private MultipartFile createMultipartFile(Path filePath) throws IOException {
+        String filename = filePath.getFileName().toString();
+        String contentType = Files.probeContentType(filePath); // par exemple "image/jpeg"
+        byte[] content = Files.readAllBytes(filePath);
+
+        return new MockMultipartFile(filename, filename, contentType, content);
+    }
 }

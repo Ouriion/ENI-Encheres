@@ -143,7 +143,71 @@ public class UtilisateurController {
                 result.addError(objectError);
             });
             return "utilisateur/modify-profile";
+            }
         }
+
+    @GetMapping("/find-password")
+    public String emailForm(Model model) {
+        model.addAttribute("utilisateur", new Utilisateur());
+        return "utilisateur/find-password";
     }
-}
+
+    @PostMapping("/find-password")
+    public String sendEmail(
+            @RequestParam("email") String email,
+            @ModelAttribute("utilisateur") Utilisateur utilisateur,
+            BindingResult result,
+            Model model
+    ) {
+        if (result.hasErrors()) {
+            return "utilisateur/find-password";
+        }
+
+        try {
+            utilisateurService.sendEmail(email);
+            model.addAttribute("infoMessage", "eni-encheres.findPassword.infoMessage");
+        } catch (BusinessException e) {
+            e.getKeys().forEach(key -> {
+                result.addError(new ObjectError("globalError", key));
+            });
+        }
+
+        return "utilisateur/find-password";
+    }
+
+    @GetMapping("/reset-password/{id}")
+    public String passwordForm(
+            @PathVariable Long id, Model model) {
+        Utilisateur utilisateur = utilisateurService.getUserById(id);
+        model.addAttribute("utilisateur", utilisateur);
+        return "utilisateur/reset-password";
+
+    }
+
+    @PostMapping("/reset-password/{id}")
+    public String resetPassword(
+            @PathVariable("id") Long id,
+            @ModelAttribute("utilisateur") Utilisateur utilisateur,
+            @RequestParam("confirmationMdp") String confirmationMdp,
+            BindingResult result,
+            Model model
+    ){
+        if (result.hasErrors()) {
+            return "utilisateur/login";
+        }
+        try {
+            Utilisateur user = utilisateurService.getUserById(id);
+            System.out.println(utilisateur.getMotDePasse());
+            System.out.println(user.getPseudo());
+            utilisateurService.changePassword(user, confirmationMdp, utilisateur);
+            model.addAttribute("infoMessage", "eni-encheres.changePassword.infoMessage");
+            return "utilisateur/reset-password";
+        } catch (BusinessException e) {
+            e.getKeys().forEach(key -> {
+                result.addError(new ObjectError("globalError", key));
+            });
+        }
+        return "redirect:/login";
+    }
+   }
 

@@ -58,7 +58,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     }
 
     @Override
-    public List<ArticleVendu> consulterArticlesParEnchereur(long enchereurId) {
+    public List<ArticleVendu> consulterArticlesEnCoursParEnchereur(long enchereurId) {
         return articleVenduDAO.getArticleVenduByEnchereur(enchereurId);
     }
 
@@ -77,8 +77,8 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     }
 
     @Override
-    public void supprimerArticlesParVendeur(long userId) {
-        articleVenduDAO.deleteArticlesVenduByVendeur(userId);
+    public void supprimerArticlesEnCoursParVendeur(long userId) {
+        articleVenduDAO.deleteArticlesEnCoursByVendeur(userId);
     }
 
     @Override
@@ -121,6 +121,16 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         articleVendu.setPrixVente(0);
         articleVenduDAO.updateArticleVendu(articleVendu);
         retraitService.updateRetrait(articleVendu.getRetrait(), articleVendu.getNoArticle());
+    }
+
+    @Override
+    public void supprimerTousArticlesParVendeur(long userId) {
+        articleVenduDAO.deleteAllArticlesByVendeur(userId);
+    }
+
+    @Override
+    public List<ArticleVendu> consulterTousArticlesParVendeur(long vendeurId) {
+        return articleVenduDAO.getAllArticlesByVendeur(vendeurId);
     }
 
     /**

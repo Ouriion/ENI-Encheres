@@ -10,6 +10,16 @@
         </a>
     </div>
     <ul>
+        <li>
+            <a href="/?language=fr">
+                <img data-th-src="@{/images/French.webp}" alt="Drapeau français" width="20">
+            </a>
+        </li>
+        <li>
+            <a href="/?language=en">
+                <img data-th-src="@{/images/English.webp}" alt="Drapeau anglais" width="20">
+            </a>
+        </li>
         <li th:if="${#authorization.expression('isAuthenticated()')}">
             <a th:href="'/'" data-th-text="#{eni-encheres.navigation.encheres}"></a>
         </li>

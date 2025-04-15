@@ -1,79 +1,129 @@
 <div data-th-fragment="venteForm(articleVendu, type)">
 
+    <!-- Titre en fonction du type de formulaire -->
     <h1 class="mb-4" data-th-if="${type == 'create'}" data-th-text="#{eni-encheres.creer-vente.nouvelle-vente}"></h1>
     <h1 class="mb-4" data-th-if="${type == 'modify'}" data-th-text="#{eni-encheres.modifier-vente.title}"></h1>
 
     <!-- ✅ Affichage global des erreurs -->
     <div th:replace="~{fragments/errors/errors :: frag-errors}"></div>
-
-    <!-- Nom -->
-    <div class="mb-3">
-        <label for="inputNom" class="form-label" data-th-text="#{eni-encheres.form-article.article}">Article</label>
-        <input type="text" id="inputNom" class="form-control" th:field="*{nomArticle}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
-        <div th:replace="~{fragments/errors/error :: frag-error('nomArticle')}"></div>
+    <div data-th-if="${not #lists.isEmpty(listErrors)}" class = "alert alert-danger">
+        <div data-th-each="message : ${listErrors}">
+            <p data-th-text="#{${message}}"></p>
+        </div>
     </div>
 
-    <!-- Description -->
-    <div class="mb-3">
-        <label for="inputDescription" class="form-label" data-th-text="#{eni-encheres.form-article.description}"></label>
-        <textarea id="inputDescription" class="form-control"
-                  th:field="*{description}" rows="3" maxlength="250" data-th-disabled="${utilisateurConnecte.isActif() == false}"></textarea>
-        <div th:replace="~{fragments/errors/error :: frag-error('description')}"></div>
+    <div class="row">
+        <!-- Aperçu photo -->
+        <div class="col-md-4 text-center">
+            <img id="previewImage" src="#" alt="Aperçu de l'image" class="img-fluid mt-2 d-none rounded shadow-sm" style="max-width: 500px; max-height: 400px; width: 100%" />
+            <img
+                 th:src="|/${uploadPath}${articleVendu.noArticle}|"
+                 id="initialPhoto"
+                 alt="Aperçu existant"
+                 class="img-fluid mt-2 rounded shadow-sm"
+                 style="max-width: 500px; max-height: 400px; width: 100%" />
         </div>
 
-        <!-- Catégorie -->
-        <div class="mb-3">
-            <label for="inputCategorie" class="form-label" data-th-text="#{eni-encheres.form-article.categorie}"></label>
-            <select id="inputCategorie" class="form-select" th:field="*{categorie}" data-th-disabled="${utilisateurConnecte.isActif() == false}">
-                <option th:each="categorie : ${categoriesSession}"
-                        th:text="${categorie.libelle}"
-                        th:value="${categorie.noCategorie}">
-                </option>
-            </select>
-            <div th:replace="~{fragments/errors/error :: frag-error('categorie')}"></div>
+        <!-- Colonne droite : Tous les autres champs -->
+        <div class="col-md-8">
+            <div class="d-flex flex-column align-items-center">
+
+                <!-- Nom -->
+                <div class="mb-3 w-75">
+                    <label for="inputNom" class="form-label" data-th-text="#{eni-encheres.form-vente.article}"></label>
+                    <input type="text" id="inputNom" class="form-control" th:field="*{nomArticle}" required/>
+                    <div th:replace="~{fragments/errors/error :: frag-error('nomArticle')}"></div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3 w-75">
+                    <label for="inputDescription" class="form-label" data-th-text="#{eni-encheres.form-vente.description}"></label>
+                    <textarea id="inputDescription" class="form-control"
+                              th:field="*{description}" rows="3" maxlength="250" required></textarea>
+                    <div th:replace="~{fragments/errors/error :: frag-error('description')}"></div>
+                </div>
+
+                <!-- Catégorie -->
+                <div class="mb-3 w-75">
+                    <label for="inputCategorie" class="form-label" data-th-text="#{eni-encheres.form-vente.categorie}"></label>
+                    <select id="inputCategorie" class="form-select" th:field="*{categorie}" required>
+                        <option th:each="categorie : ${categoriesSession}"
+                                th:text="${categorie.libelle}"
+                                th:value="${categorie.noCategorie}">
+                        </option>
+                    </select>
+                    <div th:replace="~{fragments/errors/error :: frag-error('categorie')}"></div>
+                </div>
+
+                <!-- Upload de Photo -->
+                <div class="mb-3 w-75">
+                    <label for="inputPhoto" class="form-label"
+                           data-th-text="#{eni-encheres.form-vente.photo}
+                           + ' '
+                           + #{eni-encheres.form-vente.photo.formats}"></label>
+                    <input type="file" id="inputPhoto"
+                           th:accept="'.jpeg,.jpg,.png,.gif'"
+                           class="form-control" th:field="*{photo}" required/>
+                    <div th:replace="~{fragments/errors/error :: frag-error('photo')}"></div>
+                </div>
+
+                <!-- Prix -->
+                <div class="mb-3 w-75">
+                    <label for="inputPrix" class="form-label" data-th-text="#{eni-encheres.form-vente.mise-a-prix}"></label>
+                    <input type="number" id="inputPrix" class="form-control" th:field="*{miseAPrix}" required/>
+                    <div th:replace="~{fragments/errors/error :: frag-error('miseAPrix')}"></div>
+                </div>
+
+                <!-- Début enchère -->
+                <div class="mb-3 w-75">
+                    <label for="inputDebutEnchere" class="form-label" data-th-text="#{eni-encheres.form-vente.date-debut}"></label>
+                    <input type="date" id="inputDebutEnchere" class="form-control" th:field="*{dateDebutEncheres}" required/>
+                    <div th:replace="~{fragments/errors/error :: frag-error('dateDebutEncheres')}"></div>
+                </div>
+
+                <!-- Fin enchère -->
+                <div class="mb-3 w-75">
+                    <label for="inputFinEnchere" class="form-label" data-th-text="#{eni-encheres.form-vente.date-fin}"></label>
+                    <input type="date" id="inputFinEnchere" class="form-control" th:field="*{dateFinEncheres}" required/>
+                    <div th:replace="~{fragments/errors/error :: frag-error('dateFinEncheres')}"></div>
+                </div>
+
+                <!-- Adresse de retrait -->
+                <div class="border p-3 mb-3 rounded bg-light w-75">
+                    <h5 class="mb-3" data-th-text="#{eni-encheres.form-vente.retrait}"></h5>
+
+                    <div class="mb-3">
+                        <label for="inputRue" class="form-label" data-th-text="#{eni-encheres.form-vente.rue}"></label>
+                        <input type="text" id="inputRue" class="form-control" th:field="*{retrait.rue}" required/>
+                        <div th:replace="~{fragments/errors/error :: frag-error('retrait.rue')}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="inputCP" class="form-label" data-th-text="#{eni-encheres.form-vente.code-postal}"></label>
+                        <input type="text" id="inputCP" class="form-control" th:field="*{retrait.codePostal}" required/>
+                        <div th:replace="~{fragments/errors/error :: frag-error('retrait.codePostal')}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="inputVille" class="form-label" data-th-text="#{eni-encheres.form-vente.ville}"></label>
+                        <input type="text" id="inputVille" class="form-control" th:field="*{retrait.ville}" required/>
+                        <div th:replace="~{fragments/errors/error :: frag-error('retrait.ville')}"></div>
+                    </div>
+                </div>
+
+                <!-- Boutons -->
+                <div class="d-flex justify-content-center gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary"
+                            data-th-text="#{eni-encheres.form-vente.bouton-enregistrer}"
+                            data-th-disabled="${utilisateurConnecte.isActif() == false}"></button>
+                    <button type="button" class="btn btn-secondary"
+                            data-th-onclick="|location.href='@{/}'|"
+                            data-th-text="#{eni-encheres.form-vente.bouton-annuler}"
+                    ></button>
+                    <button type="reset" class="btn btn-danger" data-th-text="#{eni-encheres.form-vente.annuler-la-vente}"></button>
+                </div>
+            </div> <!-- end colonne attributs -->
         </div>
-
-        <!-- Prix -->
-        <div class="mb-3">
-            <label for="inputPrix" class="form-label" data-th-text="#{eni-encheres.form-article.mise-a-prix}"></label>
-            <input type="number" id="inputPrix" class="form-control" th:field="*{miseAPrix}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
-            <div th:replace="~{fragments/errors/error :: frag-error('miseAPrix')}"></div>
-        </div>
-
-        <!-- Début enchère -->
-        <div class="mb-3">
-            <label for="inputDebutEnchere" class="form-label" data-th-text="#{eni-encheres.form-article.date-debut}"></label>
-            <input type="date" id="inputDebutEnchere" class="form-control" th:field="*{dateDebutEncheres}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
-            <div th:replace="~{fragments/errors/error :: frag-error('dateDebutEncheres')}"></div>
-        </div>
-
-        <!-- Fin enchère -->
-        <div class="mb-3">
-            <label for="inputFinEnchere" class="form-label" data-th-text="#{eni-encheres.form-article.date-fin}"></label>
-            <input type="date" id="inputFinEnchere" class="form-control" th:field="*{dateFinEncheres}" data-th-disabled="${utilisateurConnecte.isActif() == false}" value="10/10/2025"/>
-            <div th:replace="~{fragments/errors/error :: frag-error('dateFinEncheres')}"></div>
-        </div>
-
-        <!-- Adresse de retrait -->
-        <div class="border p-3 mb-3 rounded bg-light">
-            <h5 class="mb-3"  data-th-text="#{eni-encheres.form-article.retrait}"></h5>
-
-            <div class="mb-3">
-                <label for="inputRue" class="form-label" data-th-text="#{eni-encheres.form-article.rue}"></label>
-                <input type="text" id="inputRue" class="form-control" th:field="*{retrait.rue}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
-                <div th:replace="~{fragments/errors/error :: frag-error('retrait.rue')}"></div>
-            </div>
-
-            <div class="mb-3">
-                <label for="inputCP" class="form-label" data-th-text="#{eni-encheres.form-article.code-postal}"></label>
-                <input type="text" id="inputCP" class="form-control" th:field="*{retrait.codePostal}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
-                <div th:replace="~{fragments/errors/error :: frag-error('retrait.codePostal')}"></div>
-            </div>
-
-            <div class="mb-3">
-                <label for="inputVille" class="form-label" data-th-text="#{eni-encheres.form-article.ville}"></label>
-                <input type="text" id="inputVille" class="form-control" th:field="*{retrait.ville}" data-th-disabled="${utilisateurConnecte.isActif() == false}"/>
-                <div th:replace="~{fragments/errors/error :: frag-error('retrait.ville')}"></div>
-            </div>
-        </div>
+    </div> <!-- end row -->
 </div>
+

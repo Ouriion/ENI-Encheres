@@ -23,7 +23,7 @@
                 <div class="row d-flex justify-content-center">
                     <div class="form-group col-md-5 col-sm-12 mb-3">
                         <label class="form-label" for="searchInput" th:text="#{eni-encheres.accueil.recherche}"></label>
-                        <input type="search" th:value="${recherche == null ? '' : recherche}" name="recherche" class="form-control" id="searchInput" placeholder="Le nom de l'article contient...">
+                        <input type="search" th:value="${recherche == null ? '' : recherche}" name="recherche" class="form-control" id="searchInput" th:placeholder="#{eni-encheres.accueil.recherche.placeholder}" />
                     </div>
                     <div class="form-group col-md-5 col-sm-12 mb-3">
                         <label class="form-label" for="categorieSearch" th:text="#{eni-encheres.accueil.categorie}">Categorie : </label>
@@ -155,28 +155,35 @@
                 <button type="submit" style="margin: 1rem;" class="btn btn-lg btn-primary" th:text="#{eni-encheres.accueil.bouton-rechercher}"></button>
             </div>
         </form>
+        <!-- Liste des ventes -->
         <div class="row justify-content-center">
             <div class="col-md-6 col-sm-12 align-self-center"
                  th:each="article: ${articles}">
                 <div class="card" style="margin: 1rem">
     <!--                <img class="card-img-top" src="..." alt="Card image cap">-->
-                    <div class="card-body">
-                        <h5 class="card-title">
-                            <span th:text="${article.getNomArticle()}"></span>
-                            <span class="badge badge-primary" th:text="${article.getCategorie().getLibelle()}"></span>
-                        </h5>
-                        <ul class="card-text">
-                            <li th:text="#{eni-encheres.accueil.prix} + ' ' + ${article.getMiseAPrix()} + ' ' + #{eni-encheres.accueil.points}"></li>
-                            <li th:text="#{eni-encheres.accueil.fin-enchere} + ' ' + ${(article.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+article.getDateFinEncheres().getDayOfMonth() : article.getDateFinEncheres().getDayOfMonth())
-                                        + '-' + (article.getDateFinEncheres().getMonthValue() <= 9 ? '0'+article.getDateFinEncheres().getMonthValue() : article.getDateFinEncheres().getMonthValue())
-                                        + '-' + article.getDateFinEncheres().getYear()}">
-                            </li>
-                            <li>
-                                <span th:text="#{eni-encheres.accueil.vendeur} + ' '"></span>
-                                <a th:href="'/profile?user=' + ${article.getUtilisateur().getPseudo()}" th:text="${article.getUtilisateur().getPseudo()}"></a>
-                            </li>
-                        </ul>
-                        <a th:href="'/details-vente?id=' + ${article.getNoArticle()}" th:class="${(today.isAfter(article.getDateFinEncheres())) ? 'btn btn-success' : 'btn btn-secondary'}" th:text="${(today.isAfter(article.getDateFinEncheres()))} ? #{eni-encheres.accueil.bouton-retrait} : #{eni-encheres.accueil.bouton-encherir}"></a>
+                    <div class="card-body row">
+                        <div class="col-md-5 d-flex align-items-center justify-content-center">
+                            <img id="inputPhoto" th:src="|/${uploadPath}${article.noArticle}|" th:alt="#{eni-encheres.details-vente.photo}"
+                                 class="card-img-top rounded shadow-sm" style="max-height: 190px;">
+                        </div>
+                        <div class="col-md-7 my-3">
+                            <h5 class="card-title">
+                                <span th:text="${article.getNomArticle()}"></span>
+                                <span class="badge badge-primary" th:text="${article.getCategorie().getLibelle()}"></span>
+                            </h5>
+                            <ul class="card-text">
+                                <li th:text="#{eni-encheres.accueil.prix} + ' ' + ${article.getMiseAPrix()} + ' ' + #{eni-encheres.accueil.points}"></li>
+                                <li th:text="#{eni-encheres.accueil.fin-enchere} + ' ' + ${(article.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+article.getDateFinEncheres().getDayOfMonth() : article.getDateFinEncheres().getDayOfMonth())
+                                            + '-' + (article.getDateFinEncheres().getMonthValue() <= 9 ? '0'+article.getDateFinEncheres().getMonthValue() : article.getDateFinEncheres().getMonthValue())
+                                            + '-' + article.getDateFinEncheres().getYear()}">
+                                </li>
+                                <li>
+                                    <span th:text="#{eni-encheres.accueil.vendeur} + ' '"></span>
+                                    <a th:href="'/profile?user=' + ${article.getUtilisateur().getPseudo()}" th:text="${article.getUtilisateur().getPseudo()}"></a>
+                                </li>
+                            </ul>
+                            <a th:href="'/details-vente?id=' + ${article.getNoArticle()}" th:class="${(today.isAfter(article.getDateFinEncheres())) ? 'btn btn-success' : 'btn btn-secondary'}" th:text="${(today.isAfter(article.getDateFinEncheres()))} ? #{eni-encheres.accueil.bouton-retrait} : #{eni-encheres.accueil.bouton-encherir}"></a>
+                        </div>
                     </div>
                 </div>
             </div>

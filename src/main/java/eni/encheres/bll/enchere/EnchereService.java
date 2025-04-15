@@ -6,5 +6,7 @@ import eni.encheres.exception.BusinessException;
 public interface EnchereService {
     void createEnchere(Enchere enchere, float minValue) throws BusinessException;
     Enchere getHighestPriceByNoArticle(Long noArticle);
-    void supprimerEncheresParEnchereur(long userId);
+    void supprimerEncheresEnCoursParEnchereur(long userId);
+    void supprimerToutesEncheresParEnchereur(long userId);
+    void supprimerToutesEncheresParVendeur(long noArticle);
 }
