@@ -16,6 +16,7 @@
         document.addEventListener('DOMContentLoaded', function () {
             const inputPhoto = document.getElementById('inputPhoto');
             const preview = document.getElementById('previewImage');
+            const initialPhoto = document.getElementById('initialPhoto');
 
             if (inputPhoto) {
                 inputPhoto.addEventListener('change', function (event) {
@@ -23,6 +24,10 @@
                     if (file) {
                         preview.src = URL.createObjectURL(file);
                         preview.classList.remove('d-none');
+                        // Cache l'image initiale si elle est visible
+                        if (initialPhoto) {
+                            initialPhoto.classList.add('d-none');
+                        }
                     } else {
                         preview.src = "#";
                         preview.classList.add('d-none');

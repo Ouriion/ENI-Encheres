@@ -102,7 +102,6 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     @Override
     public ArticleVendu getArticleVenduById(long id) {
         MapSqlParameterSource params = new MapSqlParameterSource();
-        System.out.println(id);
         params.addValue("id", id);
         return this.namedParameterJdbcTemplate.queryForObject(SELECT_BY_ID, params, new ArticleVenduRowMapper());
     }
