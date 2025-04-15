@@ -2,7 +2,6 @@ package eni.encheres.controller;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.retrait.RetraitService;
-import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
 import eni.encheres.bo.Retrait;
