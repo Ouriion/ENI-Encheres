@@ -24,8 +24,8 @@ public class RetraitServiceImpl implements RetraitService {
     }
 
     @Override
-    public void supprimerRetraitsParVendeur(long userId) {
-        retraitDAO.deleteByVendeur(userId);
+    public void supprimerRetraitsEnCoursParVendeur(long userId) {
+        retraitDAO.deleteOngoingByVendeur(userId);
     }
 
     @Override
@@ -44,6 +44,16 @@ public class RetraitServiceImpl implements RetraitService {
     }
 
     @Override
+    public void updateRetrait(Retrait retrait, long idArticle) {
+        retraitDAO.updateRetrait(retrait, idArticle);
+    }
+
+    @Override
+    public void supprimerTousRetraitsParVendeur(long userId) {
+        retraitDAO.deleteAllByVendeur(userId);
+    }
+
+    @Override
     public boolean validerRetrait(Retrait retrait, long noArticle) throws BusinessException {
         BusinessException be = new BusinessException();
 
@@ -59,10 +69,6 @@ public class RetraitServiceImpl implements RetraitService {
         }
         return isValid;
     }
-
-    /**
-     * Validation d'un retrait
-     */
 
     private boolean validerVille(String ville, BusinessException be) {
         if (ville == null || ville.isBlank()) {
@@ -95,11 +101,6 @@ public class RetraitServiceImpl implements RetraitService {
             return false;
         }
         return true;
-    }
-
-    @Override
-    public void updateRetrait(Retrait retrait, long idArticle) {
-        retraitDAO.updateRetrait(retrait, idArticle);
     }
 
     private boolean validerRetrait(Retrait retrait, BusinessException be) {

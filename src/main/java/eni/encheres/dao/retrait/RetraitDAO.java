@@ -9,7 +9,8 @@ public interface RetraitDAO extends Dao<Retrait> {
     void create(Retrait retrait, long noArticleVendu);
     List<Retrait> findAll();
     Retrait read(long noArticle);
-    void deleteByVendeur(long userId);
+    void deleteOngoingByVendeur(long userId);
     void deleteByNumArticle(long idArticleVendu);
     void updateRetrait(Retrait retrait, long idArticle);
+    void deleteAllByVendeur(long userId);
 }

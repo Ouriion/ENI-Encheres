@@ -1,10 +1,8 @@
 package eni.encheres.bll.utilisateur.impl;
 
-import ch.qos.logback.core.boolex.Matcher;
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.utilisateur.UtilisateurDAO;
-import eni.encheres.dao.utilisateur.impl.UtilisateurDAOImpl;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
@@ -12,7 +10,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class UtilisateurServiceImpl implements UtilisateurService {
