@@ -4,11 +4,14 @@ import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.enchere.EnchereService;
 import eni.encheres.bll.retrait.RetraitService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
+import eni.encheres.bo.ArticleVendu;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
 
 @Controller
 public class AdministrationController {
@@ -36,7 +39,20 @@ public class AdministrationController {
             Model model,
             @RequestParam(value = "user") long userId
     ) {
+        // Supprimer les enchères faites par l'utilisateur
+        enchereService.supprimerToutesEncheresParEnchereur(userId);
+
+        // Supprimer toutes les enchères associées aux articles vendus par l'utilisateur
+        enchereService.supprimerToutesEncheresParVendeur(userId);
+
+        // Supprimer les retraits associés aux articles de l'utilisateur
+        retraitService.supprimerTousRetraitsParVendeur(userId);
+
+        // Suppression des articles de l'utilisateur
+        articleVenduService.supprimerTousArticlesParVendeur(userId);
+
         utilisateurService.deleteUser(userId);
+
         model.addAttribute("utilisateurs", utilisateurService.getAllUsers());
         return "/administration/administration";
     }
@@ -47,9 +63,9 @@ public class AdministrationController {
             @RequestParam(value = "user") long userId
     ) {
         utilisateurService.desactivateUser(userId);
-        retraitService.supprimerRetraitsParVendeur(userId);
-        enchereService.supprimerEncheresParEnchereur(userId);
-        articleVenduService.supprimerArticlesParVendeur(userId);
+        retraitService.supprimerRetraitsEnCoursParVendeur(userId);
+        enchereService.supprimerEncheresEnCoursParEnchereur(userId);
+        articleVenduService.supprimerArticlesEnCoursParVendeur(userId);
         model.addAttribute("utilisateurs", utilisateurService.getAllUsers());
         return "/administration/administration";
     }

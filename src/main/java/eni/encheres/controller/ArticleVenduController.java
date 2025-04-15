@@ -111,7 +111,7 @@ public class ArticleVenduController {
                             filteredArticles.addAll(todayArticles);
                         }
                         if (Arrays.stream(status).toList().contains("encheresEnCours")) {
-                            filteredArticles.addAll(articleVenduService.consulterArticlesParEnchereur(utilisateurConnecte.getNoUtilisateur()));
+                            filteredArticles.addAll(articleVenduService.consulterArticlesEnCoursParEnchereur(utilisateurConnecte.getNoUtilisateur()));
                         }
                         if (Arrays.stream(status).toList().contains("encheresRemportees")) {
                             filteredArticles.addAll(articleVenduService.consulterArticlesParEnchereurRemportee(utilisateurConnecte.getNoUtilisateur()));
