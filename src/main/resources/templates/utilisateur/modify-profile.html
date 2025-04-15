@@ -3,7 +3,7 @@
       data-th-replace="~{layouts/layout :: layout(pageContent=~{:: .main-content}, pageTitle=~{:: title})}"
 >
 
-<title data-th-text="#{eni-encheres.modifyProfile.title}"></title>
+<title data-th-text="#{eni-encheres.modifier-profil.title}"></title>
 
 <main class="main-content">
   <form th:action="@{/modifyProfile}"
@@ -58,22 +58,22 @@
     </div>
     <div class="d-flex mb-3">
       <div class="col-md-6 px-2">
-        <label for="motDePasseActuel" class="flex-fill form-label" data-th-text="#{eni-encheres.modifyProfile.mot-de-passe-actuel}"></label>
+        <label for="motDePasseActuel" class="flex-fill form-label" data-th-text="#{eni-encheres.modifier-profil.mot-de-passe-actuel}"></label>
         <input id="motDePasseActuel" class="flex-fill form-control" type="password" name="motDePasseActuel">
       </div>
     </div>
     <div class="d-flex mb-3">
       <div class="col-md-6 px-2">
-        <label for="motDePasseNouveau" class="flex-fill form-label" data-th-text="#{eni-encheres.modifyProfile.mot-de-passe-nouveau}"></label>
+        <label for="motDePasseNouveau" class="flex-fill form-label" data-th-text="#{eni-encheres.modifier-profil.mot-de-passe-nouveau}"></label>
         <input id="motDePasseNouveau" class="flex-fill form-control" type="password" name="motDePasseNouveau" data-th-field="*{motDePasse}">
       </div>
       <div class="col-md-6 px-2">
-        <label for="confirmationMdp" class="flex-fill form-label" data-th-text="#{eni-encheres.modifyProfile.confirmation-mot-de-passe}"></label>
+        <label for="confirmationMdp" class="flex-fill form-label" data-th-text="#{eni-encheres.modifier-profil.confirmation-mot-de-passe}"></label>
         <input id="confirmationMdp" class="flex-fill form-control" type="password" name="confirmationMdp">
       </div>
     </div>
     <div class="d-flex justify-content-center py-2">
-      <button class="btn btn-primary m-2" type="submit" data-th-text="#{eni-encheres.modifyProfile.modifier}"></button>
+      <button class="btn btn-primary m-2" type="submit" data-th-text="#{eni-encheres.modifier-profil.modifier}"></button>
       <a class="btn btn-primary m-2" data-th-href="@{/}" data-th-text="#{eni-encheres.register.annuler}"></a>
     </div>
   </form>

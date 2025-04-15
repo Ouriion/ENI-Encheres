@@ -2,7 +2,6 @@ package eni.encheres.controller;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.retrait.RetraitService;
-import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
 import eni.encheres.bo.Retrait;
@@ -78,6 +77,7 @@ public class ArticleVenduController {
         model.addAttribute("typeArticleRadio", "achats");
         model.addAttribute("status", null);
         model.addAttribute("today", LocalDate.now());
+        model.addAttribute("uploadPath", "ImageUpload/");
 
         return "index";
     }
@@ -159,6 +159,7 @@ public class ArticleVenduController {
 
         model.addAttribute("articles", articles);
         model.addAttribute("today", LocalDate.now());
+        model.addAttribute("uploadPath", "ImageUpload/");
 
         return "index";
     }
@@ -205,7 +206,7 @@ public class ArticleVenduController {
                             bindingResult.addError(error);
                         });
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    throw new BusinessException("Erreur lors de l'enregistrement de l'image");
                 }
             }
         } else {
@@ -227,6 +228,9 @@ public class ArticleVenduController {
 
         try (InputStream inputStream = photo.getInputStream()){
             Path filePath = uploadPath.resolve(fileName);
+            if(Files.exists(filePath)) {
+                Files.delete(filePath);
+            }
             Files.copy(inputStream, filePath, StandardCopyOption.REPLACE_EXISTING);
         }
     }
@@ -270,7 +274,8 @@ public class ArticleVenduController {
     ) {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
         // A garder pour les tests
-        articleVendu.setDateFinEncheres(LocalDate.now().minusDays(1));
+//        articleVendu.setDateFinEncheres(LocalDate.now().minusDays(1));
+        articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
         Enchere enchere = enchereService.getHighestPriceByNoArticle(idArticleVendu);
         float minValue;
         if(enchere != null) {
@@ -313,6 +318,13 @@ public class ArticleVenduController {
     ) {
         articleVendu.setUtilisateur(utilisateurConnecte);
         articleVendu.setNoArticle(idArticleVendu);
+
+        try {
+            saveImage(articleVendu.getPhoto(), articleVendu.getNoArticle());
+        } catch (IOException e) {
+            throw new BusinessException("Erreur lors de la mise à jour de l'image");
+        }
+
         if (!bindingResult.hasErrors()) {
             try {
                 articleVenduService.modifierArticleVendu(articleVendu);
@@ -325,5 +337,4 @@ public class ArticleVenduController {
         }
         return "redirect:/details-vente";
     }
-
 }
