@@ -10,4 +10,5 @@ public interface RetraitService {
     Retrait consulterRetraitParNoArticle(long noArticle);
     List<Retrait> consulterRetraits();
     void supprimerRetraitsParVendeur(long userId);
+    void supprimerRetraitParNoArticle(long idArticleVendu);
 }

@@ -11,13 +11,11 @@ public class StringToCategorieConverter implements Converter<String, Categorie> 
     private CategorieService service;
 
     public StringToCategorieConverter(CategorieService service) {
-        System.out.println("StringToCoursConverter - setCoursService");
         this.service = service;
     }
 
     @Override
     public Categorie convert(String id) {
-        System.out.println("Convert - " + id);
         Integer theId = Integer.parseInt(id);
         return service.consulterCategorieParId(theId);
     }

@@ -1,10 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
     const closeButton = document.getElementById("close");
-    let dialog = document.getElementById("successModal");
-
-    if(dialog === null){
-        dialog = document.getElementById("questionModal");
-    }
+    const cancelButton = document.getElementById("cancel");
+    const successDialog = document.getElementById("successModal");
+    const questionDialog = document.getElementById("questionModal");
 
     function openCheck(dialog) {
         if (dialog.open) {
@@ -14,10 +12,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    openCheck(dialog);
+    if(successDialog !== null) openCheck(successDialog);
+    if(questionDialog !== null) openCheck(questionDialog);
 
     // Form cancel button closes the dialog box
-    closeButton.addEventListener("click", () => {
-        dialog.close();
+    if(closeButton !== null) closeButton.addEventListener("click", () => {
+        successDialog.close();
+    });
+
+    // Form cancel button closes the dialog box
+    if(cancelButton !== null) cancelButton.addEventListener("click", () => {
+        questionDialog.close();
     });
 })

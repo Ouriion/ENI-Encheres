@@ -117,7 +117,6 @@ public class UtilisateurController {
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
-        System.out.println("modify " + utilisateurConnecte.getNoUtilisateur());
         Utilisateur user = utilisateurService.getUserById(utilisateurConnecte.getNoUtilisateur());
         model.addAttribute("utilisateur", user);
         return "utilisateur/modify-profile";
@@ -131,7 +130,6 @@ public class UtilisateurController {
             @RequestParam("motDePasseActuel") String motDePasseActuel,
             BindingResult result
     ) {
-        System.out.println("modifié : " + utilisateur);
         if (result.hasErrors()) {
             return "utilisateur/login";
         }
@@ -144,7 +142,6 @@ public class UtilisateurController {
                 ObjectError objectError = new ObjectError("globalError", key);
                 result.addError(objectError);
             });
-            System.out.println("test");
             return "utilisateur/modify-profile";
         }
     }

@@ -24,6 +24,11 @@ public class RetraitServiceImpl implements RetraitService {
     }
 
     @Override
+    public void supprimerRetraitParNoArticle(long idArticleVendu) {
+        retraitDAO.deleteByNumArticle(idArticleVendu);
+    }
+
+    @Override
     public Retrait consulterRetraitParNoArticle(long noArticle) {
         return retraitDAO.read(noArticle);
     }
