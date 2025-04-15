@@ -45,7 +45,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         Utilisateur utilisateur = getUserByEmail(email);
         if (utilisateur != null) {
             utilisateurDAO.sendEmail(utilisateur.getEmail()) ;
-            System.out.println("email envoyé avec succès!");
+            System.out.println("lien de réinitialisation : http://localhost:8080/reset-password/"+ utilisateur.getNoUtilisateur()+" email envoyé avec succès!");
             }
     }
 
