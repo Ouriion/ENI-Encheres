@@ -177,7 +177,7 @@ public class ArticleVenduController {
             }
         }
 
-        model.addAttribute("pagination", new PaginationUtils(todayArticles.size() / 6, 1));
+        model.addAttribute("pagination", new PaginationUtils(articles.size() / 6, 1));
         model.addAttribute("articles", articles.subList(0, Math.min(articles.size(), 6)));
         model.addAttribute("today", LocalDate.now());
 
