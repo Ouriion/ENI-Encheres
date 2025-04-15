@@ -180,7 +180,6 @@
                     </div>
                 </div>
             </div>
-            <div class="alert alert-primary" th:text="${pagination.getCurrentPage() + ' / ' + pagination.getTotalPages()}"></div>
             <nav th:if="${pagination.getTotalPages() > 1}">
                 <ul class="pagination">
                     <li th:class="'page-item' + ${pagination.getCurrentPage() == 1 ? ' disabled' : ''}">
