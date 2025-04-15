@@ -18,5 +18,6 @@ public interface ArticleVenduService {
     void creerArticleVendu(ArticleVendu articleVendu) throws BusinessException;
     void updatePrixVente(ArticleVendu articleVendu);
     void supprimerArticlesParVendeur(long userId);
+    void supprimerArticleParNoArticle(long idArticleVendu);
     void modifierArticleVendu(ArticleVendu articleVendu) throws BusinessException;
 }

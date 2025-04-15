@@ -139,13 +139,13 @@
             ></a>
             <a
                     data-th-href="@{/modifier-vente(id=${articleVendu.noArticle})}"
-                    class="btn btn-primary m-2"
+                    class="btn btn-warning m-2"
                     data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}"
                     data-th-text="#{eni-encheres.details-vente.modifier-vente}">
             </a>
             <a
-                    data-th-href="@{/}"
-                    class="btn btn-primary m-2"
+                    data-th-href="'annuler-vente?id='+${articleVendu.noArticle}"
+                    class="btn btn-danger m-2"
                     data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}"
                     data-th-text="#{eni-encheres.details-vente.annuler-vente}">
             </a>
@@ -153,4 +153,5 @@
         <output></output>
     </div>
     <dialog th:replace="~{fragments/modal-success :: modal-success}"></dialog>
+    <dialog th:replace="~{fragments/modal-question :: modal-question}"></dialog>
 </main>

@@ -1,0 +1,10 @@
+<dialog th:fragment="modal-question" th:open="${question != null && question == true}" id="questionModal">
+  <form method="dialog">
+    <h3 th:text="#{eni-encheres.modal.confirmer-annuler-vente.btn.confirmer} + ' ?'"></h3>
+    <p th:if="${messageModal != null}" th:text="#{${messageModal}}"></p>
+    <button th:text="${msgBtnAnnuler != null} ? #{${msgBtnAnnuler}} : #{eni-encheres.modal.default.btn.annuler}" class="btn btn-primary" id="cancel" type="reset"></button>
+  </form>
+  <form method="POST" data-th-action="${action}">
+    <button th:text="${msgBtnConfirmer != null} ? #{${msgBtnConfirmer}} : #{eni-encheres.modal.default.btn.confirmer}" class="btn btn-outline-danger" id="confirm" type="submit"></button>
+  </form>
+</dialog>
