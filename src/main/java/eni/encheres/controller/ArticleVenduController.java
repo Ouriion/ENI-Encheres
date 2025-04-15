@@ -53,7 +53,8 @@ public class ArticleVenduController {
     public ArticleVenduController(
             ArticleVenduService articleVenduService,
             EnchereService enchereService,
-            CategorieService categorieService) {
+            CategorieService categorieService,
+            RetraitService retraitService) {
         this.articleVenduService = articleVenduService;
         this.enchereService = enchereService;
         this.categorieService = categorieService;
@@ -271,7 +272,7 @@ public class ArticleVenduController {
     ) {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
         // A garder pour les tests
-        articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
+        //articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
         Enchere enchere = enchereService.getHighestPriceByNoArticle(idArticleVendu);
         float minValue;
         if(enchere != null) {

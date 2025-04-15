@@ -61,9 +61,10 @@ public class RetraitDAOImpl implements RetraitDAO {
         MapSqlParameterSource namedParameters = new MapSqlParameterSource();
         namedParameters.addValue("no_article", idArticleVendu);
         jdbcTemplate.update(DELETE_BY_NUM_ARTICLE, namedParameters);
+    }
 
     @Override
-    public void updateRetrait(Retrait retrait, long idArticle) {
+    public void updateRetrait (Retrait retrait,long idArticle) {
         MapSqlParameterSource namedParameters = new MapSqlParameterSource();
         namedParameters.addValue("rue", retrait.getRue());
         namedParameters.addValue("code_postal", retrait.getCodePostal());
@@ -73,7 +74,7 @@ public class RetraitDAOImpl implements RetraitDAO {
     }
 
     @Override
-    public List<Retrait> findAll() {
+    public List<Retrait> findAll () {
         return jdbcTemplate.query(SELECT_ALL, new RetraitRowMapper());
     }
 
