@@ -8,12 +8,16 @@ import java.util.List;
 public interface UtilisateurService {
     Utilisateur getUserByPseudo(String pseudo);
     Utilisateur getUserById(long noUtilisateur);
+    Utilisateur getUserByEmail(String email);
+    List<Utilisateur> getAllUsers();
+
     void createUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException;
     void updateUserCredit(Utilisateur utilisateur, float nouveauCredit);
     void deleteUser(Long idUtilisateur);
     void desactivateUser(long userId);
     void reactivateUser(long userId);
-    List<Utilisateur> getAllUsers();
     void updateUser(Utilisateur utilisateur, long id, String confirmationMdp) throws BusinessException;
     void checkActualPassword(long noUtilisateur, String motDePasseActuel);
+    void sendEmail(String email) throws BusinessException;
+    void changePassword(Utilisateur utilisateur, String confirmationMdp, Utilisateur userForm) throws BusinessException;
 }

@@ -272,7 +272,7 @@ public class ArticleVenduController {
     ) {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
         // A garder pour les tests
-        //articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
+        articleVendu.setDateFinEncheres(LocalDate.now().minusDays(1));
         Enchere enchere = enchereService.getHighestPriceByNoArticle(idArticleVendu);
         float minValue;
         if(enchere != null) {
