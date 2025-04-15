@@ -60,6 +60,10 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         articleVenduDAO.deleteArticlesVenduByVendeur(userId);
     }
 
+    @Override
+    public void supprimerArticleParNoArticle(long idArticleVendu) {
+        articleVenduDAO.deleteArticlesVenduByNum(idArticleVendu);
+    }
 
     public List<ArticleVendu> consulterArticlesParVendeurNonDebutees(long vendeurId) {
         return articleVenduDAO.getArticleVenduByVendeurNonDebutees(vendeurId);

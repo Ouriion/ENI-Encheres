@@ -11,7 +11,6 @@ public class StringToCategorieConverter implements Converter<String, Categorie> 
     private CategorieService service;
 
     public StringToCategorieConverter(CategorieService service) {
-        System.out.println("StringToCoursConverter - setCoursService");
         this.service = service;
     }
 
