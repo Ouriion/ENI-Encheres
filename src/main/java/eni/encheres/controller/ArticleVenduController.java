@@ -35,10 +35,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashSet;
-import java.util.List;
+import java.util.*;
 
 @Controller
 @SessionAttributes({ "categoriesSession", "articlesSession" })
@@ -74,12 +71,10 @@ public class ArticleVenduController {
             Model model,
             @RequestParam(value = "page", required = false, defaultValue = "1") String page
     ) {
-        LocalDate today = LocalDate.now();
-
-
+        LocalDate TODAY = LocalDate.now();
 
         List<ArticleVendu> allArticles = articleVenduService.consulterArticles();
-        List<ArticleVendu> todayArticles = allArticles.stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(today) || articleVendu.getDateFinEncheres().isEqual(today)).toList();
+        List<ArticleVendu> todayArticles = allArticles.stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(TODAY) || articleVendu.getDateFinEncheres().isEqual(TODAY)).toList();
 
         int pagination = todayArticles.size() / 6;
         int pageNum = Integer.parseInt(page);
@@ -96,7 +91,7 @@ public class ArticleVenduController {
         model.addAttribute("recherche", null);
         model.addAttribute("typeArticleRadio", "achats");
         model.addAttribute("status", null);
-        model.addAttribute("today", LocalDate.now());
+        model.addAttribute("today", TODAY);
 
         return "index";
     }
@@ -111,9 +106,9 @@ public class ArticleVenduController {
             @RequestParam(value = "status", required = false) String[] status,
             @RequestParam(value = "page", required = false, defaultValue = "1") String page
     ) {
-        LocalDate today = LocalDate.now();
+        LocalDate TODAY = LocalDate.now();
         List<ArticleVendu> allArticles = articleVenduService.consulterArticles();
-        List<ArticleVendu> todayArticles = allArticles.stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(today) || articleVendu.getDateFinEncheres().isEqual(today)).toList();
+        List<ArticleVendu> todayArticles = allArticles.stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(TODAY) || articleVendu.getDateFinEncheres().isEqual(TODAY)).toList();
         List<ArticleVendu> articles;
 
         model.addAttribute("typeArticleRadio", typeArticleRadio);
@@ -179,7 +174,7 @@ public class ArticleVenduController {
 
         model.addAttribute("pagination", new PaginationUtils(articles.size() / 6, 1));
         model.addAttribute("articles", articles.subList(0, Math.min(articles.size(), 6)));
-        model.addAttribute("today", LocalDate.now());
+        model.addAttribute("today", TODAY);
 
         return "index";
     }
