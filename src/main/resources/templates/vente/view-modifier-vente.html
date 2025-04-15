@@ -1,30 +1,14 @@
 <!DOCTYPE html>
-<html lang="fr"
-      data-th-replace="~{layouts/layout :: layout(pageContent=~{:: .main-content}, pageTitle=~{:: title})}"
->
-
+<html xmlns:th="http://www.thymeleaf.org" lang="fr"
+      th:replace="~{layouts/layout :: layout(pageContent=~{:: .main}, pageTitle=~{:: title})}">
 <title data-th-text="#{eni-encheres.modifier-vente.title}"></title>
-
-<main class="main-content">
-    <form
-            data-th-fragment="venteForm(articleVendu, type)"
-            data-th-object="${articleVendu}"
-            data-th-action="@{/modifier-vente(id=${articleVendu.noArticle})}"
-            method="POST"
-            class="d-flex flex-column w-50 justify-content-center m-auto mb-3"
-    >
-        <!-- Inputs et labels -->
+<main class="main">
+    <div data-th-if="${utilisateurConnecte.getPseudo() != null && utilisateurConnecte.isActif() == false}"
+         data-th-text="#{eni-encheres.creer-vente.utilisateur-inactif}"
+         class="alert alert-secondary"></div>
+    <form method="POST"
+          data-th-object="${articleVendu}"
+          data-th-action="@{/modifier-vente(id=${articleVendu.noArticle})}">
         <div data-th-replace="~{fragments/fragment-vente-form :: venteForm(${articleVendu}, 'modify')}"></div>
-
-        <!-- Boutons -->
-        <div class="d-flex justify-content-center gap-2 mt-4">
-            <button type="submit" class="btn btn-primary"
-                    data-th-text="#{eni-encheres.modifier-vente.enregistrer}"
-                    data-th-disabled="${utilisateurConnecte.isActif() == false}"></button>
-            <button type="button" class="btn btn-secondary"
-                    data-th-onclick="|location.href='@{/}'|"
-                    data-th-text="#{eni-encheres.modifier-vente.annuler}"
-            ></button>
-        </div>
     </form>
 </main>
