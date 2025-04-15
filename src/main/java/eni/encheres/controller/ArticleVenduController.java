@@ -1,6 +1,7 @@
 package eni.encheres.controller;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
+import eni.encheres.bll.retrait.RetraitService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
@@ -44,6 +45,7 @@ public class ArticleVenduController {
     private final ArticleVenduService articleVenduService;
     private final EnchereService enchereService;
     private final CategorieService categorieService;
+    private final RetraitService retraitService;
 
     @Value("${file.uploadDir}")
     private String uploadDir;
@@ -51,10 +53,12 @@ public class ArticleVenduController {
     public ArticleVenduController(
             ArticleVenduService articleVenduService,
             EnchereService enchereService,
-            CategorieService categorieService) {
+            CategorieService categorieService,
+            RetraitService retraitService) {
         this.articleVenduService = articleVenduService;
         this.enchereService = enchereService;
         this.categorieService = categorieService;
+        this.retraitService = retraitService;
     }
 
     @ModelAttribute("categoriesSession")
@@ -229,6 +233,36 @@ public class ArticleVenduController {
         }
     }
 
+    @GetMapping("/annuler-vente")
+    public String confirmAnnulerVente(
+            RedirectAttributes redirectAttributes,
+            @RequestParam("id") Long idArticleVendu
+    ) {
+        redirectAttributes.addFlashAttribute("question", true);
+        redirectAttributes.addFlashAttribute("action", "/annuler-vente?id=" + idArticleVendu);
+        redirectAttributes.addFlashAttribute("messageModal", "eni-encheres.modal.confirmer-annuler-vente");
+        redirectAttributes.addFlashAttribute("msgBtnAnnuler", "eni-encheres.modal.confirmer-annuler-vente.btn.annuler");
+        redirectAttributes.addFlashAttribute("msgBtnConfirmer", "eni-encheres.modal.confirmer-annuler-vente.btn.confirmer");
+        return "redirect:/details-vente?id=" + idArticleVendu;
+    }
+
+    @PostMapping("/annuler-vente")
+    public String annulerVente(
+            RedirectAttributes redirectAttributes,
+            @RequestParam("id") Long idArticleVendu
+    ) {
+        ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
+
+        if(articleVendu != null && articleVendu.getDateDebutEncheres().isBefore(LocalDate.now())) {
+            retraitService.supprimerRetraitParNoArticle(idArticleVendu);
+            articleVenduService.supprimerArticleParNoArticle(idArticleVendu);
+            redirectAttributes.addFlashAttribute("success", true);
+            redirectAttributes.addFlashAttribute("messageModal", "eni-encheres.modal.vente-annulee");
+        }
+
+        return "redirect:/";
+    }
+
     @GetMapping("/details-vente")
     public String displayDetailVente(
             @RequestParam("id") Long idArticleVendu,
@@ -238,7 +272,7 @@ public class ArticleVenduController {
     ) {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
         // A garder pour les tests
-        articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
+        articleVendu.setDateFinEncheres(LocalDate.now().minusDays(1));
         Enchere enchere = enchereService.getHighestPriceByNoArticle(idArticleVendu);
         float minValue;
         if(enchere != null) {
