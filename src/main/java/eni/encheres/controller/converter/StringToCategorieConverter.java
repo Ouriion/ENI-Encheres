@@ -17,7 +17,6 @@ public class StringToCategorieConverter implements Converter<String, Categorie> 
 
     @Override
     public Categorie convert(String id) {
-        System.out.println("Convert - " + id);
         Integer theId = Integer.parseInt(id);
         return service.consulterCategorieParId(theId);
     }
