@@ -63,7 +63,6 @@ CREATE TABLE ARTICLES_VENDUS (
     prix_vente                    INTEGER,
     no_utilisateur                INTEGER NOT NULL,
     no_categorie                  INTEGER NOT NULL
-
 );
 
 ALTER TABLE ARTICLES_VENDUS
@@ -112,10 +111,7 @@ VALUES
     ('Télévision 4K', 'Télévision LED 55 pouces, résolution 4K.', '2023-10-01', '2025-04-25', 500, NULL, 1, 1),
     ('T-shirt en coton', 'T-shirt 100% coton, taille M.', '2023-10-05', '2025-05-02', 20, NULL, 1, 3),
     ('Canapé en cuir', 'Canapé 3 places en cuir véritable.', '2023-10-03', '2025-04-19', 800, NULL, 2, 2),
-    ('Jeu de société', 'Jeu de société pour toute la famille.', '2023-10-07', '2025-04-09', 30, NULL, 2, 4);
-
-INSERT INTO ARTICLES_VENDUS (nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, no_utilisateur, no_categorie)
-VALUES
+    ('Jeu de société', 'Jeu de société pour toute la famille.', '2023-10-07', '2025-04-09', 30, NULL, 2, 4),
     ('Vélo de montagne', 'Vélo tout terrain en excellent état.', '2023-09-01', '2025-09-10', 300, NULL, 1, 4),
     ('Montre connectée', 'Montre avec suivi dactivité et notifications.', '2023-09-05', '2025-04-30', 150, NULL, 1, 1),
     ('Chaise de bureau', 'Chaise ergonomique pour le télétravail.', '2023-09-10', '2025-04-12', 80, NULL, 2, 2),

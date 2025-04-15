@@ -6,6 +6,9 @@ import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
 import eni.encheres.bo.Retrait;
 import eni.encheres.bo.Utilisateur;
+import eni.encheres.bo.helper.RechercheHelper;
+import eni.encheres.bo.utils.NameUtils;
+import eni.encheres.bo.helper.PaginationHelper;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import eni.encheres.bll.categorie.CategorieService;
@@ -33,19 +36,17 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashSet;
-import java.util.List;
+import java.util.*;
 
 @Controller
-@SessionAttributes({ "categoriesSession" })
+@SessionAttributes({ "categoriesSession", "articlesSession" })
 public class ArticleVenduController {
 
     private final ArticleVenduService articleVenduService;
     private final EnchereService enchereService;
     private final CategorieService categorieService;
     private final RetraitService retraitService;
+    private RechercheHelper rechercheHelper = new RechercheHelper();
 
     @Value("${file.uploadDir}")
     private String uploadDir;
@@ -68,15 +69,45 @@ public class ArticleVenduController {
     }
 
     @GetMapping()
-    public String getListArticleVendu(Model model) {
-        LocalDate today = LocalDate.now();
-        List<ArticleVendu> allArticles = articleVenduService.consulterArticles();
-        List<ArticleVendu> todayArticles = allArticles.stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(today) || articleVendu.getDateFinEncheres().isEqual(today)).toList();
-        model.addAttribute("articles", todayArticles);
-        model.addAttribute("categorieSearch", null);
-        model.addAttribute("recherche", null);
-        model.addAttribute("typeArticleRadio", "achats");
-        model.addAttribute("status", null);
+    public String getListArticleVendu(
+            Model model,
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            @RequestParam(value = "page", required = false, defaultValue = "-1") String page
+    ) {
+        int pageNum = Integer.parseInt(page);
+        if(pageNum == -1) {
+            rechercheHelper = new RechercheHelper();
+            articleVenduService.initializeArticlesVenduList();
+            pageNum = 1;
+        }
+        List<ArticleVendu> todayArticles = articleVenduService.getArticlesVendu();
+        int pagination = todayArticles.size() / 6;
+        if(todayArticles.size() % 6 != 0) {
+            pagination++;
+        }
+
+        if(pageNum > pagination || pageNum < 1) {
+            return "redirect:/";
+        }
+
+        List<ArticleVendu> articles = todayArticles.subList((pageNum - 1) * 6, Math.min(todayArticles.size(), pageNum * 6));
+
+        model.addAttribute("pagination", new PaginationHelper(pagination, pageNum));
+
+        model.addAttribute("articles", articles);
+
+        model.addAttribute("categorieSearch", rechercheHelper.getCategorieSearchNo());
+        model.addAttribute("recherche", rechercheHelper.getRecherche());
+
+        String type = "achats";
+        String status = null;
+        if(utilisateurConnecte != null && utilisateurConnecte.getPseudo() != null) {
+            type = rechercheHelper.getRechercheAvanceeType();
+            status = rechercheHelper.getRechercheAvanceeStatus();
+        }
+        model.addAttribute("typeArticleRadio", type);
+        model.addAttribute("status", status);
+
         model.addAttribute("today", LocalDate.now());
         model.addAttribute("uploadPath", "ImageUpload/");
 
@@ -92,29 +123,28 @@ public class ArticleVenduController {
             @RequestParam(value = "typeArticleRadio", required = false) String typeArticleRadio,
             @RequestParam(value = "status", required = false) String[] status
     ) {
-        LocalDate today = LocalDate.now();
-        List<ArticleVendu> allArticles = articleVenduService.consulterArticles();
-        List<ArticleVendu> todayArticles = allArticles.stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(today) || articleVendu.getDateFinEncheres().isEqual(today)).toList();
-        List<ArticleVendu> articles;
+        articleVenduService.initializeArticlesVenduList();
+        List<ArticleVendu> todayArticles = articleVenduService.getArticlesVendu();
 
         model.addAttribute("typeArticleRadio", typeArticleRadio);
         model.addAttribute("status", StringUtils.join(status, " "));
 
+        List<ArticleVendu> articles = new ArrayList<>();
         if(utilisateurConnecte != null && utilisateurConnecte.getPseudo() != null) {
-            List<ArticleVendu> filteredArticles = new ArrayList<>();
+            rechercheHelper.setRechercheAvancee(typeArticleRadio, status);
             switch (typeArticleRadio) {
                 case "achats":
                     if (status != null) {
                         //encheresOuvertes, encheresEnCours, encheresRemportees
                         if (Arrays.stream(status).toList().contains("encheresOuvertes")) {
                             //RAS, statut de base de la liste
-                            filteredArticles.addAll(todayArticles);
+                            articles.addAll(todayArticles);
                         }
                         if (Arrays.stream(status).toList().contains("encheresEnCours")) {
-                            filteredArticles.addAll(articleVenduService.consulterArticlesEnCoursParEnchereur(utilisateurConnecte.getNoUtilisateur()));
+                            articles.addAll(articleVenduService.consulterArticlesEnCoursParEnchereur(utilisateurConnecte.getNoUtilisateur()));
                         }
                         if (Arrays.stream(status).toList().contains("encheresRemportees")) {
-                            filteredArticles.addAll(articleVenduService.consulterArticlesParEnchereurRemportee(utilisateurConnecte.getNoUtilisateur()));
+                            articles.addAll(articleVenduService.consulterArticlesParEnchereurRemportee(utilisateurConnecte.getNoUtilisateur()));
                         }
                     }
                     break;
@@ -122,25 +152,26 @@ public class ArticleVenduController {
                     if (status != null) {
                         //mesVentesEnCours, mesVentesNonDebutees, mesVentesTerminees
                         if (Arrays.stream(status).toList().contains("mesVentesEnCours")) {
-                            filteredArticles.addAll(articleVenduService.consulterArticlesParVendeurEnCours(utilisateurConnecte.getNoUtilisateur()));
+                            articles.addAll(articleVenduService.consulterArticlesParVendeurEnCours(utilisateurConnecte.getNoUtilisateur()));
                         }
                         if (Arrays.stream(status).toList().contains("mesVentesNonDebutees")) {
-                            filteredArticles.addAll(articleVenduService.consulterArticlesParVendeurNonDebutees(utilisateurConnecte.getNoUtilisateur()));
+                            articles.addAll(articleVenduService.consulterArticlesParVendeurNonDebutees(utilisateurConnecte.getNoUtilisateur()));
                         }
                         if (Arrays.stream(status).toList().contains("mesVentesTerminees")) {
-                            filteredArticles.addAll(articleVenduService.consulterArticlesParVendeurTerminee(utilisateurConnecte.getNoUtilisateur()));
+                            articles.addAll(articleVenduService.consulterArticlesParVendeurTerminee(utilisateurConnecte.getNoUtilisateur()));
                         }
                     }
                     break;
                 default:
-                    filteredArticles = todayArticles;
+                    articles = todayArticles;
                     break;
             }
-            articles = new ArrayList<>(new LinkedHashSet<>(filteredArticles));
+            articles = new ArrayList<>(new LinkedHashSet<>(articles));
         } else {
             articles = todayArticles;
         }
 
+        rechercheHelper.setRecherche(recherche);
         model.addAttribute("recherche", recherche);
         if(recherche != null && !recherche.isEmpty()) {
             String rechercheTraite = NameUtils.stripDiacritics(recherche).toLowerCase().trim();
@@ -150,6 +181,7 @@ public class ArticleVenduController {
             }).toList();
         }
 
+        rechercheHelper.setCategorieSearchNo(categorieSearchNo);
         model.addAttribute("categorieSearch", categorieSearchNo);
         if(categorieSearchNo != null) {
             int numeroCategorie = Integer.parseInt(categorieSearchNo);
@@ -158,7 +190,14 @@ public class ArticleVenduController {
             }
         }
 
-        model.addAttribute("articles", articles);
+        int pagination = articles.size() / 6;
+        if(articles.size() % 6 != 0) {
+            pagination++;
+        }
+        model.addAttribute("pagination", new PaginationHelper(pagination, 1));
+
+        articleVenduService.setArticlesVenduList(articles);
+        model.addAttribute("articles", articles.subList(0, Math.min(articles.size(), 6)));
         model.addAttribute("today", LocalDate.now());
         model.addAttribute("uploadPath", "ImageUpload/");
 

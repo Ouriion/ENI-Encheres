@@ -1,9 +1,9 @@
-package eni.encheres.bo;
+package eni.encheres.bo.utils;
 
 import java.text.Normalizer;
 import java.util.regex.Pattern;
 
-public class NameUtils {
+public final class NameUtils {
     public static final Pattern DIACRITICS_AND_FRIENDS
             = Pattern.compile("[\\p{InCombiningDiacriticalMarks}\\p{IsLm}\\p{IsSk}\\u0591-\\u05C7]+");
 

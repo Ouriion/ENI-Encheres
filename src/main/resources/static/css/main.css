@@ -157,6 +157,10 @@ a:has(*) {
     text-decoration-line: none;
 }
 
+a {
+    color: var(--prussian-blue) !important;
+}
+
 textarea {
     resize: vertical;
 }

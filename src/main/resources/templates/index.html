@@ -187,6 +187,20 @@
                     </div>
                 </div>
             </div>
+            <nav th:if="${pagination.getTotalPages() > 1}" aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    <li th:class="'page-item' + ${pagination.getCurrentPage() == 1 ? ' disabled' : ''}">
+                        <a class="page-link" th:href="'?page=' + ${pagination.addPage(-1)}" tabindex="-1" th:text="#{eni-encheres.accueil.pagination.precedent}"></a>
+                    </li>
+                    <li th:each="i : ${#numbers.sequence(1, pagination.getTotalPages())}"
+                        th:class="'page-item' + ${i == pagination.getCurrentPage() ? ' active' : ''}">
+                        <a class="page-link" th:href="'?page=' + ${i}" th:text="${i}"></a>
+                    </li>
+                    <li  th:class="'page-item' + ${pagination.getCurrentPage() == pagination.getTotalPages() ? ' disabled' : ''}">
+                        <a class="page-link" th:href="'?page=' + ${pagination.addPage(1)}" th:text="#{eni-encheres.accueil.pagination.suivant}"></a>
+                    </li>
+                </ul>
+            </nav>
         </div>
         <output></output>
     </div>
