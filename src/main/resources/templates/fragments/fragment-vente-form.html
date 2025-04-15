@@ -50,7 +50,7 @@
                 </div>
 
                 <!-- Upload de Photo -->
-                <div class="mb-3 w-75" th:hidden="${articleVendu.noArticle}">
+                <div class="mb-3 w-75">
                     <label for="inputPhoto" class="form-label"
                            data-th-text="#{eni-encheres.form-vente.photo}
                            + ' '
@@ -114,6 +114,7 @@
                             data-th-onclick="|location.href='@{/}'|"
                             data-th-text="#{eni-encheres.form-vente.bouton-annuler}"
                     ></button>
+                    <button type="reset" class="btn btn-danger" data-th-text="#{eni-encheres.form-vente.annuler-la-vente}"></button>
                 </div>
             </div> <!-- end colonne attributs -->
         </div>

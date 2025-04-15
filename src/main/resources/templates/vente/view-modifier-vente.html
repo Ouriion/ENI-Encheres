@@ -11,4 +11,25 @@
           data-th-action="@{/modifier-vente(id=${articleVendu.noArticle})}">
         <div data-th-replace="~{fragments/fragment-vente-form :: venteForm(${articleVendu}, 'modify')}"></div>
     </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const inputPhoto = document.getElementById('inputPhoto');
+            const preview = document.getElementById('previewImage');
+
+            if (inputPhoto) {
+                inputPhoto.addEventListener('change', function (event) {
+                    const file = event.target.files[0];
+                    if (file) {
+                        preview.src = URL.createObjectURL(file);
+                        preview.classList.remove('d-none');
+                    } else {
+                        preview.src = "#";
+                        preview.classList.add('d-none');
+                    }
+                });
+            }
+        });
+    </script>
+
 </main>
