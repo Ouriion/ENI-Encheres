@@ -218,9 +218,7 @@ public class ArticleVenduController {
     }
 
     private void saveImage(MultipartFile photo, Long noArticle) throws IOException {
-        String fileExtension = photo.getOriginalFilename().substring(photo.getOriginalFilename().lastIndexOf("."));
-        String fileName = noArticle.toString() + fileExtension;
-
+        String fileName = noArticle.toString();
         Path uploadPath = Paths.get(uploadDir);
 
         if (!Files.exists(uploadPath)) {
@@ -287,6 +285,7 @@ public class ArticleVenduController {
         model.addAttribute("dateDuJour", LocalDate.now());
         model.addAttribute("enchere", new Enchere());
         model.addAttribute("errorMessage", "");
+        model.addAttribute("uploadPath", "ImageUpload/");
 
         return "vente/view-details-vente";
     }

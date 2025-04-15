@@ -27,7 +27,10 @@
     <div class="d-flex flex-column">
         <div class="d-flex justify-content-center details-vente row">
             <!-- PHOTO -->
-            <div class="col-md-4 border border-black me-4">(Photo)</div>
+            <div class="col-md-4">
+                    <img id="inputPhoto" th:src="|/${uploadPath}${articleVendu.noArticle}|" th:alt="#{eni-encheres.details-vente.photo}"
+                         class="img-fluid mt-2 rounded shadow-sm" style="max-height: 800px;">
+            </div>
 
             <div class="col-md-5">
                 <div class="mb-3 text-align-center">
