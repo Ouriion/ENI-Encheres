@@ -1,4 +1,4 @@
-package eni.encheres.bo;
+package eni.encheres.bo.utils;
 
 import java.text.Normalizer;
 import java.util.regex.Pattern;

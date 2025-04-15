@@ -63,7 +63,6 @@ CREATE TABLE ARTICLES_VENDUS (
     prix_vente                    INTEGER,
     no_utilisateur                INTEGER NOT NULL,
     no_categorie                  INTEGER NOT NULL
-
 );
 
 ALTER TABLE ARTICLES_VENDUS
@@ -112,14 +111,46 @@ VALUES
     ('Télévision 4K', 'Télévision LED 55 pouces, résolution 4K.', '2023-10-01', '2025-04-25', 500, NULL, 1, 1),
     ('T-shirt en coton', 'T-shirt 100% coton, taille M.', '2023-10-05', '2025-05-02', 20, NULL, 1, 3),
     ('Canapé en cuir', 'Canapé 3 places en cuir véritable.', '2023-10-03', '2025-04-19', 800, NULL, 2, 2),
-    ('Jeu de société', 'Jeu de société pour toute la famille.', '2023-10-07', '2025-04-09', 30, NULL, 2, 4);
-
-INSERT INTO ARTICLES_VENDUS (nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, no_utilisateur, no_categorie)
-VALUES
+    ('Jeu de société', 'Jeu de société pour toute la famille.', '2023-10-07', '2025-04-09', 30, NULL, 2, 4),
     ('Vélo de montagne', 'Vélo tout terrain en excellent état.', '2023-09-01', '2025-09-10', 300, NULL, 1, 4),
     ('Montre connectée', 'Montre avec suivi dactivité et notifications.', '2023-09-05', '2025-04-30', 150, NULL, 1, 1),
     ('Chaise de bureau', 'Chaise ergonomique pour le télétravail.', '2023-09-10', '2025-04-12', 80, NULL, 2, 2),
     ('Console de jeux', 'Console de jeux dernière génération.', '2023-09-12', '2025-05-02', 400, NULL, 2, 1);
+
+INSERT INTO ARTICLES_VENDUS (nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, no_utilisateur, no_categorie) VALUES
+                                                                                                                                                           ('Ordinateur Portable', 'Ordinateur portable dernière génération', '2025-04-20', '2025-04-30', 500, NULL, 1, 1), -- Informatique (Enchère à venir)
+                                                                                                                                                           ('Smartphone', 'Smartphone avec écran OLED', '2025-04-05', '2025-04-15', 400, NULL, 1, 1), -- Informatique (Enchère en cours)
+                                                                                                                                                           ('Table de Salle à Manger', 'Table en bois massif, 6 places', '2025-03-10', '2025-03-20', 600, NULL, 1, 2), -- Ameublement (Enchère terminée)
+                                                                                                                                                           ('Jean Slim', 'Jean slim fit, taille L', '2025-04-12', '2025-04-22', 40, NULL, 2, 3), -- Vêtement (Enchère en cours)
+                                                                                                                                                           ('Raquette de Tennis', 'Raquette de tennis en excellent état', '2025-04-01', '2025-04-11', 80, NULL, 2, 4), -- Sport&Loisirs (Enchère terminée)
+                                                                                                                                                           ('Imprimante 3D', 'Imprimante 3D pour les passionnés', '2025-03-28', '2025-04-07', 700, NULL, 1, 1), -- Informatique (Enchère terminée)
+                                                                                                                                                           ('Canapé Convertible', 'Canapé convertible, très confortable', '2025-03-05', '2025-03-15', 400, NULL, 1, 2), -- Ameublement (Enchère terminée)
+                                                                                                                                                           ('Sweat à Capuche', 'Sweat à capuche, taille S', '2025-04-14', '2025-04-24', 30, NULL, 2, 3), -- Vêtement (Enchère en cours)
+                                                                                                                                                           ('Tapis de Yoga', 'Tapis de yoga antidérapant', '2025-03-20', '2025-03-30', 25, NULL, 2, 4); -- Sport&Loisirs (Enchère terminée)
+
+
+INSERT INTO ARTICLES_VENDUS (nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, no_utilisateur, no_categorie) VALUES
+                                                                                                                                                           ('Ordinateur Portable', 'Ordinateur portable dernière génération', '2025-04-20', '2025-04-30', 500, NULL, 1, 1), -- Informatique (Enchère à venir)
+                                                                                                                                                           ('Smartphone', 'Smartphone avec écran OLED', '2025-04-05', '2025-04-15', 400, NULL, 1, 1), -- Informatique (Enchère en cours)
+                                                                                                                                                           ('Table de Salle à Manger', 'Table en bois massif, 6 places', '2025-03-10', '2025-03-20', 600, NULL, 1, 2), -- Ameublement (Enchère terminée)
+                                                                                                                                                           ('Jean Slim', 'Jean slim fit, taille L', '2025-04-12', '2025-04-22', 40, NULL, 2, 3), -- Vêtement (Enchère en cours)
+                                                                                                                                                           ('Raquette de Tennis', 'Raquette de tennis en excellent état', '2025-04-01', '2025-04-11', 80, NULL, 2, 4), -- Sport&Loisirs (Enchère terminée)
+                                                                                                                                                           ('Imprimante 3D', 'Imprimante 3D pour les passionnés', '2025-03-28', '2025-04-07', 700, NULL, 1, 1), -- Informatique (Enchère terminée)
+                                                                                                                                                           ('Canapé Convertible', 'Canapé convertible, très confortable', '2025-03-05', '2025-03-15', 400, NULL, 1, 2), -- Ameublement (Enchère terminée)
+                                                                                                                                                           ('Sweat à Capuche', 'Sweat à capuche, taille S', '2025-04-14', '2025-04-24', 30, NULL, 2, 3), -- Vêtement (Enchère en cours)
+                                                                                                                                                           ('Tapis de Yoga', 'Tapis de yoga antidérapant', '2025-03-20', '2025-03-30', 25, NULL, 2, 4); -- Sport&Loisirs (Enchère terminée)
+
+
+INSERT INTO ARTICLES_VENDUS (nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, no_utilisateur, no_categorie) VALUES
+                                                                                                                                                           ('Ordinateur Portable', 'Ordinateur portable dernière génération', '2025-04-20', '2025-04-30', 500, NULL, 1, 1), -- Informatique (Enchère à venir)
+                                                                                                                                                           ('Smartphone', 'Smartphone avec écran OLED', '2025-04-05', '2025-04-15', 400, NULL, 1, 1), -- Informatique (Enchère en cours)
+                                                                                                                                                           ('Table de Salle à Manger', 'Table en bois massif, 6 places', '2025-03-10', '2025-03-20', 600, NULL, 1, 2), -- Ameublement (Enchère terminée)
+                                                                                                                                                           ('Jean Slim', 'Jean slim fit, taille L', '2025-04-12', '2025-04-22', 40, NULL, 2, 3), -- Vêtement (Enchère en cours)
+                                                                                                                                                           ('Raquette de Tennis', 'Raquette de tennis en excellent état', '2025-04-01', '2025-04-11', 80, NULL, 2, 4), -- Sport&Loisirs (Enchère terminée)
+                                                                                                                                                           ('Imprimante 3D', 'Imprimante 3D pour les passionnés', '2025-03-28', '2025-04-07', 700, NULL, 1, 1), -- Informatique (Enchère terminée)
+                                                                                                                                                           ('Canapé Convertible', 'Canapé convertible, très confortable', '2025-03-05', '2025-03-15', 400, NULL, 1, 2), -- Ameublement (Enchère terminée)
+                                                                                                                                                           ('Sweat à Capuche', 'Sweat à capuche, taille S', '2025-04-14', '2025-04-24', 30, NULL, 2, 3), -- Vêtement (Enchère en cours)
+                                                                                                                                                           ('Tapis de Yoga', 'Tapis de yoga antidérapant', '2025-03-20', '2025-03-30', 25, NULL, 2, 4); -- Sport&Loisirs (Enchère terminée)
 
 IF (COL_LENGTH('UTILISATEURS', 'actif') IS NULL)
 ALTER TABLE UTILISATEURS

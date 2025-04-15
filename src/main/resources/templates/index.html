@@ -180,6 +180,25 @@
                     </div>
                 </div>
             </div>
+            <div class="alert alert-primary" th:text="${pagination.getCurrentPage() + ' / ' + pagination.getTotalPages()}"></div>
+            <nav aria-label="...">
+                <ul class="pagination">
+                    <li th:class="'page-item' + ${pagination.getCurrentPage() == 1 ? ' disabled' : ''}">
+                        <a class="page-link" th:href="'?page=' + ${pagination.addPage(-1)}" tabindex="-1">Previous</a>
+                    </li>
+                    <li th:each="i : ${#numbers.sequence(1, pagination.getTotalPages())}"
+                        th:class="'page-item' + ${i == pagination.getCurrentPage() ? ' active' : ''}">
+                        <a class="page-link" th:href="'?page=' + ${i}" th:text="${i}"></a>
+                    </li>
+<!--                    <li class="page-item active">-->
+<!--                        <a class="page-link" href="#">2 <span class="sr-only">(current)</span></a>-->
+<!--                    </li>-->
+<!--                    <li class="page-item"><a class="page-link" href="#">3</a></li>-->
+                    <li  th:class="'page-item' + ${pagination.getCurrentPage() == pagination.getTotalPages() ? ' disabled' : ''}">
+                        <a class="page-link" th:href="'?page=' + ${pagination.addPage(1)}">Next</a>
+                    </li>
+                </ul>
+            </nav>
         </div>
         <output></output>
     </div>
