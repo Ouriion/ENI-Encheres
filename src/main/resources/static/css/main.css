@@ -90,8 +90,36 @@ h1, h2, h3 {
     text-align: center;
 }
 
-header nav ul {
+header nav .div-nav-credit {
     background-color: var(--prussian-blue);
+    display: flex;
+    justify-content: space-between;
+
+    .div-container-credit {
+        margin : auto 0 auto 15px;
+
+        .credit-user {
+            display: flex;
+            justify-content: center;
+            color: var(--selective-yellow) !important;
+        }
+    }
+}
+
+header nav .navbar .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%23ffb703' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+header nav .navbar .offcanvas {
+    background-color: var(--prussian-blue);
+
+    .offcanvas-header h5 {
+        color: var(--selective-yellow);
+    }
+}
+
+
+header nav ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
