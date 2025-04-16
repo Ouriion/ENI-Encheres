@@ -57,29 +57,6 @@
     <div th:if="${user != null}" class="row justify-content-center">
         <hr />
         <h2 th:text="#{eni-encheres.profile-user.ventes} + ' ' + ${user != null ? user.getPseudo() : utilisateurConnecte.getPseudo()}"></h2>
-        <div class="col-md-6 col-sm-12 align-self-center"
-             th:each="article: ${articles}">
-            <div class="card" style="margin: 1rem">
-                <!--                <img class="card-img-top" src="..." alt="Card image cap">-->
-                <div class="card-body">
-                    <h5 class="card-title">
-                        <span th:text="${article.getNomArticle()}"></span>
-                        <span class="badge badge-primary" th:text="${article.getCategorie().getLibelle()}"></span>
-                    </h5>
-                    <ul class="card-text">
-                        <li th:text="#{eni-encheres.accueil.prix} + ' ' + ${article.getMiseAPrix()} + ' ' + #{eni-encheres.accueil.points}"></li>
-                        <li th:text="#{eni-encheres.accueil.fin-enchere} + ' ' + ${(article.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+article.getDateFinEncheres().getDayOfMonth() : article.getDateFinEncheres().getDayOfMonth())
-                                        + '-' + (article.getDateFinEncheres().getMonthValue() <= 9 ? '0'+article.getDateFinEncheres().getMonthValue() : article.getDateFinEncheres().getMonthValue())
-                                        + '-' + article.getDateFinEncheres().getYear()}">
-                        </li>
-                        <li>
-                            <span th:text="#{eni-encheres.accueil.vendeur} + ' '"></span>
-                            <a th:href="'/profile?user=' + ${article.getUtilisateur().getPseudo()}" th:text="${article.getUtilisateur().getPseudo()}"></a>
-                        </li>
-                    </ul>
-                    <a th:href="'/details-vente?id=' + ${article.getNoArticle()}" class="btn btn-secondary" th:text="#{eni-encheres.accueil.bouton-encherir}"></a>
-                </div>
-            </div>
-        </div>
+        <div data-th-replace="~{fragments/fragment-liste-article :: listeArticles(${articles})}"></div>
     </div>
 </main>
