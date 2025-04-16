@@ -16,7 +16,7 @@
         <!-- Aperçu photo -->
         <div class="col-md-4 text-center">
             <img id="previewImage" src="#" alt="Aperçu de l'image" class="img-fluid mt-2 d-none rounded shadow-sm" style="max-width: 500px; max-height: 400px; width: 100%" />
-            <img
+            <img data-th-if="${articleVendu.noArticle != 0}"
                  th:src="|/${uploadPath}${articleVendu.noArticle}|"
                  id="initialPhoto"
                  alt="Aperçu existant"
