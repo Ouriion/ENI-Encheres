@@ -3,10 +3,77 @@
       data-th-replace="~{layouts/layout :: layout(pageContent=~{:: .main-content}, pageTitle=~{:: title})}"
 >
 <head>
-  <meta charset="UTF-8"><title data-th-text="#{eni-encheres.profile.title}"></title>
+  <meta charset="UTF-8"><title data-th-text="#{eni-encheres.credit.title}"></title>
 </head>
 <main class="main-content">
-  <h1 th:if="${user == null}" data-th-text="#{eni-encheres.profile.h1}"></h1>
-  <h1 th:if="${user != null}" data-th-text="#{eni-encheres.profile-user.h1} +  ' ' + ${user.getPseudo()}"></h1>
-  <h6
+  <h5 th:if="${utilisateur == null}" data-th-text="#{eni-encheres.credit.h5}"></h5>
+  <h2 class="p-5" th:if="${utilisateur != null}" data-th-text="#{eni-encheres.credit-user.rechargement}"></h2>
+  <h5 class="d-flex justify-content-center mb-3" data-th-text="#{eni-encheres.credit-user.solde} + ' '+ ${utilisateur.getCredit()}+  ' ' +#{eni-encheres.credit-user.points} "></h5>
+  <h5 class="d-flex justify-content-center mb-3" data-th-text="#{eni-encheres.credit-user.description}"></h5>
+
+  <form id="paiement" th:action="@{/reload-credit}" method="post" th:object="${carteBancaire}" >
+
+    <div th:if="${confirmation}" style="background-color: #d4edda; color: #155724; padding: 10px; margin-bottom: 20px; border-radius: 8px; text-align: center;">
+      <p th:text="${confirmation}"></p>
+      <p th:text="#{eni-encheres.credit-user.nouveau-credit} + ${utilisateur.getCredit()}"></p>
+    </div>
+    <div class="d-flex mb-3">
+      <div class="col-md-12 px-2">
+        <div data-th-replace="~{fragments/errors/errors :: frag-errors}"></div>
+          <label for="pointsSouhaites" data-th-text="#{eni-encheres.credit-user.credit-points}"></label>
+          <input type="number" id="pointsSouhaites" step="1" min="0" />
+        <div class="d-flex justify-content-center mb-3"><h3 data-th-text="#{eni-encheres.credit.paiement}"></h3></div>
+
+        <label for="montant" data-th-text="#{eni-encheres.credit.montant}"></label>
+        <input type="text" id="montant" th:field="*{montant}" required />
+
+        <label for="nomTitulaire" data-th-text="#{eni-encheres.credit.titulaire}"></label>
+        <input type="text" id="nomTitulaire" th:field="*{nomTitulaire}" required />
+
+        <label for="numeroCarte" data-th-text="#{eni-encheres.credit.carte}"></label>
+        <input type="text" id="numeroCarte" th:field="*{numeroCarte}" pattern="\d{16}" required />
+
+        <label for="dateExpiration" data-th-text="#{eni-encheres.credit.expiration}"></label>
+        <input type="month" id="dateExpiration" th:field="*{dateExpiration}" required />
+
+        <label for="cryptogramme" data-th-text="#{eni-encheres.credit.cryptogramme}"></label>
+        <input type="text" id="cryptogramme" th:field="*{cryptogramme}" pattern="\d{3}" required />
+
+        <button type="submit" data-th-text="#{eni-encheres.credit.payer}"></button>
+      </div>
+    </div>
+  </form>
+
+  <script>
+    const montantInput = document.getElementById("montant");
+    const pointsInput = document.getElementById("pointsSouhaites");
+
+    let fromMontant = true;
+
+    // Si on tape dans le champ montant, mettre à jour les points
+    montantInput.addEventListener("input", () => {
+      if (fromMontant) {
+        const montant = parseFloat(montantInput.value);
+        if (!isNaN(montant)) {
+          fromMontant = false;
+          const points = Math.round((montant / 30) * 100);
+          pointsInput.value = points;
+          fromMontant = true;
+        }
+      }
+    });
+    // Si on tape dans le champ points, mettre à jour le montant
+    pointsInput.addEventListener("input", () => {
+      if (fromMontant) {
+        const points = parseInt(pointsInput.value);
+        if (!isNaN(points)) {
+          fromMontant = false;
+          const montant = ((points / 100) * 30).toFixed(2);
+          montantInput.value = montant;
+          fromMontant = true;
+        }
+      }
+    });
+  </script>
+
 </main>

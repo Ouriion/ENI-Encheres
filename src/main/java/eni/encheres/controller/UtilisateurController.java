@@ -2,6 +2,7 @@ package eni.encheres.controller;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
+import eni.encheres.bo.CarteBancaire;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.exception.BusinessException;
 import org.springframework.stereotype.Controller;
@@ -207,14 +208,39 @@ public class UtilisateurController {
 
     @GetMapping("/reload-credit")
     public String reloadCredit(
-            @RequestParam(value = "user") String pseudo,
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
-        Utilisateur user = utilisateurService.getUserByPseudo(pseudo);
-        model.addAttribute("user", user);
-
+        Utilisateur user = utilisateurService.getUserById(utilisateurConnecte.getNoUtilisateur());
+        model.addAttribute("utilisateur", user);
+        model.addAttribute("carteBancaire", new CarteBancaire());
         return "utilisateur/reload-credit";
     }
 
+    @PostMapping("/reload-credit")
+    public String processPaiement(
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            @ModelAttribute CarteBancaire carteBancaire,
+            @RequestParam("montant") float montant,
+            BindingResult result,
+            Model model
+    ) {
+        if (result.hasErrors()) {
+            return "utilisateur/login";
+        }
+        try {
+            Utilisateur user = utilisateurService.getUserById(utilisateurConnecte.getNoUtilisateur());
+            model.addAttribute("utilisateur", user);
+            model.addAttribute("carteBancaire", carteBancaire);
+            utilisateurService.updateUserCreditAfterPaiement(user, montant);
+            model.addAttribute("confirmation", "Paiement réalisé avec succès ! Montant débité : " + montant+ " €");
+            return "utilisateur/reload-credit";
+        } catch (BusinessException e) {
+            e.getKeys().forEach(key -> {
+                result.addError(new ObjectError("globalError", key));
+            });
+        }
+        return "redirect:/login";
+    }
 }
 

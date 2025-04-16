@@ -88,6 +88,12 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
+    public void updateUserCreditAfterPaiement(Utilisateur utilisateur, float montant) {
+        utilisateur.setCredit(utilisateur.getCredit()+montant);
+        utilisateurDAO.updateUserCredit(utilisateur);
+    }
+
+    @Override
     public void deleteUser(Long idUtilisateur) {
         utilisateurDAO.deleteUser(idUtilisateur);
     }
