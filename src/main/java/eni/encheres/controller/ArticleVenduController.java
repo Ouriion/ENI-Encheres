@@ -9,6 +9,7 @@ import eni.encheres.bo.Utilisateur;
 import eni.encheres.bo.helper.RechercheHelper;
 import eni.encheres.bo.utils.NameUtils;
 import eni.encheres.bo.helper.PaginationHelper;
+import eni.encheres.dto.EncherisseurDTO;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import eni.encheres.bll.categorie.CategorieService;
@@ -317,6 +318,10 @@ public class ArticleVenduController {
 //        articleVendu.setDateFinEncheres(LocalDate.now().minusDays(1));
         articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
         Enchere enchere = enchereService.getHighestPriceByNoArticle(idArticleVendu);
+
+        List<EncherisseurDTO> encherisseurDTOList = enchereService.consulterTousEncherisseursParIdArticle(idArticleVendu);
+        model.addAttribute("encherisseurs", encherisseurDTOList);
+
         float minValue;
         if(enchere != null) {
             minValue = enchere.getMontantEnchere();
@@ -346,10 +351,10 @@ public class ArticleVenduController {
         Path filePath = uploadPath.resolve(fileName);
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
         try {
-            articleVendu.setPhoto(createMultipartFile(filePath));
-            System.out.println("Nom de l'image : " + articleVendu.getPhoto().getName());
+            MultipartFile photo = createMultipartFile(filePath);
+            articleVendu.setPhoto(photo);
         } catch (IOException e) {
-            throw new BusinessException("Association de l'image a échouée");
+            articleVendu.setPhoto(null);
         }
         model.addAttribute("utilisateur", utilisateurConnecte);
         model.addAttribute("dateDuJour", LocalDate.now());
