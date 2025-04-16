@@ -204,5 +204,17 @@ public class UtilisateurController {
         }
         return "redirect:/login";
     }
-   }
+
+    @GetMapping("/reload-credit")
+    public String reloadCredit(
+            @RequestParam(value = "user") String pseudo,
+            Model model
+    ) {
+        Utilisateur user = utilisateurService.getUserByPseudo(pseudo);
+        model.addAttribute("user", user);
+
+        return "utilisateur/reload-credit";
+    }
+
+}
 

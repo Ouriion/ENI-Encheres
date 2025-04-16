@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{layouts/layout :: layout(pageContent=~{:: .main-content}, pageTitle=~{:: title})}"
+>
+<head>
+  <meta charset="UTF-8"><title data-th-text="#{eni-encheres.profile.title}"></title>
+</head>
+<main class="main-content">
+  <h1 th:if="${user == null}" data-th-text="#{eni-encheres.profile.h1}"></h1>
+  <h1 th:if="${user != null}" data-th-text="#{eni-encheres.profile-user.h1} +  ' ' + ${user.getPseudo()}"></h1>
+  <h6
+</main>
