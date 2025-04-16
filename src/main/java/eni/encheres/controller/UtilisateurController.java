@@ -107,7 +107,7 @@ public class UtilisateurController {
             @RequestParam(name = "user", required = false) String pseudo,
             Model model
     ) {
-        if(!(utilisateurConnecte.getPseudo().equals(pseudo))) {
+        if(utilisateurConnecte.getPseudo() == null || !(utilisateurConnecte.getPseudo().equals(pseudo))) {
             model.addAttribute("uploadPath", "ImageUpload/");
             Utilisateur user = utilisateurService.getUserByPseudo(pseudo);
             model.addAttribute("user", user);
@@ -116,6 +116,7 @@ public class UtilisateurController {
         } else {
             return "redirect:/my-profile";
         }
+
     }
 
     @GetMapping("/profile/modify")

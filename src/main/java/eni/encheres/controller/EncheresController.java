@@ -57,6 +57,7 @@ public class EncheresController {
         model.addAttribute("minValue", minValue);
         model.addAttribute("dateDuJour", LocalDate.now());
         model.addAttribute("enchere", new Enchere());
+        model.addAttribute("uploadPath", "ImageUpload/");
 
         try {
             enchereService.createEnchere(enchere, minValue);
