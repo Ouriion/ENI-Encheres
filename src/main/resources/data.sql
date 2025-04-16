@@ -102,7 +102,8 @@ ALTER TABLE ARTICLES_VENDUS
 INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur)
 
 VALUES ('admin', 'Mouse', 'Minnie', 'minnie.mouse@disney.com', '0123456789', '1 rue de Paris', '75001', 'Paris',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 1),
-       ('user', 'Mouse', 'Mickey', 'mickey.mouse@disney.com', '0123456789', '1 rue de Brest', '29200', 'Brest',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 0);
+       ('user', 'Mouse', 'Mickey', 'mickey.mouse@disney.com', '0123456789', '1 rue de Brest', '29200', 'Brest',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 0),
+       ('test', 'Donald', 'Duck', 'donald.duck@disney.com', '0123456789', '1 rue de test', '29200', 'Brest',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 0);
 
 INSERT INTO CATEGORIES (libelle) VALUES ('Informatique'), ('Ameublement'), ('Vêtement'), ('Sport&Loisirs');
 
@@ -136,7 +137,8 @@ INSERT INTO ENCHERES (no_utilisateur, no_article, date_enchere, montant_enchere)
 VALUES
     (2, 5, '2023-10-03 11:00:00', 600),
     (2, 6, '2023-10-08 14:00:00', 50),
-    (1, 4, '2023-10-09 15:00:00', 35);
+    (1, 4, '2023-10-09 15:00:00', 35),
+    (3, 6, '2025-04-10 15:00:00', 40);
 
 IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 5) IS NULL
 UPDATE ARTICLES_VENDUS SET prix_vente = 600 WHERE no_article = 5;

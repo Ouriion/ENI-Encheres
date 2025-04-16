@@ -1,0 +1,155 @@
+<div data-th-fragment="venteDetails(articleVendu)">
+
+    <h1 data-th-if="${articleVendu.getDateFinEncheres() >= dateDuJour}" class="mb-5 mt-5" data-th-text="#{eni-encheres.details-vente.h1-vente-non-finie}"></h1>
+    <h1 data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour &&
+                    derniereEnchere != null &&
+                    utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur()}"
+        class="mb-5 mt-5"
+        data-th-text="#{eni-encheres.details-vente.h1-vente-finie-remportee}">
+    </h1>
+    <h1 data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour &&
+                    derniereEnchere != null &&
+                    utilisateur.getNoUtilisateur() != derniereEnchere.getUtilisateur().getNoUtilisateur()}"
+        class="mb-5 mt-5"
+        data-th-text="${derniereEnchere.getUtilisateur().getPseudo()} + ' ' + #{eni-encheres.details-vente.h1-vente-finie-non-remportee}">
+    </h1>
+    <h1 data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && derniereEnchere == null}"
+        class="mb-5 mt-5"
+        data-th-text="#{eni-encheres.details-vente.h1-vente-finie-aucune-enchere}">
+    </h1>
+    <p class="alert alert-primary text-center mb-4"
+       data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour}"
+       data-th-text="#{eni-encheres.details-vente.alerte-vente-non-commencee} + ' ' + ${(articleVendu.getDateDebutEncheres().getDayOfMonth() <= 9 ? '0'+articleVendu.getDateDebutEncheres().getDayOfMonth() : articleVendu.getDateDebutEncheres().getDayOfMonth())
+                      + '-' + (articleVendu.getDateDebutEncheres().getMonthValue() <= 9 ? '0'+articleVendu.getDateDebutEncheres().getMonthValue() : articleVendu.getDateDebutEncheres().getMonthValue())
+                      + '-' + articleVendu.getDateDebutEncheres().getYear()}"></p>
+    <div class="d-flex flex-column">
+        <div class="d-flex justify-content-center details-vente row">
+            <!-- PHOTO -->
+            <div class="col-md-4 text-center m-auto">
+                <img id="inputPhoto" th:src="|/${uploadPath}${articleVendu.noArticle}|" th:alt="#{eni-encheres.details-vente.photo}"
+                     class="img-fluid rounded shadow-sm" style="max-height: 800px;">
+            </div>
+
+            <div class="col-md-5">
+                <div class="mb-3 text-align-center">
+                    <h3 data-th-text="${articleVendu.getNomArticle()}"></h3>
+                </div>
+
+                <table>
+                    <tr class="lh-lg">
+                        <th data-th-text="#{eni-encheres.details-vente.description}"></th>
+                        <td data-th-text="${articleVendu.getDescription()}"></td>
+                    </tr>
+                    <tr class="lh-lg">
+                        <th data-th-text="#{eni-encheres.details-vente.categorie}"></th>
+                        <td data-th-text="${articleVendu.getCategorie().getLibelle()}"></td>
+                    </tr>
+                    <!-- Cas : vente non finie ou vente non remportée (affiche prixVente + pseudo liée à l'enchère) -->
+                    <tr class="lh-lg" data-th-if="${
+                          derniereEnchere != null &&
+                          utilisateur.getNoUtilisateur() != derniereEnchere.getUtilisateur().getNoUtilisateur()
+                    }">
+                        <th data-th-text="#{eni-encheres.details-vente.meilleure-offre}"></th>
+                        <td data-th-text="${derniereEnchere.getMontantEnchere()} + ' ' + #{eni-encheres.details-vente.points} + ' par ' + ${derniereEnchere.getUtilisateur().getPseudo()}"></td>
+                    </tr>
+                    <!-- Cas : vente non finie ou vente non remportée (affiche prixVente + pseudo liée à l'enchère) -->
+                    <tr class="lh-lg" data-th-if="${derniereEnchere == null}">
+                        <th data-th-text="#{eni-encheres.details-vente.meilleure-offre}"></th>
+                        <td data-th-text="#{eni-encheres.details-vente.aucune-enchere}"></td>
+                    </tr>
+                    <!-- Cas : vente remportée (affiche que le prixVente) -->
+                    <tr class="lh-lg" data-th-if="${
+                            derniereEnchere != null &&
+                            utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur()}">
+                        <th data-th-text="#{eni-encheres.details-vente.meilleure-offre}"></th>
+                        <td data-th-text="${derniereEnchere.getMontantEnchere()} + ' ' + #{eni-encheres.details-vente.points} + ' ' + #{eni-encheres.details-vente.enchere-par-utilisateur}"></td>
+                    </tr>
+                    <tr class="lh-lg">
+                        <th data-th-text="#{eni-encheres.details-vente.mise-a-prix}"></th>
+                        <td data-th-text="${articleVendu.getMiseAPrix()} + ' ' + #{eni-encheres.details-vente.points}"></td>
+                    </tr>
+                    <tr class="lh-lg">
+                        <th data-th-text="#{eni-encheres.details-vente.date-fin}"></th>
+                        <td data-th-text="${(articleVendu.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+articleVendu.getDateFinEncheres().getDayOfMonth() : articleVendu.getDateFinEncheres().getDayOfMonth())
+                                                    + '-' + (articleVendu.getDateFinEncheres().getMonthValue() <= 9 ? '0'+articleVendu.getDateFinEncheres().getMonthValue() : articleVendu.getDateFinEncheres().getMonthValue())
+                                                    + '-' + articleVendu.getDateFinEncheres().getYear()}"></td>
+                    </tr>
+                    <tr class="lh-lg">
+                        <th data-th-text="#{eni-encheres.details-vente.retrait}"></th>
+                        <td>
+                            <span data-th-text="${articleVendu.getRetrait().getRue()} + ', '"></span>
+                            <span data-th-text="${articleVendu.getRetrait().getCodePostal()} + ' ' + ${articleVendu.getRetrait().getVille()}"></span>
+                        </td>
+                    </tr>
+                    <tr class="lh-lg" >
+                        <th data-th-text="#{eni-encheres.details-vente.vendeur}"></th>
+                        <td data-th-text="${articleVendu.getUtilisateur().getPseudo()}"></td>
+                    </tr>
+                    <!-- Telephone du vendre pour l'acquéreur -->
+                    <tr class="lh-lg" data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && derniereEnchere != null && utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur()}">
+                        <th data-th-text="#{eni-encheres.details-vente.telephone}"></th>
+                        <td data-th-text="${articleVendu.getUtilisateur().getTelephone()}"></td>
+                    </tr>
+                    <!-- Telephone de l'acquereur pour le vendeur -->
+                    <tr class="lh-lg" data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && derniereEnchere != null && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}">
+                        <th data-th-text="#{eni-encheres.details-vente.acquereur}"></th>
+                        <td data-th-text="${derniereEnchere.getUtilisateur().getPseudo() + ' ('  + derniereEnchere.getUtilisateur().getTelephone() + ')'}"></td>
+                    </tr>
+                    <tr class="lh-lg" data-th-if="${
+                    utilisateur.getPseudo() != null &&
+                    articleVendu.getDateFinEncheres() >= dateDuJour &&
+                    articleVendu.getDateDebutEncheres() < dateDuJour}">
+                        <th data-th-text="#{eni-encheres.details-vente.proposition}"></th>
+                        <td>
+                            <div data-th-if="${!errorMessage.isEmpty()}" class="alert alert-danger" data-th-text="${errorMessage}"></div>
+                            <div data-th-if="${utilisateurConnecte.isActif() == false}"
+                                 data-th-text="#{eni-encheres.details-vente.utilisateur-inactif}"
+                                 class="alert alert-secondary"
+                            ></div>
+                            <form data-th-action="@{/creer-enchere(idUser=${utilisateur.noUtilisateur},idArticle=${articleVendu.noArticle})}"
+                                  method="POST"
+                                  data-th-object="${enchere}"
+                                  class="col-md-5 row form-encherir"
+                            >
+                                <input type=number style="max-width: fit-content; min-width: max-content;" class="form-control col" data-th-field="*{montantEnchere}"
+                                       data-th-disabled="${utilisateurConnecte.isActif() == false || utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur}">
+                                <button
+                                        type="submit"
+                                        class="btn btn-primary col-md-auto margin-left-btn"
+                                        data-th-text="#{eni-encheres.details-vente.bouton-encherir}"
+                                        id="openModal"
+                                        data-th-disabled="${
+                                        (derniereEnchere != null && utilisateur.noUtilisateur == derniereEnchere.utilisateur.noUtilisateur) ||
+                                        (utilisateur.noUtilisateur == articleVendu.utilisateur.noUtilisateur) ||
+                                        (utilisateur.isActif() == false)}"
+                                ></button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="mt-5 mx-auto text-align-center">
+            <a
+                    data-th-href="@{/}"
+                    data-th-text="#{eni-encheres.details-vente.bouton-back}"
+                    class="btn btn-primary btn-back m-2"
+            ></a>
+            <a
+                    data-th-href="@{/modifier-vente(id=${articleVendu.noArticle})}"
+                    class="btn btn-warning m-2"
+                    data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}"
+                    data-th-text="#{eni-encheres.details-vente.bouton-modifier-vente}">
+            </a>
+            <a
+                    data-th-href="'annuler-vente?id='+${articleVendu.noArticle}"
+                    class="btn btn-danger m-2"
+                    data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}"
+                    data-th-text="#{eni-encheres.details-vente.bouton-annuler-vente}">
+            </a>
+        </div>
+        <output></output>
+    </div>
+    <dialog th:replace="~{fragments/modal-success :: modal-success}"></dialog>
+    <dialog th:replace="~{fragments/modal-question :: modal-question}"></dialog>
+</div>
