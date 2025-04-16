@@ -6,10 +6,13 @@ import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.Enchere;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.encheres.EnchereDAO;
+import eni.encheres.dto.EncherisseurDTO;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class EnchereServiceImpl implements EnchereService {
@@ -103,5 +106,10 @@ public class EnchereServiceImpl implements EnchereService {
     @Override
     public void supprimerToutesEncheresParVendeur(long noArticle) {
         enchereDAO.deleteAllEncheresByVendeur(noArticle);
+    }
+
+    @Override
+    public List<EncherisseurDTO> consulterTousEncherisseursParIdArticle(long idArticle) {
+        return enchereDAO.selectEncherisseurDTO(idArticle);
     }
 }
