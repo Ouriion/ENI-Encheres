@@ -316,7 +316,7 @@ public class ArticleVenduController {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
         // A garder pour les tests
 //        articleVendu.setDateFinEncheres(LocalDate.now().minusDays(1));
-        articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
+//        articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
         Enchere enchere = enchereService.getHighestPriceByNoArticle(idArticleVendu);
 
         List<EncherisseurDTO> encherisseurDTOList = enchereService.consulterTousEncherisseursParIdArticle(idArticleVendu);
