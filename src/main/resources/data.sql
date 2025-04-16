@@ -8,6 +8,8 @@ ALTER TABLE ARTICLES_VENDUS DROP CONSTRAINT IF EXISTS articles_vendus_categories
 ALTER TABLE RETRAITS DROP CONSTRAINT IF EXISTS retraits_articles_vendus_fk;
 ALTER TABLE ENCHERES DROP CONSTRAINT IF EXISTS encheres_articles_vendus_fk;
 ALTER TABLE ARTICLES_VENDUS DROP CONSTRAINT IF EXISTS encheres_utilisateur_fk;
+ALTER TABLE UTILISATEURS_MESSAGES DROP CONSTRAINT IF EXISTS messages_from_utilisateur_fk;
+ALTER TABLE UTILISATEURS_MESSAGES DROP CONSTRAINT IF EXISTS messages_to_utilisateur_fk;
 
 -- Suppression des tables
 DROP TABLE IF EXISTS ENCHERES;
@@ -15,6 +17,7 @@ DROP TABLE IF EXISTS RETRAITS;
 DROP TABLE IF EXISTS ARTICLES_VENDUS;
 DROP TABLE IF EXISTS UTILISATEURS;
 DROP TABLE IF EXISTS CATEGORIES;
+DROP TABLE IF EXISTS UTILISATEURS_MESSAGES;
 
     --------- CREATION DES TABLES ----------
 
@@ -65,6 +68,16 @@ CREATE TABLE ARTICLES_VENDUS (
     no_categorie                  INTEGER NOT NULL
 );
 
+CREATE TABLE UTILISATEURS_MESSAGES (
+    id                             INTEGER IDENTITY(1,1) NOT NULL CONSTRAINT messages_pk PRIMARY KEY,
+    from_no_utilisateur            INTEGER NOT NULL,
+    to_no_utilisateur              INTEGER NOT NULL,
+    lu                             bit NOT NULL DEFAULT '0',
+    date_envoi                     DATETIME2 NOT NULL,
+    message                        VARCHAR(MAX) NOT NULL,
+    sujet                          VARCHAR(50) NOT NULL
+);
+
 ALTER TABLE ARTICLES_VENDUS
     ADD CONSTRAINT encheres_utilisateur_fk FOREIGN KEY ( no_utilisateur ) REFERENCES UTILISATEURS ( no_utilisateur )
         ON DELETE NO ACTION
@@ -94,13 +107,22 @@ ALTER TABLE ARTICLES_VENDUS
         ON DELETE NO ACTION
         ON UPDATE no action
 
+ALTER TABLE UTILISATEURS_MESSAGES
+    ADD CONSTRAINT messages_from_utilisateur_fk FOREIGN KEY ( from_no_utilisateur ) REFERENCES UTILISATEURS ( no_utilisateur )
+        ON DELETE NO ACTION
+        ON UPDATE no action
+
+ALTER TABLE UTILISATEURS_MESSAGES
+    ADD CONSTRAINT messages_to_utilisateur_fk FOREIGN KEY ( to_no_utilisateur ) REFERENCES UTILISATEURS ( no_utilisateur )
+        ON DELETE NO ACTION
+        ON UPDATE no action
+
     ------- INSERTION DE DONNEES -------
 
 
 -- NB : Les mots de passe sont password
 
 INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur)
-
 VALUES ('admin', 'Mouse', 'Minnie', 'minnie.mouse@disney.com', '0123456789', '1 rue de Paris', '75001', 'Paris',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 1),
        ('user', 'Mouse', 'Mickey', 'mickey.mouse@disney.com', '0123456789', '1 rue de Brest', '29200', 'Brest',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 0);
 
@@ -147,3 +169,7 @@ IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 6) IS NULL
 IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 4) IS NULL
                                            UPDATE ARTICLES_VENDUS SET prix_vente = 35 WHERE no_article = 4;
 
+INSERT INTO UTILISATEURS_MESSAGES (from_no_utilisateur, to_no_utilisateur, date_envoi, message, sujet)
+VALUES
+    (1, 2, GETDATE(), 'test envoi', 'test sujet'),
+    (2, 1, GETDATE(), N'test envoi réponse', 'Re : test sujet');

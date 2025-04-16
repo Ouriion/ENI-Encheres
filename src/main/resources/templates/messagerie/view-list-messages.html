@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-th-replace="~{layouts/layout :: layout(pageContent=~{:: .main-content}, pageTitle=~{:: title})}"
+>
+<head>
+    <meta charset="UTF-8"><title data-th-text="#{eni-encheres.messagerie.title}"></title>
+</head>
+<main class="main-content">
+    <h1 th:text="#{eni-encheres.messagerie.h1}">Messagerie</h1>
+    <div style="text-align: right; margin: 10px">
+        <a role="button" class="btn btn-primary justify-content-center" href="messagerie/nouveau-message">Nouveau message</a>
+    </div>
+    <div class="d-flex align-items-start">
+        <div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+            <button th:class="'nav-link ' + ${readMessage == null && newMessage == null ? 'active' : ''}" id="v-pills-list-messages-tab" data-bs-toggle="pill" data-bs-target="#v-pills-list-messages" type="button" role="tab" aria-controls="v-pills-list-messages" aria-selected="true">Messages</button>
+            <button class="nav-link" id="v-pills-envoyes-tab" data-bs-toggle="pill" data-bs-target="#v-pills-envoyes" type="button" role="tab" aria-controls="v-pills-envoyes" aria-selected="false">Envoyés</button>
+            <button th:if="${readMessage != null || newMessage != null}"
+                    th:class="'nav-link ' + ${readMessage != null || newMessage != null ? 'active' : ''}"
+                    th:text="${newMessage != null ? 'Nouveau message' : 'Lire le message'}"
+                    id="v-pills-read-tab" data-bs-toggle="pill" data-bs-target="#v-pills-read" type="button" role="tab" aria-controls="v-pills-read" aria-selected="false">Message</button>
+        </div>
+        <div class="tab-content" id="v-pills-tabContent">
+            <div th:class="'tab-pane fade ' + ${readMessage == null && newMessage == null ? 'show active' : ''}" id="v-pills-list-messages" role="tabpanel" aria-labelledby="v-pills-list-messages-tab" tabindex="0">
+                <span th:replace="~{/messagerie/fragments/view-frag-list-messages :: list-messages(${received}, 'Reçus')}"></span>
+            </div>
+            <div class="tab-pane fade" id="v-pills-envoyes" role="tabpanel" aria-labelledby="v-pills-envoyes-tab" tabindex="0">
+                <span th:replace="~{/messagerie/fragments/view-frag-list-messages :: list-messages(${sent}, 'Envoyés')}"></span>
+            </div>
+            <div th:if="${readMessage != null || newMessage != null}" th:class="'tab-pane fade ' + ${readMessage != null || newMessage != null ? 'show active' : ''}" id="v-pills-read" role="tabpanel" aria-labelledby="v-pills-read-tab" tabindex="0">
+                <span th:replace="~{/messagerie/fragments/view-frag-message}"></span>
+            </div>
+        </div>
+    </div>
+
+</main>
+

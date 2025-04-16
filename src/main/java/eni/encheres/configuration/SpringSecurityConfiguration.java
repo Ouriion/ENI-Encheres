@@ -37,6 +37,8 @@ public class SpringSecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/my-profile").authenticated()
+                .requestMatchers("/messagerie").authenticated()
+                .requestMatchers("/messagerie/*").authenticated()
                 .requestMatchers("/administration").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/details-vente").hasRole("MEMBRE")
                 .anyRequest().permitAll()
