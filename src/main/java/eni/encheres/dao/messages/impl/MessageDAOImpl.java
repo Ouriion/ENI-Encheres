@@ -73,6 +73,7 @@ public class MessageDAOImpl implements MessageDAO {
             message.setDateEnvoi(rs.getTimestamp("date_envoi").toLocalDateTime());
             message.setMessage(rs.getString("message"));
             message.setSujet(rs.getString("sujet"));
+            message.setLu(rs.getBoolean("lu"));
 
             Utilisateur sender = new Utilisateur();
             sender.setNoUtilisateur(rs.getInt("sender_no_utilisateur"));

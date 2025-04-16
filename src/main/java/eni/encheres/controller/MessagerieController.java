@@ -46,6 +46,7 @@ public class MessagerieController {
             RedirectAttributes redirectAttributes,
             @RequestParam("id") String idMessage
     ) {
+        messageService.setLu(Integer.parseInt(idMessage));
         redirectAttributes.addFlashAttribute("readMessage", messageService.getMessageById(Integer.parseInt(idMessage)));
         return "redirect:/messagerie";
     }

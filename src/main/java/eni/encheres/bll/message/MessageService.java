@@ -10,4 +10,5 @@ public interface MessageService {
     List<Message> getMessagesByRecipient(long recipientId);
     List<Message> getMessagesBySender(long senderId);
     int getCountToReadByRecipient(long recipientId);
+    void setLu(long idMessage);
 }

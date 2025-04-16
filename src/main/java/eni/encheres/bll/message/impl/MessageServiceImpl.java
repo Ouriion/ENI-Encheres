@@ -40,4 +40,9 @@ public class MessageServiceImpl implements MessageService {
     public int getCountToReadByRecipient(long recipientId) {
         return messageDAO.findMessageToReadByRecipient(recipientId);
     }
+
+    @Override
+    public void setLu(long idMessage) {
+        messageDAO.updateMessageLu(idMessage);
+    }
 }

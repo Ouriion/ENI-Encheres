@@ -12,7 +12,8 @@
     </div>
     <div class="d-flex align-items-start">
         <div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-            <button th:class="'nav-link ' + ${readMessage == null && newMessage == null ? 'active' : ''}" id="v-pills-list-messages-tab" data-bs-toggle="pill" data-bs-target="#v-pills-list-messages" type="button" role="tab" aria-controls="v-pills-list-messages" aria-selected="true">Messages</button>
+            <button th:class="'nav-link ' + ${readMessage == null && newMessage == null ? 'active' : ''}"
+                    id="v-pills-list-messages-tab" data-bs-toggle="pill" data-bs-target="#v-pills-list-messages" type="button" role="tab" aria-controls="v-pills-list-messages" aria-selected="true">Messages</button>
             <button class="nav-link" id="v-pills-envoyes-tab" data-bs-toggle="pill" data-bs-target="#v-pills-envoyes" type="button" role="tab" aria-controls="v-pills-envoyes" aria-selected="false">Envoyés</button>
             <button th:if="${readMessage != null || newMessage != null}"
                     th:class="'nav-link ' + ${readMessage != null || newMessage != null ? 'active' : ''}"

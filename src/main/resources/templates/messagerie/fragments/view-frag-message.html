@@ -1,7 +1,7 @@
 <h2 th:text="${readMessage == null} ? #{eni-encheres.messagerie.nouveau.h1} : 'Lire le message : \'' + ${readMessage.getSujet()}+'\''"></h2>
 <form>
   <fieldset>
-    <legend>Envoyer un message</legend>
+    <legend th:if="${newMessage != null}">Envoyer un message</legend>
     <div class="mb-3">
       <label for="sentMessageSelect" class="form-label">Destinataire</label>
       <select th:if="${newMessage != null}" id="sentMessageSelect" class="form-select">
@@ -17,7 +17,7 @@
     <div class="mb-3">
       <label for="sentMessageTextarea" class="form-label">Message</label>
       <textarea th:if="${newMessage != null}" style="min-height: 15rem" id="sentMessageTextarea" class="form-control" placeholder="Ecrivez le message ici..."></textarea>
-      <textarea th:if="${readMessage != null}" readonly style="min-height: 15rem" class="form-control" th:value="${readMessage.getMessage()}"></textarea>
+      <textarea th:if="${readMessage != null}" readonly style="min-height: 15rem" class="form-control" th:text="${readMessage.getMessage()}"></textarea>
     </div>
     <button th:if="${newMessage != null}" type="submit" class="btn btn-primary">Envoyer</button>
   </fieldset>

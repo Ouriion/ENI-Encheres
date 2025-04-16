@@ -3,9 +3,10 @@
     <table class="table">
         <thead>
         <tr>
+            <th scope="col"></th>
             <th scope="col" th:text="${type == 'Reçus' ? 'Expéditeur' : 'Destinataire'}"></th>
             <th scope="col">Sujet</th>
-            <th scope="col">Date d'envoi</th>
+            <th scope="col" th:text="'Date d' + ${type == 'Reçus' ? 'e réception' : '&#x27;'envoi'}"></th>
         </tr>
         </thead>
         <tbody>
@@ -13,9 +14,10 @@
             th:style="${!message.isLu() ? 'font-weight: bold;' : ''}"
             th:onclick="'document.location = \'/messagerie/message?id='+${message.getId()}+'\'; document.getElementById(\'v-pills-read\').click();'"
         >
+            <th th:text="${message.isLu() ? ' ' : '✉️'}"></th>
             <td th:text="${message.getSender().getPseudo()}"></td>
             <td th:text="${message.getSujet()}"></td>
-            <td th:text="${message.getDateEnvoi()}"></td>
+            <td th:text="${#temporals.format(message.getDateEnvoi(), 'dd-MM-yyyy HH:mm:ss')}"></td>
         </tr>
         </tbody>
     </table>
