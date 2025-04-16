@@ -103,13 +103,19 @@ public class UtilisateurController {
 
     @GetMapping("/profile")
     String displayProfile(
-            @RequestParam(value = "user", required = false) String pseudo,
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            @RequestParam(name = "user", required = false) String pseudo,
             Model model
     ) {
-        Utilisateur user = utilisateurService.getUserByPseudo(pseudo);
-        model.addAttribute("user", user);
-        model.addAttribute("articles", articleVenduService.consulterArticlesParVendeurEnCours(user.getNoUtilisateur()));
-        return "utilisateur/display-profile";
+        if(!(utilisateurConnecte.getPseudo().equals(pseudo))) {
+            model.addAttribute("uploadPath", "ImageUpload/");
+            Utilisateur user = utilisateurService.getUserByPseudo(pseudo);
+            model.addAttribute("user", user);
+            model.addAttribute("articles", articleVenduService.consulterArticlesParVendeurEnCours(user.getNoUtilisateur()));
+            return "utilisateur/display-profile";
+        } else {
+            return "redirect:/my-profile";
+        }
     }
 
     @GetMapping("/profile/modify")
