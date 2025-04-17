@@ -23,5 +23,5 @@ public interface ArticleVenduService {
     void setArticlesVenduList(List<ArticleVendu> articlesVenduList);
     void initializeArticlesVenduList();
     void supprimerTousArticlesParVendeur(long userId);
-    List<ArticleVendu> consulterTousArticlesParVendeur(long vendeurId);
+    void updateEtatVente(ArticleVendu articleVendu);
 }

@@ -63,6 +63,7 @@ CREATE TABLE ARTICLES_VENDUS (
     date_debut_encheres           DATE NOT NULL,
     date_fin_encheres             DATE NOT NULL,
     prix_initial                  INTEGER,
+    etat_vente                    VARCHAR(250),
     prix_vente                    INTEGER,
     no_utilisateur                INTEGER NOT NULL,
     no_categorie                  INTEGER NOT NULL
@@ -124,20 +125,21 @@ ALTER TABLE UTILISATEURS_MESSAGES
 
 INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur)
 VALUES ('admin', 'Mouse', 'Minnie', 'minnie.mouse@disney.com', '0123456789', '1 rue de Paris', '75001', 'Paris',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 1),
-       ('user', 'Mouse', 'Mickey', 'mickey.mouse@disney.com', '0123456789', '1 rue de Brest', '29200', 'Brest',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 0);
+       ('user', 'Mouse', 'Mickey', 'mickey.mouse@disney.com', '0123456789', '1 rue de Brest', '29200', 'Brest',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 0),
+       ('test', 'Donald', 'Duck', 'donald.duck@disney.com', '0123456789', '1 rue de test', '29200', 'Brest',  '{bcrypt}$2a$12$pvzOYrDqWd5RVsy3U5hqeeWjVp0RIo3rS1QeubDP0IQHkT01aaC3.', 100, 0);
 
 INSERT INTO CATEGORIES (libelle) VALUES ('Informatique'), ('Ameublement'), ('Vêtement'), ('Sport&Loisirs');
 
-INSERT INTO ARTICLES_VENDUS (nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, no_utilisateur, no_categorie)
+INSERT INTO ARTICLES_VENDUS (nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, etat_vente, prix_vente, no_utilisateur, no_categorie)
 VALUES
-    ('Télévision 4K', 'Télévision LED 55 pouces, résolution 4K.', '2023-10-01', '2025-04-25', 500, NULL, 1, 1),
-    ('T-shirt en coton', 'T-shirt 100% coton, taille M.', '2023-10-05', '2025-05-02', 20, NULL, 1, 3),
-    ('Canapé en cuir', 'Canapé 3 places en cuir véritable.', '2023-10-03', '2025-04-19', 800, NULL, 2, 2),
-    ('Jeu de société', 'Jeu de société pour toute la famille.', '2023-10-07', '2025-04-09', 30, NULL, 2, 4),
-    ('Vélo de montagne', 'Vélo tout terrain en excellent état.', '2023-09-01', '2025-09-10', 300, NULL, 1, 4),
-    ('Montre connectée', 'Montre avec suivi dactivité et notifications.', '2023-09-05', '2025-04-30', 150, NULL, 1, 1),
-    ('Chaise de bureau', 'Chaise ergonomique pour le télétravail.', '2023-09-10', '2025-04-12', 80, NULL, 2, 2),
-    ('Console de jeux', 'Console de jeux dernière génération.', '2023-09-12', '2025-05-02', 400, NULL, 2, 1);
+    ('Télévision 4K', 'Télévision LED 55 pouces, résolution 4K.', '2025-04-20', '2025-04-25', 500, 'en cours', NULL, 1, 1),
+    ('T-shirt en coton', 'T-shirt 100% coton, taille M.', '2023-10-05', '2025-05-02', 20, 'en cours', NULL, 1, 3),
+    ('Canapé en cuir', 'Canapé 3 places en cuir véritable.', '2023-10-03', '2025-04-19', 800, 'en cours', NULL, 2, 2),
+    ('Jeu de société', 'Jeu de société pour toute la famille.', '2023-10-07', '2025-04-09', 30, 'en cours', NULL, 2, 4),
+    ('Vélo de montagne', 'Vélo tout terrain en excellent état.', '2023-09-01', '2025-09-10', 300, 'en cours', NULL, 1, 4),
+    ('Montre connectée', 'Montre avec suivi dactivité et notifications.', '2023-09-05', '2025-04-30', 150, 'en cours', NULL, 1, 1),
+    ('Chaise de bureau', 'Chaise ergonomique pour le télétravail.', '2023-09-10', '2025-04-12', 80, 'en cours', NULL, 2, 2),
+    ('Console de jeux', 'Console de jeux dernière génération.', '2023-09-12', '2025-05-02', 400, 'en cours', NULL, 2, 1);
 
 IF (COL_LENGTH('UTILISATEURS', 'actif') IS NULL)
 ALTER TABLE UTILISATEURS
@@ -158,7 +160,8 @@ INSERT INTO ENCHERES (no_utilisateur, no_article, date_enchere, montant_enchere)
 VALUES
     (2, 5, '2023-10-03 11:00:00', 600),
     (2, 6, '2023-10-08 14:00:00', 50),
-    (1, 4, '2023-10-09 15:00:00', 35);
+    (1, 4, '2023-10-09 15:00:00', 35),
+    (3, 6, '2025-04-10 15:00:00', 40);
 
 IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 5) IS NULL
 UPDATE ARTICLES_VENDUS SET prix_vente = 600 WHERE no_article = 5;

@@ -1,7 +1,5 @@
 package eni.encheres.bo;
 
-import jakarta.validation.constraints.NotBlank;
-
 public class Retrait {
 
     private ArticleVendu articleVendu;

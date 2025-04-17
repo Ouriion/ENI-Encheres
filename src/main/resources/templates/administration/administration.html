@@ -6,49 +6,70 @@
 <title th:text="#{eni-encheres.administration.title}"></title>
 <main class="main-content">
     <div class="container-lg">
-        <h1 th:text="#{eni-encheres.administration.h1}"></h1>
+        <div class="m-5">
+            <h1 th:text="#{eni-encheres.administration.h1}"></h1>
+        </div>
 
-        <table class="mt-3 table table-hover table-primary table-striped">
-            <thead class="thead-light">
-            <tr>
-                <th scope="col">#</th>
-                <th scope="col">Pseudo</th>
-                <th scope="col">Nom</th>
-                <th scope="col">Prénom</th>
-                <th scope="col">Email</th>
-                <th scope="col">Téléphone</th>
-                <th scope="col">Adresse</th>
-                <th scope="col">Crédit</th>
-                <th scope="col">Rôle</th>
-                <th scope="col">Actif</th>
-                <th scope="col">Action</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="utilisateur : ${utilisateurs}">
-                <th scope="row" th:text="${utilisateur.getNoUtilisateur()}"></th>
-                <td th:text="${utilisateur.getPseudo()}"></td>
-                <td th:text="${utilisateur.getNom()}"></td>
-                <td th:text="${utilisateur.getPrenom()}"></td>
-                <td th:text="${utilisateur.getEmail()}"></td>
-                <td th:text="${utilisateur.getTelephone()}"></td>
-                <td th:text="${utilisateur.getRue() + ', ' + utilisateur.getCodePostal() + ' ' + utilisateur.getVille()}"></td>
-                <td th:text="${utilisateur.getCredit()}"></td>
-                <td th:text="${utilisateur.isAdministrateur() ? 'ADMIN' : ''}"></td>
-                <td th:text="${!utilisateur.isActif() ? '❌' : '✅'}"></td>
-                <td>
-                    <form
-                            method="POST"
-                            action="">
-                        <a th:href="'/administration/delete?user=' + ${utilisateur.getNoUtilisateur()}" th:text="#{eni-encheres.administration.button.supprimer}" class="btn btn-danger btn-sm m-1" role="button" type="submit" ></a>
-                        <a th:href="'/administration/desactivate?user=' + ${utilisateur.getNoUtilisateur()}" th:if="${utilisateur.isActif()}" th:text="#{eni-encheres.administration.button.desactiver}" class="btn btn-warning btn-sm m-1" role="button" type="submit" ></a>
-                        <a th:href="'/administration/reactivate?user=' + ${utilisateur.getNoUtilisateur()}" th:if="${!utilisateur.isActif()}" th:text="#{eni-encheres.administration.button.reactiver}" class="btn btn-success btn-sm m-1" role="button" type="submit" ></a>
-                    </form>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+        <div data-th-if="${not #lists.isEmpty(listErrors)}" class = "alert alert-danger">
+            <div data-th-each="message : ${listErrors}">
+                <p data-th-text="#{${message}}"></p>
+            </div>
+        </div>
+
+        <nav>
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+            <button class="nav-link active" id="nav-profils-tab" data-bs-toggle="tab" data-bs-target="#nav-profils" type="button" role="tab" aria-controls="nav-profils" aria-selected="true">Profils</button>
+            <button class="nav-link" id="nav-categories-tab" data-bs-toggle="tab" data-bs-target="#nav-categories" type="button" role="tab" aria-controls="nav-categories" aria-selected="false">Catégories</button>
+        </div>
+        </nav>
+        <div class="tab-content" id="nav-tabContent">
+
+            <div class="tab-pane fade show active" id="nav-profils" role="tabpanel" aria-labelledby="nav-profils-tab">
+                <div class="table-responsive">
+                    <div data-th-replace="~{fragments/fragment-table-profile :: adminProfile}"></div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="nav-categories" role="tabpanel" aria-labelledby="nav-categories-tab">
+                <div class="table-responsive">
+                    <div data-th-replace="~{fragments/fragment-table-categorie :: adminCategorie}"></div>
+                </div>
+            </div>
+
+        </div>
 
     </div>
+
+<!--    Permet d'afficher l'onglet Categories après la MAJ des Catégories.-->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const params = new URLSearchParams(window.location.search);
+            const tab = params.get("tab");
+
+            if (tab === "categories") {
+                // Activer le bon onglet Bootstrap
+                const categoriesTab = new bootstrap.Tab(document.querySelector('#nav-categories-tab'));
+                categoriesTab.show();
+            }
+        });
+    </script>
+
+    <!-- Pop de confirmation de suppression-->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const deleteButtons = document.querySelectorAll("#windowButton");
+
+            deleteButtons.forEach(button => {
+                button.addEventListener("click", function (e) {
+                    const confirmation = window.confirm("Êtes-vous sûr de vouloir supprimer cette catégorie ?");
+                    if (!confirmation) {
+                        e.preventDefault();
+                    }
+                });
+            });
+        });
+    </script>
+
+
 </main>
 </html>

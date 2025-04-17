@@ -4,17 +4,15 @@ import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bll.retrait.RetraitService;
 import eni.encheres.bo.ArticleVendu;
+import eni.encheres.bo.EtatVente;
 import eni.encheres.bo.Retrait;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
-import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
-import eni.encheres.bo.Categorie;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -49,7 +47,11 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     public void initializeArticlesVenduList() {
         LocalDate TODAY = LocalDate.now();
         articlesVenduList = consulterArticles()
-                .stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(TODAY) || articleVendu.getDateFinEncheres().isEqual(TODAY)).toList();
+                .stream().filter(articleVendu ->
+                    (articleVendu.getDateDebutEncheres().isBefore(TODAY) || articleVendu.getDateDebutEncheres().isEqual(TODAY)) &&
+                    (articleVendu.getDateFinEncheres().isAfter(TODAY) || articleVendu.getDateFinEncheres().isEqual(TODAY))
+                )
+                .toList();
     }
 
     @Override
@@ -106,6 +108,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         verifierArticleVendu(articleVendu);
 
         articleVendu.setPrixVente(0);
+        articleVendu.setEtatVente(EtatVente.ONGOING.getLibelle());
         articleVenduDAO.creer(articleVendu);
 
         long noArticle = articleVendu.getNoArticle();
@@ -116,7 +119,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     @Override
     @Transactional
     public void modifierArticleVendu(ArticleVendu articleVendu) throws BusinessException {
-        articleVendu.getRetrait().setArticleVendu(consulterArticleVenduParId(articleVendu.getNoArticle()));
+        articleVendu.getRetrait().setArticleVendu(articleVendu);
         verifierArticleVendu(articleVendu);
         articleVendu.setPrixVente(0);
         articleVenduDAO.updateArticleVendu(articleVendu);
@@ -129,8 +132,8 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     }
 
     @Override
-    public List<ArticleVendu> consulterTousArticlesParVendeur(long vendeurId) {
-        return articleVenduDAO.getAllArticlesByVendeur(vendeurId);
+    public void updateEtatVente(ArticleVendu articleVendu) {
+        this.articleVenduDAO.updateStateVente(articleVendu);
     }
 
     /**
@@ -144,11 +147,11 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         isValid &= validerArticleVendu(articleVendu, be);
         isValid &= validerNomArticle(articleVendu.getNomArticle(), be);
         isValid &= validerDescriptionArticle(articleVendu.getDescription(), be);
-        isValid &= validerCategorie(articleVendu.getCategorie(), be);
         isValid &= validerdDateDebutEncheres(articleVendu.getDateDebutEncheres(), be);
         isValid &= validerDateFinEncheres(articleVendu.getDateFinEncheres(), articleVendu.getDateDebutEncheres(),be);
 
         try {
+            isValid &= categorieService.verifierCategorie(articleVendu.getCategorie());
             isValid &= retraitService.validerRetrait(articleVendu.getRetrait(), articleVendu.getNoArticle());
         } catch (BusinessException e) {
             List<String> exceptions = e.getKeys();
@@ -189,43 +192,18 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         return true;
     }
 
-    private boolean validerCategorie(Categorie categorie, BusinessException be) {
-        if (categorie == null) {
-            be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_NULL);
-            return false;
-        }
-
-        // Valider que l'identifiant de la categorie est valide
-        if (categorie.getNoCategorie() <= 0) {
-            be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU);
-            return false;
-        }
-
-        // Valider que l'identifiant de la catégorie existe en base
-        // L'id doit exister - s'il n'existe pas il y aura levée de l'exception
-        // DataAccessException
-        // Il faut gérer les 2 cas
-        try {
-            Categorie categorieEnBase = categorieService.consulterCategorieParId(categorie.getNoCategorie());
-            if (categorieEnBase == null) {
-                be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU);
-                return false;
-            }
-        } catch (DataAccessException e) {
-            // Impossible de trouver le genre
-            be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU);
-            return false;
-        }
-
-        return true;
-    }
-
     // DateDebutEncheres doit être non nulle
     private boolean validerdDateDebutEncheres(LocalDate dateDebutEncheres, BusinessException be) {
         if (dateDebutEncheres == null) {
             be.addKey(BusinessCode.VALIDATION_ARTICLE_DDENCH_NULL);
             return false;
         }
+
+        if (dateDebutEncheres.isBefore(LocalDate.now())) {
+            be.addKey(BusinessCode.VALIDATION_ARTICLE_DDENCH_BEFORE_TODAY);
+            return false;
+        }
+
         return true;
     }
 

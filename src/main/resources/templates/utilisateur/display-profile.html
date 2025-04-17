@@ -46,12 +46,18 @@
         </tr>
         <tr th:if="${user == null}">
             <th data-th-text="#{eni-encheres.profile.credit}"></th>
-            <td data-th-text="${utilisateurConnecte.credit}"></td>
+            <td>
+            <span th:text="${utilisateurConnecte.credit}">100</span>
+            <button type="button" class="btn-reload" th:text="#{eni-encheres.profile.recharge}" onclick="window.location.href='/reload-credit'"></button>
+            </td>
         </tr>
     </table>
-    <div th:if="${#authorization.expression('isAuthenticated()') && utilisateurConnecte.getPseudo() != null && user == null}" class="d-grid gap-2 col-3 mx-auto">
-        <a class="btn btn-secondary" data-th-href="@{/profile/modify}" role="button" data-th-text="#{eni-encheres.profile.modifier-compte}"></a>
-        <a class="btn btn-danger" data-th-href="@{/deleteUser(id=${utilisateurConnecte.noUtilisateur})}" data-th-text="#{eni-encheres.profile.supprimer-compte}" role="button"></a>
+    <div class="d-flex flex-column col-xl-3 col-lg-4 col-md-5 col-sm-6 col-xs-8 text-center m-auto"
+         th:if="${#authorization.expression('isAuthenticated()') && utilisateurConnecte.getPseudo() != null && user == null}"
+         style="width: fit-content"
+    >
+        <a class="btn btn-secondary text-nowrap mb-3" data-th-href="@{/profile/modify}" role="button" data-th-text="#{eni-encheres.profile.modifier-compte}"></a>
+        <a class="btn btn-danger text-nowrap" data-th-href="@{/deleteUser(id=${utilisateurConnecte.noUtilisateur})}" data-th-text="#{eni-encheres.profile.supprimer-compte}" role="button"></a>
     </div>
     <div th:if="${user != null
                 && user.getNoUtilisateur() != utilisateurConnecte.getNoUtilisateur()}"
@@ -60,32 +66,15 @@
            th:href="'messagerie/nouveau-message?destinataire=' + ${user.getNoUtilisateur()}"
            th:text="#{eni-encheres.profile.envoi-message}"></a>
     </div>
-    <div th:if="${user != null}" class="row justify-content-center">
+    <div th:if="${user != null && not #lists.isEmpty(articles)}" class="row justify-content-center">
+
         <hr />
         <h2 th:text="#{eni-encheres.profile-user.ventes} + ' ' + ${user != null ? user.getPseudo() : utilisateurConnecte.getPseudo()}"></h2>
-        <div class="col-md-6 col-sm-12 align-self-center"
-             th:each="article: ${articles}">
-            <div class="card" style="margin: 1rem">
-                <!--                <img class="card-img-top" src="..." alt="Card image cap">-->
-                <div class="card-body">
-                    <h5 class="card-title">
-                        <span th:text="${article.getNomArticle()}"></span>
-                        <span class="badge badge-primary" th:text="${article.getCategorie().getLibelle()}"></span>
-                    </h5>
-                    <ul class="card-text">
-                        <li th:text="#{eni-encheres.accueil.prix} + ' ' + ${article.getMiseAPrix()} + ' ' + #{eni-encheres.accueil.points}"></li>
-                        <li th:text="#{eni-encheres.accueil.fin-enchere} + ' ' + ${(article.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+article.getDateFinEncheres().getDayOfMonth() : article.getDateFinEncheres().getDayOfMonth())
-                                        + '-' + (article.getDateFinEncheres().getMonthValue() <= 9 ? '0'+article.getDateFinEncheres().getMonthValue() : article.getDateFinEncheres().getMonthValue())
-                                        + '-' + article.getDateFinEncheres().getYear()}">
-                        </li>
-                        <li>
-                            <span th:text="#{eni-encheres.accueil.vendeur} + ' '"></span>
-                            <a th:href="'/profile?user=' + ${article.getUtilisateur().getPseudo()}" th:text="${article.getUtilisateur().getPseudo()}"></a>
-                        </li>
-                    </ul>
-                    <a th:href="'/details-vente?id=' + ${article.getNoArticle()}" class="btn btn-secondary" th:text="#{eni-encheres.accueil.bouton-encherir}"></a>
-                </div>
-            </div>
-        </div>
+        <div data-th-replace="~{fragments/fragment-liste-article :: listeArticles(${articles})}"></div>
+    </div>
+    <div th:if="${user != null && #lists.isEmpty(articles)}" class="row justify-content-center">
+        <hr />
+        <h2 th:text="#{eni-encheres.profile-user.ventes} + ' ' + ${user != null ? user.getPseudo() : utilisateurConnecte.getPseudo()}"></h2>
+        <div data-th-text="#{eni-encheres.profile.aucun-article-a-vendre}"></div>
     </div>
 </main>

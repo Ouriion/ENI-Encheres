@@ -15,8 +15,8 @@
     <div class="row">
         <!-- Aperçu photo -->
         <div class="col-md-4 text-center">
-            <img id="previewImage" src="#" alt="Aperçu de l'image" class="img-fluid mt-2 d-none rounded shadow-sm" style="max-width: 500px; max-height: 400px; width: 100%" />
-            <img
+            <img id="previewImage" src="#" alt="Aperçu de l'image" class="img-fluid mt-2 d-none rounded shadow-sm mb-4" style="max-width: 500px; max-height: 400px; width: 100%" />
+            <img data-th-if="${articleVendu.noArticle != 0}"
                  th:src="|/${uploadPath}${articleVendu.noArticle}|"
                  id="initialPhoto"
                  alt="Aperçu existant"
@@ -47,7 +47,7 @@
                 <div class="mb-3 w-75">
                     <label for="inputCategorie" class="form-label" data-th-text="#{eni-encheres.form-vente.categorie}"></label>
                     <select id="inputCategorie" class="form-select" th:field="*{categorie}" required>
-                        <option th:each="categorie : ${categoriesSession}"
+                        <option th:each="categorie : ${categories}"
                                 th:text="${categorie.libelle}"
                                 th:value="${categorie.noCategorie}">
                         </option>
@@ -63,8 +63,7 @@
                            + #{eni-encheres.form-vente.photo.formats}"></label>
                     <input type="file" id="inputPhoto"
                            th:accept="'.jpeg,.jpg,.png,.gif'"
-                           class="form-control" th:field="*{photo}" required/>
-                    <div th:replace="~{fragments/errors/error :: frag-error('photo')}"></div>
+                           class="form-control" name="photo"/>
                 </div>
 
                 <!-- Prix -->
@@ -127,3 +126,4 @@
     </div> <!-- end row -->
 </div>
 
+<h1 class="mb-4" data-th-text="#{eni-encheres.creer-vente.nouvelle-vente}"></h1>

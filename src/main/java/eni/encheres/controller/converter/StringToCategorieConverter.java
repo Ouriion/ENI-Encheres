@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class StringToCategorieConverter implements Converter<String, Categorie> {
     // Injection des services
-    private CategorieService service;
+    private final CategorieService service;
 
     public StringToCategorieConverter(CategorieService service) {
         this.service = service;
@@ -16,7 +16,7 @@ public class StringToCategorieConverter implements Converter<String, Categorie> 
 
     @Override
     public Categorie convert(String id) {
-        Integer theId = Integer.parseInt(id);
+        int theId = Integer.parseInt(id);
         return service.consulterCategorieParId(theId);
     }
 }

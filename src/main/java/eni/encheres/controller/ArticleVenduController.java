@@ -2,20 +2,21 @@ package eni.encheres.controller;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.retrait.RetraitService;
+import eni.encheres.bll.utilisateur.UtilisateurService;
+import eni.encheres.bo.helper.PaginationHelper;
+import eni.encheres.bo.helper.RechercheHelper;
+import eni.encheres.bo.utils.NameUtils;
+import eni.encheres.dto.EncherisseurDTO;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
 import eni.encheres.bo.Retrait;
 import eni.encheres.bo.Utilisateur;
-import eni.encheres.bo.helper.RechercheHelper;
-import eni.encheres.bo.utils.NameUtils;
-import eni.encheres.bo.helper.PaginationHelper;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bll.enchere.EnchereService;
 import eni.encheres.bo.*;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -23,7 +24,6 @@ import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -39,13 +39,14 @@ import java.time.LocalDate;
 import java.util.*;
 
 @Controller
-@SessionAttributes({ "categoriesSession", "articlesSession" })
+@SessionAttributes({  "articlesSession" })
 public class ArticleVenduController {
 
     private final ArticleVenduService articleVenduService;
     private final EnchereService enchereService;
     private final CategorieService categorieService;
     private final RetraitService retraitService;
+    private final UtilisateurService utilisateurService;
     private RechercheHelper rechercheHelper = new RechercheHelper();
 
     @Value("${file.uploadDir}")
@@ -55,17 +56,13 @@ public class ArticleVenduController {
             ArticleVenduService articleVenduService,
             EnchereService enchereService,
             CategorieService categorieService,
-            RetraitService retraitService) {
+            RetraitService retraitService,
+            UtilisateurService utilisateurService) {
         this.articleVenduService = articleVenduService;
         this.enchereService = enchereService;
         this.categorieService = categorieService;
         this.retraitService = retraitService;
-    }
-
-    @ModelAttribute("categoriesSession")
-    public List<Categorie> loadCategories() {
-        System.out.println("Chargement des categories");
-        return categorieService.consulterCategories();
+        this.utilisateurService = utilisateurService;
     }
 
     @GetMapping()
@@ -75,18 +72,18 @@ public class ArticleVenduController {
             @RequestParam(value = "page", required = false, defaultValue = "-1") String page
     ) {
         int pageNum = Integer.parseInt(page);
-        if(pageNum == -1) {
+        if (pageNum == -1) {
             rechercheHelper = new RechercheHelper();
             articleVenduService.initializeArticlesVenduList();
             pageNum = 1;
         }
         List<ArticleVendu> todayArticles = articleVenduService.getArticlesVendu();
         int pagination = todayArticles.size() / 6;
-        if(todayArticles.size() % 6 != 0) {
+        if (todayArticles.size() % 6 != 0) {
             pagination++;
         }
 
-        if(pageNum > pagination || pageNum < 1) {
+        if (pageNum > pagination || pageNum < 1) {
             return "redirect:/";
         }
 
@@ -101,7 +98,7 @@ public class ArticleVenduController {
 
         String type = "achats";
         String status = null;
-        if(utilisateurConnecte != null && utilisateurConnecte.getPseudo() != null) {
+        if (utilisateurConnecte != null && utilisateurConnecte.getPseudo() != null) {
             type = rechercheHelper.getRechercheAvanceeType();
             status = rechercheHelper.getRechercheAvanceeStatus();
         }
@@ -130,7 +127,7 @@ public class ArticleVenduController {
         model.addAttribute("status", StringUtils.join(status, " "));
 
         List<ArticleVendu> articles = new ArrayList<>();
-        if(utilisateurConnecte != null && utilisateurConnecte.getPseudo() != null) {
+        if (utilisateurConnecte != null && utilisateurConnecte.getPseudo() != null) {
             rechercheHelper.setRechercheAvancee(typeArticleRadio, status);
             switch (typeArticleRadio) {
                 case "achats":
@@ -173,7 +170,7 @@ public class ArticleVenduController {
 
         rechercheHelper.setRecherche(recherche);
         model.addAttribute("recherche", recherche);
-        if(recherche != null && !recherche.isEmpty()) {
+        if (recherche != null && !recherche.isEmpty()) {
             String rechercheTraite = NameUtils.stripDiacritics(recherche).toLowerCase().trim();
             articles = articles.stream().filter(articleVendu -> {
                 String nomTraite = NameUtils.stripDiacritics(articleVendu.getNomArticle()).toLowerCase();
@@ -183,15 +180,15 @@ public class ArticleVenduController {
 
         rechercheHelper.setCategorieSearchNo(categorieSearchNo);
         model.addAttribute("categorieSearch", categorieSearchNo);
-        if(categorieSearchNo != null) {
+        if (categorieSearchNo != null) {
             int numeroCategorie = Integer.parseInt(categorieSearchNo);
-            if(numeroCategorie != 0) {
+            if (numeroCategorie != 0) {
                 articles = articles.stream().filter(articleVendu -> articleVendu.getCategorie().getNoCategorie() == numeroCategorie).toList();
             }
         }
 
         int pagination = articles.size() / 6;
-        if(articles.size() % 6 != 0) {
+        if (articles.size() % 6 != 0) {
             pagination++;
         }
         model.addAttribute("pagination", new PaginationHelper(pagination, 1));
@@ -210,12 +207,14 @@ public class ArticleVenduController {
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte
     ) {
         if(utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() >= 1) {
+            List<Categorie> categories = categorieService.consulterCategories();
             ArticleVendu article = new ArticleVendu();
             Retrait retrait = new Retrait(utilisateurConnecte.getRue(),
-                                          utilisateurConnecte.getCodePostal(),
-                                          utilisateurConnecte.getVille());
+                    utilisateurConnecte.getCodePostal(),
+                    utilisateurConnecte.getVille());
             article.setRetrait(retrait);
             model.addAttribute("articleVendu", article);
+            model.addAttribute("categories", categories);
             return "vente/view-creer-vente";
         }
         return "redirect:/login";
@@ -223,37 +222,47 @@ public class ArticleVenduController {
 
     @PostMapping("/creer-vente")
     public String createArticle(
+            Model model,
             @ModelAttribute("articleVendu") ArticleVendu articleVendu,
             BindingResult bindingResult,
+            @RequestParam("photo") MultipartFile photo,
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             RedirectAttributes redirectAttributes
     ) {
-        if(utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() >= 1) {
+        if (utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() >= 1) {
             System.out.println("Utilisateur connecté");
 
             if (!bindingResult.hasErrors()) {
-                try{
+                try {
                     articleVendu.setUtilisateur(utilisateurConnecte);
                     articleVenduService.creerArticleVendu(articleVendu);
                     redirectAttributes.addFlashAttribute("success", true);
                     redirectAttributes.addFlashAttribute("messageModal", "eni-encheres.modal.article");
-                    saveImage(articleVendu.getPhoto(), articleVendu.getNoArticle());
+                    if (photo != null && !photo.isEmpty()) {
+                        try {
+                            System.out.println("creation de l'image");
+                            saveImage(photo, articleVendu.getNoArticle());
+                        } catch (IOException e) {
+                            throw new BusinessException("Erreur lors de l'enregistrement de l'image");
+                        }
+                    }
                     return "redirect:/";
                 } catch (BusinessException e) {
-                        System.err.println(e.getKeys());
-                        e.getKeys().forEach(key -> {
-                            ObjectError error = new ObjectError("globalError", key);
-                            bindingResult.addError(error);
-                        });
-                } catch (IOException e) {
-                    throw new BusinessException("Erreur lors de l'enregistrement de l'image");
+                    System.err.println(e.getKeys());
+                    e.getKeys().forEach(key -> {
+                        ObjectError error = new ObjectError("globalError", key);
+                        bindingResult.addError(error);
+                    });
                 }
+            } else {
+                System.out.println("Aucun utilisateur en session");
+                ObjectError error = new ObjectError("globalError", BusinessCode.VALIDATION_UTILISATEUR);
+                bindingResult.addError(error);
             }
-        } else {
-            System.out.println("Aucun utilisateur en session");
-            ObjectError error = new ObjectError("globalError", BusinessCode.VALIDATION_UTILISATEUR);
-            bindingResult.addError(error);
         }
+
+        List<Categorie> categories = categorieService.consulterCategories();
+        model.addAttribute("categories", categories);
 
       return "vente/view-creer-vente";
     }
@@ -263,15 +272,17 @@ public class ArticleVenduController {
         Path uploadPath = Paths.get(uploadDir);
 
         if (!Files.exists(uploadPath)) {
-             Files.createDirectories(uploadPath);
+            Files.createDirectories(uploadPath);
         }
 
-        try (InputStream inputStream = photo.getInputStream()){
+        try (InputStream inputStream = photo.getInputStream()) {
             Path filePath = uploadPath.resolve(fileName);
-            if(Files.exists(filePath)) {
+            if (Files.exists(filePath)) {
                 Files.delete(filePath);
             }
             Files.copy(inputStream, filePath, StandardCopyOption.REPLACE_EXISTING);
+            System.out.println("FIN DE LA COPIE DE L'IMAGE");
+            System.out.println(fileName + " " + filePath);
         }
     }
 
@@ -294,8 +305,7 @@ public class ArticleVenduController {
             @RequestParam("id") Long idArticleVendu
     ) {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
-
-        if(articleVendu != null && articleVendu.getDateDebutEncheres().isBefore(LocalDate.now())) {
+        if (articleVendu != null && articleVendu.getDateDebutEncheres().isAfter(LocalDate.now())) {
             retraitService.supprimerRetraitParNoArticle(idArticleVendu);
             articleVenduService.supprimerArticleParNoArticle(idArticleVendu);
             redirectAttributes.addFlashAttribute("success", true);
@@ -315,22 +325,18 @@ public class ArticleVenduController {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
         // A garder pour les tests
 //        articleVendu.setDateFinEncheres(LocalDate.now().minusDays(1));
-        articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
-        Enchere enchere = enchereService.getHighestPriceByNoArticle(idArticleVendu);
+//        articleVendu.setDateDebutEncheres(LocalDate.now().plusDays(1));
+        Enchere derniereEnchere = enchereService.getHighestPriceByNoArticle(idArticleVendu);
+
+        List<EncherisseurDTO> encherisseurDTOList = enchereService.consulterTousEncherisseursParIdArticle(idArticleVendu);
+
         float minValue;
-        if(enchere != null) {
-            minValue = enchere.getMontantEnchere();
+        if (derniereEnchere != null) {
+            minValue = derniereEnchere.getMontantEnchere();
         } else {
             minValue = articleVendu.getMiseAPrix();
         }
-        model.addAttribute("minValue", minValue);
-        model.addAttribute("articleVendu", articleVendu);
-        model.addAttribute("derniereEnchere", enchere);
-        model.addAttribute("utilisateur", utilisateurConnecte);
-        model.addAttribute("dateDuJour", LocalDate.now());
-        model.addAttribute("enchere", new Enchere());
-        model.addAttribute("errorMessage", "");
-        model.addAttribute("uploadPath", "ImageUpload/");
+        addAttributesToModelForDetailsVente(model, encherisseurDTOList, utilisateurConnecte, minValue, articleVendu, derniereEnchere);
 
         return "vente/view-details-vente";
     }
@@ -341,16 +347,9 @@ public class ArticleVenduController {
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
-        String fileName = idArticleVendu.toString();
-        Path uploadPath = Paths.get(uploadDir);
-        Path filePath = uploadPath.resolve(fileName);
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
-        try {
-            articleVendu.setPhoto(createMultipartFile(filePath));
-            System.out.println("Nom de l'image : " + articleVendu.getPhoto().getName());
-        } catch (IOException e) {
-            throw new BusinessException("Association de l'image a échouée");
-        }
+        List<Categorie> categories = categorieService.consulterCategories();
+        model.addAttribute("categories", categories);
         model.addAttribute("utilisateur", utilisateurConnecte);
         model.addAttribute("dateDuJour", LocalDate.now());
         model.addAttribute("articleVendu", articleVendu);
@@ -364,16 +363,22 @@ public class ArticleVenduController {
             @ModelAttribute("articleVendu") ArticleVendu articleVendu,
             @RequestParam("id") long idArticleVendu,
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            @RequestParam("photo") MultipartFile photo,
             BindingResult bindingResult,
             Model model
     ) {
         articleVendu.setUtilisateur(utilisateurConnecte);
         articleVendu.setNoArticle(idArticleVendu);
 
-        try {
-            saveImage(articleVendu.getPhoto(), articleVendu.getNoArticle());
-        } catch (IOException e) {
-            throw new BusinessException("Erreur lors de la mise à jour de l'image");
+        List<Categorie> categories = categorieService.consulterCategories();
+        model.addAttribute("categories", categories);
+
+        if (photo != null && !photo.isEmpty()) {
+            try {
+                saveImage(photo, articleVendu.getNoArticle());
+            } catch (IOException e) {
+                throw new BusinessException("Erreur lors de la mise à jour de l'image");
+            }
         }
 
         if (!bindingResult.hasErrors()) {
@@ -386,14 +391,64 @@ public class ArticleVenduController {
                 return "vente/view-modifier-vente";
             }
         }
-        return "redirect:/details-vente";
+        return "redirect:/details-vente?id=" + idArticleVendu;
     }
 
-    private MultipartFile createMultipartFile(Path filePath) throws IOException {
-        String filename = filePath.getFileName().toString();
-        String contentType = Files.probeContentType(filePath); // par exemple "image/jpeg"
-        byte[] content = Files.readAllBytes(filePath);
+    @GetMapping("/finaliser-vente")
+    String endVente(
+            @RequestParam("id") long idArticle,
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            RedirectAttributes redirectAttributes,
+            Model model
+    ) {
+        System.out.println("FINALISER-VENTE");
 
-        return new MockMultipartFile(filename, filename, contentType, content);
+        // Mise à jour de l'état de l'article
+        ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticle);
+        articleVendu.setEtatVente(EtatVente.ENDED.getLibelle());
+        articleVenduService.updateEtatVente(articleVendu);
+
+        // Récupère la dernière enchère
+        Enchere derniereEnchere = enchereService.getHighestPriceByNoArticle(idArticle);
+
+        // Liste des enchérisseurs
+        List<EncherisseurDTO> encherisseurDTOList = enchereService.consulterTousEncherisseursParIdArticle(idArticle);
+
+        float minValue;
+
+        // S'il y a eu une enchère
+        if (derniereEnchere != null) {
+
+            // Recupère le vendeur
+            Utilisateur vendeur = utilisateurService.getUserById(articleVendu.getUtilisateur().getNoUtilisateur());
+
+            // Update de son crédit
+            float nouveauCredit = vendeur.getCredit() + derniereEnchere.getMontantEnchere();
+            utilisateurService.updateUserCredit(vendeur, nouveauCredit);
+
+            minValue = derniereEnchere.getMontantEnchere();
+        } else {
+            minValue = articleVendu.getMiseAPrix();
+        }
+
+        addAttributesToModelForDetailsVente(model, encherisseurDTOList, utilisateurConnecte, minValue, articleVendu, derniereEnchere);
+
+        redirectAttributes.addFlashAttribute("messageModal", "eni-encheres.modal.vente-finalisee");
+        redirectAttributes.addFlashAttribute("success", true);
+        return "redirect:/details-vente?id=" + idArticle;
+    }
+
+    private void addAttributesToModelForDetailsVente(Model model, List<EncherisseurDTO> encherisseurDTOList, Utilisateur utilisateurConnecte, float minValue, ArticleVendu articleVendu, Enchere derniereEnchere) {
+        List<Categorie> categories = categorieService.consulterCategories();
+        model.addAttribute("categories", categories);
+        model.addAttribute("encherisseurs", encherisseurDTOList);
+        model.addAttribute("minValue", minValue);
+        model.addAttribute("articleVendu", articleVendu);
+        model.addAttribute("derniereEnchere", derniereEnchere);
+        model.addAttribute("utilisateur", utilisateurConnecte);
+        model.addAttribute("dateDuJour", LocalDate.now());
+        model.addAttribute("enchere", new Enchere());
+        model.addAttribute("errorMessage", "");
+        model.addAttribute("uploadPath", "ImageUpload/");
     }
 }

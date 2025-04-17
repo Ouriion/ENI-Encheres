@@ -7,10 +7,6 @@ textarea {
     resize: vertical;
 }
 
-.margin-left-btn {
-    margin-left: 15px;
-}
-
 dialog#successModal {
     background-color: rgb(var(--bs-success-rgb), 0.75);
     color: white;
@@ -41,17 +37,6 @@ dialog:not([open]) {
 
 dialog::backdrop {
     backdrop-filter: blur(0.25rem);
-}
-
-.form-encherir {
-    flex-wrap: nowrap;
-    margin: 0;
-}
-
-.details-vente-table {
-    th {
-        min-width: 150px;
-    }
 }
 
 .btn-back {
@@ -89,4 +74,29 @@ dialog::backdrop {
 {
     background-color: var(--prussian-blue) !Important;
     border: solid 1px var(--prussian-blue);
+}
+
+.nav-link {
+    color: var(--prussian-blue) !important;
+}
+
+.nav-link.active {
+    color: white !important;
+    background-color: var(--selective-yellow) !important;
+
+}
+
+.table-encherisseur {
+    th {
+        background-color: var(--prussian-blue);
+        color: var(--selective-yellow);
+        font-weight: initial;
+    }
+    td {
+        background-color: var(--sky-blue);
+
+        a {
+            text-decoration: none;
+        }
+    }
 }

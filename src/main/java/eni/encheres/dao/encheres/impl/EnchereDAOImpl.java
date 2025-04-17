@@ -3,6 +3,7 @@ package eni.encheres.dao.encheres.impl;
 import eni.encheres.bo.Enchere;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.encheres.EnchereDAO;
+import eni.encheres.dto.EncherisseurDTO;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.List;
 
 @Repository
 public class EnchereDAOImpl implements EnchereDAO {
@@ -20,6 +22,7 @@ public class EnchereDAOImpl implements EnchereDAO {
     private static final String DELETE_EN_COURS_BY_ENCHEREUR = "DELETE E FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article WHERE E.no_utilisateur = :no_utilisateur AND (date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE))";
     private static final String DELETE_BY_ENCHEREUR = "DELETE E FROM ENCHERES E WHERE E.no_utilisateur = :no_utilisateur";
     private static final String DELETE_BY_VENDEUR = "DELETE E FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON E.no_article = A.no_article WHERE A.no_utilisateur = :no_utilisateur";
+    private static final String SELECT_ENCHERES_BY_NoARTICLE = "SELECT date_enchere, U.no_utilisateur, montant_enchere, U.pseudo FROM ENCHERES E INNER JOIN UTILISATEURS U ON E.no_utilisateur = U.no_utilisateur WHERE E.no_article = :no_article;";
 
     private final NamedParameterJdbcTemplate namedParameterJdbcTemplate;
 
@@ -69,6 +72,13 @@ public class EnchereDAOImpl implements EnchereDAO {
         this.namedParameterJdbcTemplate.update(DELETE_BY_VENDEUR, params);
     }
 
+    @Override
+    public List<EncherisseurDTO> selectEncherisseurDTO(long idArticle) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("no_article", idArticle);
+        return this.namedParameterJdbcTemplate.query(SELECT_ENCHERES_BY_NoARTICLE, params, new EncherisseurDTORowMapper());
+    }
+
     static class MontantEtUtilisateurRowMapper implements RowMapper<Enchere> {
             @Override
             public Enchere mapRow(ResultSet rs, int rowNum) throws SQLException {
@@ -79,7 +89,18 @@ public class EnchereDAOImpl implements EnchereDAO {
                 enchere.setUtilisateur(utilisateur);
                 return enchere;
             }
+    }
 
+    static class EncherisseurDTORowMapper implements RowMapper<EncherisseurDTO> {
+        @Override
+        public EncherisseurDTO mapRow(ResultSet rs, int rowNum) throws SQLException {
+            EncherisseurDTO encherisseurDTO = new EncherisseurDTO();
+            encherisseurDTO.setNoUtilisateur(rs.getLong("no_utilisateur"));
+            encherisseurDTO.setDateEnchere(rs.getDate("date_enchere").toLocalDate());
+            encherisseurDTO.setMontantEnchere(rs.getFloat("montant_enchere"));
+            encherisseurDTO.setPseudo(rs.getString("pseudo"));
+            return encherisseurDTO;
+        }
     }
 
 }
