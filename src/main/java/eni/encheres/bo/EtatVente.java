@@ -4,7 +4,7 @@ public enum EtatVente {
     ONGOING("en cours"),
     ENDED("terminée");
 
-    private String libelle;
+    private final String libelle;
 
     EtatVente(String libelle) {
         this.libelle = libelle;

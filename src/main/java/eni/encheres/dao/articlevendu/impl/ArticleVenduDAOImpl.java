@@ -197,15 +197,6 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         }
     }
 
-    static class ArticleVenduCourtRowMapper implements RowMapper<ArticleVendu> {
-        @Override
-        public ArticleVendu mapRow(ResultSet rs, int rowNum) throws SQLException {
-            ArticleVendu articleVendu = new ArticleVendu();
-            articleVendu.setNoArticle(rs.getInt("no_article"));
-            return articleVendu;
-        }
-    }
-
     private MapSqlParameterSource getMapSqlParameterSource(ArticleVendu articleVendu) {
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("nomArticle", articleVendu.getNomArticle());
