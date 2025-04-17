@@ -1,0 +1,43 @@
+<div data-th-fragment="adminProfile">
+
+<table class="mt-3 table table-hover table-primary table-striped">
+  <thead class="thead-light">
+  <tr>
+    <th scope="col">#</th>
+    <th scope="col">Pseudo</th>
+    <th scope="col">Nom</th>
+    <th scope="col">Prénom</th>
+    <th scope="col">Email</th>
+    <th scope="col">Téléphone</th>
+    <th scope="col">Adresse</th>
+    <th scope="col">Crédit</th>
+    <th scope="col">Rôle</th>
+    <th scope="col">Actif</th>
+    <th scope="col">Action</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="utilisateur : ${utilisateurs}">
+    <th scope="row" th:text="${utilisateur.getNoUtilisateur()}"></th>
+    <td th:text="${utilisateur.getPseudo()}"></td>
+    <td th:text="${utilisateur.getNom()}"></td>
+    <td th:text="${utilisateur.getPrenom()}"></td>
+    <td th:text="${utilisateur.getEmail()}"></td>
+    <td th:text="${utilisateur.getTelephone()}"></td>
+    <td th:text="${utilisateur.getRue() + ', ' + utilisateur.getCodePostal() + ' ' + utilisateur.getVille()}"></td>
+    <td th:text="${utilisateur.getCredit()}"></td>
+    <td th:text="${utilisateur.isAdministrateur() ? 'ADMIN' : ''}"></td>
+    <td th:text="${!utilisateur.isActif() ? '❌' : '✅'}"></td>
+    <td>
+      <form
+              method="POST"
+              action="">
+        <a th:href="'/administration/delete?user=' + ${utilisateur.getNoUtilisateur()}" th:text="#{eni-encheres.administration.button.supprimer}" class="btn btn-danger btn-sm m-1" role="button" type="submit" ></a>
+        <a th:href="'/administration/desactivate?user=' + ${utilisateur.getNoUtilisateur()}" th:if="${utilisateur.isActif()}" th:text="#{eni-encheres.administration.button.desactiver}" class="btn btn-warning btn-sm m-1" role="button" type="submit" ></a>
+        <a th:href="'/administration/reactivate?user=' + ${utilisateur.getNoUtilisateur()}" th:if="${!utilisateur.isActif()}" th:text="#{eni-encheres.administration.button.reactiver}" class="btn btn-success btn-sm m-1" role="button" type="submit" ></a>
+      </form>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</div>
