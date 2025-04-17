@@ -17,7 +17,8 @@
         class="mb-5 mt-5"
         data-th-text="${derniereEnchere.getUtilisateur().getPseudo()} + ' ' + #{eni-encheres.details-vente.h1-vente-finie-non-remportee}">
     </h1>
-    <h1 data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && derniereEnchere == null}"
+    <h1 data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && derniereEnchere == null &&
+                    articleVendu.getEtatVente() == 'en cours'}"
         class="mb-5 mt-5"
         data-th-text="#{eni-encheres.details-vente.h1-vente-finie-aucune-enchere}">
     </h1>

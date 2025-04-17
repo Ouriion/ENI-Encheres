@@ -6,7 +6,8 @@
 >
 <title data-th-text="#{eni-encheres.details-vente.title}"></title>
 <main>
-    <div data-th-if="${utilisateurConnecte.getNoUtilisateur() != articleVendu.getUtilisateur().getNoUtilisateur()}">
+    <div data-th-if="${utilisateurConnecte.getNoUtilisateur() != articleVendu.getUtilisateur().getNoUtilisateur() ||
+                    articleVendu.getEtatVente() == 'terminée'}">
         <div data-th-replace="~{fragments/fragment-detail-vente :: venteDetails(${articleVendu})}"></div>
     </div>
     <div data-th-if="${utilisateurConnecte.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}">
