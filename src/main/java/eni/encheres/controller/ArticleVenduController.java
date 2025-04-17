@@ -2,6 +2,7 @@ package eni.encheres.controller;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.retrait.RetraitService;
+import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.ArticleVendu;
 import eni.encheres.bo.Categorie;
 import eni.encheres.bo.Retrait;
@@ -47,6 +48,7 @@ public class ArticleVenduController {
     private final EnchereService enchereService;
     private final CategorieService categorieService;
     private final RetraitService retraitService;
+    private final UtilisateurService utilisateurService;
     private RechercheHelper rechercheHelper = new RechercheHelper();
 
     @Value("${file.uploadDir}")
@@ -56,11 +58,12 @@ public class ArticleVenduController {
             ArticleVenduService articleVenduService,
             EnchereService enchereService,
             CategorieService categorieService,
-            RetraitService retraitService) {
+            RetraitService retraitService, UtilisateurService utilisateurService) {
         this.articleVenduService = articleVenduService;
         this.enchereService = enchereService;
         this.categorieService = categorieService;
         this.retraitService = retraitService;
+        this.utilisateurService = utilisateurService;
     }
 
     @ModelAttribute("categoriesSession")
@@ -400,5 +403,49 @@ public class ArticleVenduController {
         byte[] content = Files.readAllBytes(filePath);
 
         return new MockMultipartFile(filename, filename, contentType, content);
+    }
+
+    @GetMapping("/finaliser-vente")
+    String endVente(
+            @RequestParam("id") long idArticle,
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            Model model
+    ) {
+        System.out.println("FINALISER-VENTE");
+
+        // Mise à jour de l'état de l'article
+        ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticle);
+        articleVendu.setEtatVente(EtatVente.ENDED.getLibelle());
+        articleVenduService.updateEtatVente(articleVendu);
+
+        // Récupère la dernière enchère
+        Enchere derniereEnchere = enchereService.getHighestPriceByNoArticle(idArticle);
+        float minValue;
+
+        // S'il y a eu une enchère
+        if(derniereEnchere != null) {
+
+            // Recupère le vendeur
+            Utilisateur vendeur = utilisateurService.getUserById(articleVendu.getUtilisateur().getNoUtilisateur());
+
+            // Update de son crédit
+            float nouveauCredit = vendeur.getCredit() + derniereEnchere.getMontantEnchere();
+            utilisateurService.updateUserCredit(vendeur, nouveauCredit);
+
+            minValue = derniereEnchere.getMontantEnchere();
+        } else {
+            minValue = articleVendu.getMiseAPrix();
+        }
+
+        model.addAttribute("minValue", minValue);
+        model.addAttribute("articleVendu", articleVendu);
+        model.addAttribute("derniereEnchere", derniereEnchere);
+        model.addAttribute("utilisateur", utilisateurConnecte);
+        model.addAttribute("dateDuJour", LocalDate.now());
+        model.addAttribute("enchere", new Enchere());
+        model.addAttribute("errorMessage", "");
+        model.addAttribute("uploadPath", "ImageUpload/");
+
+        return "vente/view-details-vente";
     }
 }
