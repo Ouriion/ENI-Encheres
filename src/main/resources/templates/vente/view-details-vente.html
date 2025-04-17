@@ -7,10 +7,11 @@
 <title data-th-text="#{eni-encheres.details-vente.title}"></title>
 <main>
     <div data-th-if="${utilisateurConnecte.getNoUtilisateur() != articleVendu.getUtilisateur().getNoUtilisateur() ||
-                    articleVendu.getEtatVente() == 'terminée'}">
+                     (articleVendu.getEtatVente() == 'terminée' && utilisateurConnecte.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur())
+                    }">
         <div data-th-replace="~{fragments/fragment-detail-vente :: venteDetails(${articleVendu})}"></div>
     </div>
-    <div data-th-if="${utilisateurConnecte.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}">
+    <div data-th-if="${utilisateurConnecte.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur() && articleVendu.getEtatVente() == 'en cours'}">
         <div class="nav nav-tabs" id="nav-tab" role="tablist">
             <button class="nav-link active" id="nav-vente-tab" data-bs-toggle="tab" data-bs-target="#nav-vente" type="button" role="tab" aria-controls="nav-home" aria-selected="true" data-th-text="#{eni-encheres.details-vente.menu-tab-vente}"></button>
             <button class="nav-link" id="nav-encherisseurs-tab" data-bs-toggle="tab" data-bs-target="#nav-encherisseurs" type="button" role="tab" aria-controls="nav-home" aria-selected="false" data-th-text="#{eni-encheres.details-vente.menu-tab-enchereur}"></button>
