@@ -63,7 +63,7 @@
                            + #{eni-encheres.form-vente.photo.formats}"></label>
                     <input type="file" id="inputPhoto"
                            th:accept="'.jpeg,.jpg,.png,.gif'"
-                           class="form-control" th:field="*{photo}" required/>
+                           class="form-control" name="photo"/>
                     <div th:replace="~{fragments/errors/error :: frag-error('photo')}"></div>
                 </div>
 

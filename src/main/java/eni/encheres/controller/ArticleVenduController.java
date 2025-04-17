@@ -29,6 +29,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.sql.SQLOutput;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -221,6 +222,7 @@ public class ArticleVenduController {
     public String createArticle(
             @ModelAttribute("articleVendu") ArticleVendu articleVendu,
             BindingResult bindingResult,
+            @RequestParam("photo") MultipartFile photo,
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             RedirectAttributes redirectAttributes
     ) {
@@ -233,7 +235,15 @@ public class ArticleVenduController {
                     articleVenduService.creerArticleVendu(articleVendu);
                     redirectAttributes.addFlashAttribute("success", true);
                     redirectAttributes.addFlashAttribute("messageModal", "eni-encheres.modal.article");
-                    saveImage(articleVendu.getPhoto(), articleVendu.getNoArticle());
+                    if (photo != null && !photo.isEmpty()) {
+                        try {
+                            System.out.println("creation de l'image");
+                            saveImage(photo, articleVendu.getNoArticle());
+                            articleVendu.setPhoto(photo);
+                        } catch (IOException e) {
+                            throw new BusinessException("Erreur lors de l'enregistrement de l'image");
+                        }
+                    }
                     return "redirect:/";
                 } catch (BusinessException e) {
                     System.err.println(e.getKeys());
@@ -241,14 +251,12 @@ public class ArticleVenduController {
                         ObjectError error = new ObjectError("globalError", key);
                         bindingResult.addError(error);
                     });
-                } catch (IOException e) {
-                    throw new BusinessException("Erreur lors de l'enregistrement de l'image");
                 }
+            } else {
+                System.out.println("Aucun utilisateur en session");
+                ObjectError error = new ObjectError("globalError", BusinessCode.VALIDATION_UTILISATEUR);
+                bindingResult.addError(error);
             }
-        } else {
-            System.out.println("Aucun utilisateur en session");
-            ObjectError error = new ObjectError("globalError", BusinessCode.VALIDATION_UTILISATEUR);
-            bindingResult.addError(error);
         }
 
         return "vente/view-creer-vente";
@@ -268,6 +276,8 @@ public class ArticleVenduController {
                 Files.delete(filePath);
             }
             Files.copy(inputStream, filePath, StandardCopyOption.REPLACE_EXISTING);
+            System.out.println("FIN DE LA COPIE DE L'IMAGE");
+            System.out.println(fileName + " " + filePath);
         }
     }
 
@@ -356,16 +366,20 @@ public class ArticleVenduController {
             @ModelAttribute("articleVendu") ArticleVendu articleVendu,
             @RequestParam("id") long idArticleVendu,
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            @RequestParam("photo") MultipartFile photo,
             BindingResult bindingResult,
             Model model
     ) {
         articleVendu.setUtilisateur(utilisateurConnecte);
         articleVendu.setNoArticle(idArticleVendu);
 
-        try {
-            saveImage(articleVendu.getPhoto(), articleVendu.getNoArticle());
-        } catch (IOException e) {
-            throw new BusinessException("Erreur lors de la mise à jour de l'image");
+        if (photo != null && !photo.isEmpty()) {
+            try {
+                saveImage(photo, articleVendu.getNoArticle());
+                articleVendu.setPhoto(photo);
+            } catch (IOException e) {
+                throw new BusinessException("Erreur lors de la mise à jour de l'image");
+            }
         }
 
         if (!bindingResult.hasErrors()) {
