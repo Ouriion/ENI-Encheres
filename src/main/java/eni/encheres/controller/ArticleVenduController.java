@@ -409,6 +409,7 @@ public class ArticleVenduController {
     String endVente(
             @RequestParam("id") long idArticle,
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            RedirectAttributes redirectAttributes,
             Model model
     ) {
         System.out.println("FINALISER-VENTE");
@@ -446,6 +447,8 @@ public class ArticleVenduController {
         model.addAttribute("errorMessage", "");
         model.addAttribute("uploadPath", "ImageUpload/");
 
-        return "vente/view-details-vente";
+        redirectAttributes.addFlashAttribute("messageModal", "eni-encheres.modal.vente-finalisee");
+        redirectAttributes.addFlashAttribute("success", true);
+        return "redirect:/details-vente?id=" + idArticle;
     }
 }
