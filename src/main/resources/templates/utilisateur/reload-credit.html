@@ -35,6 +35,9 @@
 
         <label for="nomTitulaire" data-th-text="#{eni-encheres.credit.titulaire}"></label>
         <input type="text" id="nomTitulaire" th:field="*{nomTitulaire}" required />
+        <p class="text-danger" th:if="${#fields.hasErrors('nomTitulaire')}"
+           th:each="err : ${#fields.errors('nomTitulaire')}"
+           th:text="#{${err}}"></p>
 
         <label for="numeroCarte" data-th-text="#{eni-encheres.credit.carte}"></label>
         <input type="text" id="numeroCarte" th:field="*{numeroCarte}" required />

@@ -8,6 +8,9 @@ import jakarta.validation.constraints.Size;
 import static eni.encheres.exception.BusinessCode.*;
 
 public class CarteBancaire {
+
+    @NotNull
+    @Pattern(regexp = "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$", message = VALIDATION_CARTECREDIT_NOM_TITULAIRE)
     private String nomTitulaire;
 
     @NotNull
