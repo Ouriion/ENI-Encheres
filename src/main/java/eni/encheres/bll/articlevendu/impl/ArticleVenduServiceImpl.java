@@ -145,11 +145,11 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         isValid &= validerArticleVendu(articleVendu, be);
         isValid &= validerNomArticle(articleVendu.getNomArticle(), be);
         isValid &= validerDescriptionArticle(articleVendu.getDescription(), be);
-        isValid &= validerCategorie(articleVendu.getCategorie(), be);
         isValid &= validerdDateDebutEncheres(articleVendu.getDateDebutEncheres(), be);
         isValid &= validerDateFinEncheres(articleVendu.getDateFinEncheres(), articleVendu.getDateDebutEncheres(),be);
 
         try {
+            isValid &= categorieService.verifierCategorie(articleVendu.getCategorie());
             isValid &= retraitService.validerRetrait(articleVendu.getRetrait(), articleVendu.getNoArticle());
         } catch (BusinessException e) {
             List<String> exceptions = e.getKeys();
@@ -187,37 +187,6 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
             be.addKey(BusinessCode.VALIDATION_ARTICLE_DESCRIPTION_NULL);
             return false;
         }
-        return true;
-    }
-
-    private boolean validerCategorie(Categorie categorie, BusinessException be) {
-        if (categorie == null) {
-            be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_NULL);
-            return false;
-        }
-
-        // Valider que l'identifiant de la categorie est valide
-        if (categorie.getNoCategorie() <= 0) {
-            be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU);
-            return false;
-        }
-
-        // Valider que l'identifiant de la catégorie existe en base
-        // L'id doit exister - s'il n'existe pas il y aura levée de l'exception
-        // DataAccessException
-        // Il faut gérer les 2 cas
-        try {
-            Categorie categorieEnBase = categorieService.consulterCategorieParId(categorie.getNoCategorie());
-            if (categorieEnBase == null) {
-                be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU);
-                return false;
-            }
-        } catch (DataAccessException e) {
-            // Impossible de trouver le genre
-            be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU);
-            return false;
-        }
-
         return true;
     }
 
