@@ -70,4 +70,6 @@
         <h2 th:text="#{eni-encheres.profile-user.ventes} + ' ' + ${user != null ? user.getPseudo() : utilisateurConnecte.getPseudo()}"></h2>
         <div data-th-text="#{eni-encheres.profile.aucun-article-a-vendre}"></div>
     </div>
+    <output></output>
+    <dialog th:replace="~{fragments/modal-success :: modal-success}"></dialog>
 </main>
