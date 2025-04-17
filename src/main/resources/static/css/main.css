@@ -97,12 +97,6 @@ header nav .div-nav-credit {
 
     .div-container-credit {
         margin : auto 0 auto 15px;
-
-        .credit-user {
-            display: flex;
-            justify-content: center;
-            color: var(--selective-yellow) !important;
-        }
     }
 }
 
