@@ -10,7 +10,7 @@
         <div class="index">
             <img class="img-fluid mb-5" src="/images/logo_texte.png" alt="logo">
         </div>
-        <h1 th:text="#{eni-encheres.accueil.encheres-en-cours}" class="boldonse-regular mb-3"></h1>
+        <h1 th:text="#{eni-encheres.accueil.ventes-en-cours}" class="boldonse-regular mb-3"></h1>
         <div class="alert alert-primary text-center col-md-8 m-auto mb-4"
              th:if="${#authorization.expression('isAuthenticated()') && utilisateurConnecte.getPseudo() != null}"
              th:text="#{eni-encheres.accueil.bienvenue} + ' ' + ${utilisateurConnecte.getPseudo()} + '.'">
@@ -62,7 +62,7 @@
                                    name="status">
                             <label class="form-check-label"
                                    for="encheresOuvertesCheck"
-                                   th:text="#{eni-encheres.accueil.checkbox-encheres-ouvertes}">
+                                   th:text="#{eni-encheres.accueil.checkbox-ventes-ouvertes}">
                                 Enchères ouvertes
                             </label>
                         </div>

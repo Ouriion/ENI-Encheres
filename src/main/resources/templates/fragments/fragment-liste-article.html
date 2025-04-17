@@ -14,7 +14,7 @@
                     </h5>
                     <ul class="card-text">
                         <li th:text="#{eni-encheres.accueil.prix} + ' ' + ${article.getMiseAPrix()} + ' ' + #{eni-encheres.accueil.points}"></li>
-                        <li th:text="#{eni-encheres.accueil.fin-enchere} + ' ' + ${(article.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+article.getDateFinEncheres().getDayOfMonth() : article.getDateFinEncheres().getDayOfMonth())
+                        <li th:text="#{eni-encheres.accueil.fin-vente} + ' ' + ${(article.getDateFinEncheres().getDayOfMonth() <= 9 ? '0'+article.getDateFinEncheres().getDayOfMonth() : article.getDateFinEncheres().getDayOfMonth())
                                             + '-' + (article.getDateFinEncheres().getMonthValue() <= 9 ? '0'+article.getDateFinEncheres().getMonthValue() : article.getDateFinEncheres().getMonthValue())
                                             + '-' + article.getDateFinEncheres().getYear()}">
                         </li>

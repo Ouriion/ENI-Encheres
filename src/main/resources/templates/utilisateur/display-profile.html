@@ -59,9 +59,14 @@
         <a class="btn btn-danger text-nowrap" data-th-href="@{/deleteUser(id=${utilisateurConnecte.noUtilisateur})}" data-th-text="#{eni-encheres.profile.supprimer-compte}" role="button"></a>
     </div>
 
-    <div th:if="${user != null}" class="row justify-content-center">
+    <div th:if="${user != null && not #lists.isEmpty(articles)}" class="row justify-content-center">
         <hr />
         <h2 th:text="#{eni-encheres.profile-user.ventes} + ' ' + ${user != null ? user.getPseudo() : utilisateurConnecte.getPseudo()}"></h2>
         <div data-th-replace="~{fragments/fragment-liste-article :: listeArticles(${articles})}"></div>
+    </div>
+    <div th:if="${user != null && #lists.isEmpty(articles)}" class="row justify-content-center">
+        <hr />
+        <h2 th:text="#{eni-encheres.profile-user.ventes} + ' ' + ${user != null ? user.getPseudo() : utilisateurConnecte.getPseudo()}"></h2>
+        <div data-th-text="#{eni-encheres.profile.aucun-article-a-vendre}"></div>
     </div>
 </main>
