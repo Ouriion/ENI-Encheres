@@ -52,12 +52,14 @@
       <form method="POST"
             th:action="@{/administration/category/add}"
             th:object="${categorieNew}">
-        <label for="libelleNew" hidden></label>
-        <input type="text" id="libelleNew"
-               th:field="*{libelle}"
-               placeholder="Nouvelle catégorie"
-               class="form-control form-control-sm"  />
-        <button type="submit" th:text="#{eni-encheres.administration.categorie-button-ajouter}" class="btn btn-success btn-sm"></button>
+        <div class="d-flex">
+          <label for="libelleNew" hidden></label>
+          <input type="text" id="libelleNew"
+                 th:field="*{libelle}"
+                 placeholder="Nouvelle catégorie"
+                 class="form-control form-control-sm"/>
+          <button type="submit" th:text="#{eni-encheres.administration.categorie-button-ajouter}" class="btn btn-success btn-sm text-nowrap"></button>
+        </div>
       </form>
     </td>
   </tr>
