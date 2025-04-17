@@ -7,6 +7,10 @@ import eni.encheres.bo.helper.PaginationHelper;
 import eni.encheres.bo.helper.RechercheHelper;
 import eni.encheres.bo.utils.NameUtils;
 import eni.encheres.dto.EncherisseurDTO;
+import eni.encheres.bo.ArticleVendu;
+import eni.encheres.bo.Categorie;
+import eni.encheres.bo.Retrait;
+import eni.encheres.bo.Utilisateur;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
 import eni.encheres.bll.categorie.CategorieService;
@@ -18,6 +22,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -33,7 +40,7 @@ import java.time.LocalDate;
 import java.util.*;
 
 @Controller
-@SessionAttributes({ "categoriesSession", "articlesSession" })
+@SessionAttributes({  "articlesSession" })
 public class ArticleVenduController {
 
     private final ArticleVenduService articleVenduService;
@@ -50,18 +57,13 @@ public class ArticleVenduController {
             ArticleVenduService articleVenduService,
             EnchereService enchereService,
             CategorieService categorieService,
-            RetraitService retraitService, UtilisateurService utilisateurService) {
+            RetraitService retraitService,
+            UtilisateurService utilisateurService) {
         this.articleVenduService = articleVenduService;
         this.enchereService = enchereService;
         this.categorieService = categorieService;
         this.retraitService = retraitService;
         this.utilisateurService = utilisateurService;
-    }
-
-    @ModelAttribute("categoriesSession")
-    public List<Categorie> loadCategories() {
-        System.out.println("Chargement des categories");
-        return categorieService.consulterCategories();
     }
 
     @GetMapping()
@@ -205,13 +207,15 @@ public class ArticleVenduController {
             Model model,
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte
     ) {
-        if (utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() >= 1) {
+        if(utilisateurConnecte != null && utilisateurConnecte.getNoUtilisateur() >= 1) {
+            List<Categorie> categories = categorieService.consulterCategories();
             ArticleVendu article = new ArticleVendu();
             Retrait retrait = new Retrait(utilisateurConnecte.getRue(),
                     utilisateurConnecte.getCodePostal(),
                     utilisateurConnecte.getVille());
             article.setRetrait(retrait);
             model.addAttribute("articleVendu", article);
+            model.addAttribute("categories", categories);
             return "vente/view-creer-vente";
         }
         return "redirect:/login";
@@ -219,6 +223,7 @@ public class ArticleVenduController {
 
     @PostMapping("/creer-vente")
     public String createArticle(
+            Model model,
             @ModelAttribute("articleVendu") ArticleVendu articleVendu,
             BindingResult bindingResult,
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
@@ -251,7 +256,10 @@ public class ArticleVenduController {
             bindingResult.addError(error);
         }
 
-        return "vente/view-creer-vente";
+        List<Categorie> categories = categorieService.consulterCategories();
+        model.addAttribute("categories", categories);
+
+      return "vente/view-creer-vente";
     }
 
     private void saveImage(MultipartFile photo, Long noArticle) throws IOException {

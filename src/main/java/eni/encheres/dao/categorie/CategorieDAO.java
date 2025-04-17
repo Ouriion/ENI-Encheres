@@ -7,4 +7,8 @@ import eni.encheres.dao.Dao;
 public interface CategorieDAO extends Dao<Categorie> {
     Categorie read(long id);
     List<Categorie> findAll();
+    void updateCategory(int noCategorie, String libelle);
+    void deleteCategory(int id);
+    void createCategory(Categorie categorie);
+    int isCategorieExistsInArticle(int noCategorie);
 }
