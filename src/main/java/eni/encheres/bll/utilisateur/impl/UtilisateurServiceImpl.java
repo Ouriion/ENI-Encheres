@@ -89,7 +89,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
-    public void updateUserCreditAfterPaiement(Utilisateur utilisateur, CarteBancaire carteBancaire, float montant) throws BusinessException {
+    public void updateUserCreditAfterPaiement(Utilisateur utilisateur, CarteBancaire carteBancaire) throws BusinessException {
         BusinessException businessException = new BusinessException();
         boolean isValid = true;
         isValid &= checkCardNumber(carteBancaire.getNumeroCarte(), businessException);
@@ -97,7 +97,8 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         isValid &= checkPaymentNotNull((carteBancaire.getMontant()), businessException);
 
         if(isValid) {
-            utilisateur.setCredit(utilisateur.getCredit()+montant);
+            float nouveauCredit = utilisateur.getCredit() + carteBancaire.getPointsCredites();
+            utilisateur.setCredit(nouveauCredit);
             utilisateurDAO.updateUserCredit(utilisateur);
         } else {
             throw businessException;

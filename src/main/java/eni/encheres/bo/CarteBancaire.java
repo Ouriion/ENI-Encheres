@@ -22,15 +22,18 @@ public class CarteBancaire {
     @NotNull(message = VALIDATION_CARTECREDIT_MONTANT_NOT_NULL)
     @Positive(message = VALIDATION_CARTECREDIT_MONTANT_POSITIVE)
     private float montant;
+    private float pointsCredites;
 
     public CarteBancaire() {
     }
 
-    public CarteBancaire(String nomTitulaire, String numeroCarte, String dateExpiration, String cryptogramme, float montant) {
+    public CarteBancaire(String nomTitulaire, String numeroCarte, String dateExpiration, String cryptogramme, float montant, float pointsCredites) {
         this.nomTitulaire = nomTitulaire;
         this.numeroCarte = numeroCarte;
         this.dateExpiration = dateExpiration;
         this.cryptogramme = cryptogramme;
+        this.montant = montant;
+        this.pointsCredites = pointsCredites;
     }
 
     public String getNomTitulaire() {
@@ -73,6 +76,14 @@ public class CarteBancaire {
         this.montant = montant;
     }
 
+    public float getPointsCredites() {
+        return pointsCredites;
+    }
+
+    public void setPointsCredites(float pointsCredites) {
+        this.pointsCredites = pointsCredites;
+    }
+
     @Override
     public String toString() {
         return "CarteBancaire{" +
@@ -80,7 +91,8 @@ public class CarteBancaire {
                 ", numeroCarte='" + numeroCarte + '\'' +
                 ", dateExpiration='" + dateExpiration + '\'' +
                 ", cryptogramme='" + cryptogramme + '\'' +
-                ", montant débité=" + montant +
+                ", montant=" + montant +
+                ", pointsCredites=" + pointsCredites +
                 '}';
     }
 }
