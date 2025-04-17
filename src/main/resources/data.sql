@@ -110,7 +110,7 @@ INSERT INTO CATEGORIES (libelle) VALUES ('Informatique'), ('Ameublement'), ('Vê
 
 INSERT INTO ARTICLES_VENDUS (nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, etat_vente, prix_vente, no_utilisateur, no_categorie)
 VALUES
-    ('Télévision 4K', 'Télévision LED 55 pouces, résolution 4K.', '2023-10-01', '2025-04-25', 500, 'en cours', NULL, 1, 1),
+    ('Télévision 4K', 'Télévision LED 55 pouces, résolution 4K.', '2025-04-20', '2025-04-25', 500, 'en cours', NULL, 1, 1),
     ('T-shirt en coton', 'T-shirt 100% coton, taille M.', '2023-10-05', '2025-05-02', 20, 'en cours', NULL, 1, 3),
     ('Canapé en cuir', 'Canapé 3 places en cuir véritable.', '2023-10-03', '2025-04-19', 800, 'en cours', NULL, 2, 2),
     ('Jeu de société', 'Jeu de société pour toute la famille.', '2023-10-07', '2025-04-09', 30, 'en cours', NULL, 2, 4),
