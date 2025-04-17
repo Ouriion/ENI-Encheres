@@ -8,10 +8,10 @@
 <main>
     <div class="container">
         <div class="index">
-            <img class="mb-5" src="/images/logo_texte.png" alt="logo">
+            <img class="img-fluid mb-5" src="/images/logo_texte.png" alt="logo">
         </div>
         <h1 th:text="#{eni-encheres.accueil.encheres-en-cours}" class="boldonse-regular mb-3"></h1>
-        <div class="alert alert-primary"
+        <div class="alert alert-primary text-center col-md-8 m-auto mb-4"
              th:if="${#authorization.expression('isAuthenticated()') && utilisateurConnecte.getPseudo() != null}"
              th:text="#{eni-encheres.accueil.bienvenue} + ' ' + ${utilisateurConnecte.getPseudo()} + '.'">
         </div>
