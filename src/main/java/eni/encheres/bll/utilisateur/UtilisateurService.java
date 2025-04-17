@@ -18,6 +18,6 @@ public interface UtilisateurService {
     void reactivateUser(long userId);
     void updateUser(Utilisateur utilisateur, long id, String confirmationMdp) throws BusinessException;
     void checkActualPassword(long noUtilisateur, String motDePasseActuel);
-    void sendEmail(String email) throws BusinessException;
+    void sendEmail(String email);
     void changePassword(Utilisateur utilisateur, String confirmationMdp, Utilisateur userForm) throws BusinessException;
 }

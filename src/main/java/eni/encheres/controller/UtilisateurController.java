@@ -169,14 +169,8 @@ public class UtilisateurController {
         if (result.hasErrors()) {
             return "utilisateur/find-password";
         }
-
-        try {
-            utilisateurService.sendEmail(email);
-            model.addAttribute("infoMessage", "eni-encheres.findPassword.infoMessage");
-        } catch (BusinessException e) {
-            e.getKeys().forEach(key -> result.addError(new ObjectError("globalError", key)));
-        }
-
+        utilisateurService.sendEmail(email);
+        model.addAttribute("infoMessage", "eni-encheres.findPassword.infoMessage");
         return "utilisateur/find-password";
     }
 
@@ -202,8 +196,6 @@ public class UtilisateurController {
         }
         try {
             Utilisateur user = utilisateurService.getUserById(id);
-            System.out.println(utilisateur.getMotDePasse());
-            System.out.println(user.getPseudo());
             utilisateurService.changePassword(user, confirmationMdp, utilisateur);
             model.addAttribute("infoMessage", "eni-encheres.changePassword.infoMessage");
             return "utilisateur/reset-password";
