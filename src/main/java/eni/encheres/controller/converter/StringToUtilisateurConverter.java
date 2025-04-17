@@ -17,8 +17,6 @@ public class StringToUtilisateurConverter implements Converter<String, Utilisate
     @Override
     public Utilisateur convert(String id) {
         int theId = Integer.parseInt(id);
-        System.out.println(theId);
-        System.out.println(service.getUserById(theId));
         return service.getUserById(theId);
     }
 }
