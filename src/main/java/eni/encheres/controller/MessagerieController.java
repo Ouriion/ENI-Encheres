@@ -34,8 +34,15 @@ public class MessagerieController {
     }
 
     @GetMapping("nouveau-message")
-    public String getFormMessage(RedirectAttributes redirectAttributes) {
-        redirectAttributes.addFlashAttribute("newMessage", new Message());
+    public String getFormMessage(
+            RedirectAttributes redirectAttributes,
+            @RequestParam(value = "re", required = false) String reponse
+    ) {
+        Message message = new Message();
+        if(reponse != null) {
+            message.setSujet("Re : " + reponse);
+        }
+        redirectAttributes.addFlashAttribute("newMessage", message);
         redirectAttributes.addFlashAttribute("destinataires", utilisateurService.getAllUsers());
         return "redirect:/messagerie";
     }

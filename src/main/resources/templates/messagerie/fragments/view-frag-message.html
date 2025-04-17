@@ -7,15 +7,16 @@
     <fieldset>
       <legend th:if="${newMessage != null}">Envoyer un message</legend>
       <div class="mb-3">
-        <label for="sentMessageSelect" class="form-label">Destinataire</label>
+        <label th:if="${newMessage != null}" for="sentMessageSelect" class="form-label">Destinataire</label>
         <select th:if="${newMessage != null}" id="sentMessageSelect" class="form-select" th:field="*{recipient}">
-<!--          <option value="Selectionner un destinataire..."></option>-->
-          <option th:each="destinataire : ${destinataires}"
-                  th:value="${destinataire.noUtilisateur}"
-                  th:text="${destinataire.getPseudo()}"
-                  th:if="${destinataire.getNoUtilisateur() != utilisateurConnecte.getNoUtilisateur()}"></option>
+        <!--          <option value="Selectionner un destinataire..."></option>-->
+        <option th:each="destinataire : ${destinataires}"
+              th:value="${destinataire.noUtilisateur}"
+              th:text="${destinataire.getPseudo()}"
+              th:if="${destinataire.getNoUtilisateur() != utilisateurConnecte.getNoUtilisateur()}"></option>
         </select>
-        <input th:if="${readMessage != null}" class="form-control" readonly th:value="${readMessage.getRecipient().getPseudo()}">
+        <label th:if="${readMessage != null}" for="readMessageSelect" class="form-label">Expéditeur</label>
+        <input th:if="${readMessage != null}" id="readMessageSelect" class="form-control" readonly th:value="${readMessage.getRecipient().getPseudo()}">
       </div>
       <div class="mb-3">
         <label for="sentMessageTextInput" class="form-label">Sujet</label>
@@ -27,7 +28,8 @@
         <textarea th:if="${newMessage != null}" style="min-height: 15rem" id="sentMessageTextarea" th:field="*{message}" class="form-control" placeholder="Ecrivez le message ici..."></textarea>
         <textarea th:if="${readMessage != null}" readonly style="min-height: 15rem" class="form-control" th:text="${readMessage.getMessage()}"></textarea>
       </div>
-      <button th:if="${newMessage != null}" type="submit" class="btn btn-primary">Envoyer</button>
+        <button th:if="${newMessage != null}" type="submit" class="btn btn-primary">Envoyer</button>
+        <a role="button" th:if="${readMessage != null}" class="btn btn-primary" th:href="'messagerie/nouveau-message?re=' + ${readMessage.getSujet()}">Répondre</a>
     </fieldset>
   </form>
 </div>
