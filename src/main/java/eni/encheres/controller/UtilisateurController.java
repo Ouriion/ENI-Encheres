@@ -227,6 +227,7 @@ public class UtilisateurController {
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             @Valid @ModelAttribute CarteBancaire carteBancaire,
             BindingResult result,
+            RedirectAttributes redirectAttributes,
             @RequestParam("montant") float montant,
             Model model
     ) {
@@ -239,17 +240,19 @@ public class UtilisateurController {
         }
         try {
             utilisateurService.updateUserCreditAfterPaiement(user, carteBancaire, montant);
-            model.addAttribute("confirmation", "Paiement réalisé avec succès ! Montant débité : " + montant+ " €");
+            redirectAttributes.addFlashAttribute("messageModal", "eni-encheres.modal.achat-credit-success");
+            redirectAttributes.addFlashAttribute("success", true);
             System.out.println(carteBancaire);
-            return "utilisateur/reload-credit";
+            // Update du crédit de l'utilisateur connecté
+            utilisateurConnecte.setCredit(user.getCredit());
+            return "redirect:/my-profile";
         } catch (BusinessException e) {
-                e.getKeys().forEach(key -> {
+            e.getKeys().forEach(key -> {
                 ObjectError objectError = new ObjectError("globalError", key);
                 result.addError(objectError);
-
             });
-                    }
-        return "redirect:/login";
+            return "redirect:/login";
+        }
     }
 }
 
