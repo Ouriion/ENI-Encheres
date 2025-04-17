@@ -20,6 +20,7 @@ public class BusinessCode {
     public static final String VALIDATION_ARTICLE_NOM_NULL = "eni-encheres.form-vente.error.nom";
     public static final String VALIDATION_ARTICLE_DESCRIPTION_NULL = "eni-encheres.form-vente.error.description";
     public static final String VALIDATION_ARTICLE_CATEGORIE_NULL = "eni-encheres.form-vente.error.categorie";
+    public static final String VALIDATION_ARTICLEC_ATEGORIE_LIBELLE_NULL = "eni-encheres.creer-vente.error.categorie.libelle";
     public static final String VALIDATION_ARTICLE_CATEGORIE_ID_INCONNU = "eni-encheres.form-vente.error.categorie.id";
     public static final String VALIDATION_ARTICLE_DDENCH_NULL = "eni-encheres.form-vente.error.ddench";
     public static final String VALIDATION_ARTICLE_DFENCH_NULL = "eni-encheres.form-vente.error.dfench";
@@ -29,4 +30,5 @@ public class BusinessCode {
     public static final String VALIDATION_RETRAIT_VILLE_NULL = "eni-encheres.form-vente.error.ville";
     public static final String VALIDATION_RETRAIT_NULL = "eni-encheres.form-vente.error.retrait";
     public static final String VALIDATION_ARTICLE_RETRAIT_ID_INCONNU = "eni-encheres.form-vente.error.retrait.id";
+    public static final String VALIDATION_CATEGORIE_SUPPRESSION = "eni-encheres.administration.error.supprimer.categorie";
 }
