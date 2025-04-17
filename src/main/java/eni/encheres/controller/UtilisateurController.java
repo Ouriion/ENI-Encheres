@@ -239,7 +239,7 @@ public class UtilisateurController {
             return "utilisateur/reload-credit";
         }
         try {
-            utilisateurService.updateUserCreditAfterPaiement(user, carteBancaire, montant);
+            utilisateurService.updateUserCreditAfterPaiement(user, carteBancaire);
             redirectAttributes.addFlashAttribute("messageModal", "eni-encheres.modal.achat-credit-success");
             redirectAttributes.addFlashAttribute("success", true);
             System.out.println(carteBancaire);

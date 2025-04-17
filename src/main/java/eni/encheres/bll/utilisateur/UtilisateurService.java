@@ -14,7 +14,7 @@ public interface UtilisateurService {
 
     void createUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException;
     void updateUserCredit(Utilisateur utilisateur, float nouveauCredit);
-    void updateUserCreditAfterPaiement(Utilisateur utilisateur, CarteBancaire carteBancaire, float montant) throws BusinessException;
+    void updateUserCreditAfterPaiement(Utilisateur utilisateur, CarteBancaire carteBancaire) throws BusinessException;
     void deleteUser(Long idUtilisateur);
     void desactivateUser(long userId);
     void reactivateUser(long userId);
