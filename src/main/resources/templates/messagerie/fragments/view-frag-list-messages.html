@@ -1,21 +1,22 @@
 <div class="container mb-3" data-th-fragment="list-messages(messages, type)">
-    <h2 th:text="${type}"></h2>
+    <h2  th:text="${type == 'received' ? 'Reçus' : 'Envoyés'}"></h2>
     <table class="table">
         <thead>
         <tr>
             <th scope="col"></th>
-            <th scope="col" th:text="${type == 'Reçus' ? 'Expéditeur' : 'Destinataire'}"></th>
+            <th scope="col" th:text="${type == 'received' ? 'Expéditeur' : 'Destinataire'}"></th>
             <th scope="col">Sujet</th>
-            <th scope="col" th:text="'Date d' + ${type == 'Reçus' ? 'e réception' : '&#x27;'envoi'}"></th>
+            <th scope="col" th:text="'Date d' + ${type == 'received' ? 'e réception' : '&#x27;'envoi'}"></th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="message : ${messages}"
-            th:style="${type == 'Reçus' && !message.isLu() ? 'font-weight: bold;' : ''}"
-            th:onclick="'document.location = \'/messagerie/message?id='+${message.getId()}+'\'; document.getElementById(\'v-pills-read\').click();'"
+            th:style="${type == 'received' && !message.isLu() ? 'font-weight: bold;' : ''}"
+            th:onclick="'document.location = \'/messagerie/message?id='+${message.getId()}+'\';'"
         >
-            <th th:text="${type == 'Reçus' && !message.isLu() ? '✉️' : ' '}"></th>
-            <td th:text="${message.getSender().getPseudo()}"></td>
+            <th th:text="${type == 'received' && !message.isLu() ? '✉️' : ' '}"></th>
+            <td th:if="${type == 'received'}" th:text="${message.getSender().getPseudo()}"></td>
+            <td th:if="${type != 'received'}" th:text="${message.getRecipient().getPseudo()}"></td>
             <td th:text="${message.getSujet()}"></td>
             <td th:text="${#temporals.format(message.getDateEnvoi(), 'dd-MM-yyyy, HH:mm')}"></td>
         </tr>
