@@ -32,7 +32,7 @@
       <form
               method="POST"
               action="">
-        <a th:href="'/administration/delete?user=' + ${utilisateur.getNoUtilisateur()}" th:text="#{eni-encheres.administration.categorie-error-supprimer}" class="btn btn-danger btn-sm m-1" role="button" type="submit" ></a>
+        <a th:href="'/administration/delete?user=' + ${utilisateur.getNoUtilisateur()}" th:text="#{eni-encheres.administration.user-bouton-supprimer}" class="btn btn-danger btn-sm m-1" role="button" type="submit" ></a>
         <a th:href="'/administration/desactivate?user=' + ${utilisateur.getNoUtilisateur()}" th:if="${utilisateur.isActif()}" th:text="#{eni-encheres.administration.user-bouton-desactiver}" class="btn btn-warning btn-sm m-1" role="button" type="submit" ></a>
         <a th:href="'/administration/reactivate?user=' + ${utilisateur.getNoUtilisateur()}" th:if="${!utilisateur.isActif()}" th:text="#{eni-encheres.administration.user-bouton-reactiver}" class="btn btn-success btn-sm m-1" role="button" type="submit" ></a>
       </form>
