@@ -2,14 +2,20 @@ package eni.encheres.controller;
 
 import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
+import eni.encheres.bo.CarteBancaire;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.exception.BusinessException;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.sql.SQLOutput;
+
+import static eni.encheres.exception.BusinessCode.VALIDATION_CARTECREDIT_PAIEMENT_INFOS;
 
 @Controller
 public class UtilisateurController {
@@ -204,5 +210,46 @@ public class UtilisateurController {
         }
         return "redirect:/login";
     }
-   }
+
+    @GetMapping("/reload-credit")
+    public String reloadCredit(
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            Model model
+    ) {
+        Utilisateur user = utilisateurService.getUserById(utilisateurConnecte.getNoUtilisateur());
+        model.addAttribute("utilisateur", user);
+        model.addAttribute("carteBancaire", new CarteBancaire());
+        return "utilisateur/reload-credit";
+    }
+
+    @PostMapping("/reload-credit")
+    public String processPaiement(
+            @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
+            @Valid @ModelAttribute CarteBancaire carteBancaire,
+            BindingResult result,
+            @RequestParam("montant") float montant,
+            Model model
+    ) {
+        Utilisateur user = utilisateurService.getUserById(utilisateurConnecte.getNoUtilisateur());
+        model.addAttribute("utilisateur", user);
+        model.addAttribute("carteBancaire", carteBancaire);
+        if (result.hasErrors()) {
+            model.addAttribute("err", "Vos informations sont incorrectes");
+            return "utilisateur/reload-credit";
+        }
+        try {
+            utilisateurService.updateUserCreditAfterPaiement(user, carteBancaire, montant);
+            model.addAttribute("confirmation", "Paiement réalisé avec succès ! Montant débité : " + montant+ " €");
+            System.out.println(carteBancaire);
+            return "utilisateur/reload-credit";
+        } catch (BusinessException e) {
+                e.getKeys().forEach(key -> {
+                ObjectError objectError = new ObjectError("globalError", key);
+                result.addError(objectError);
+
+            });
+                    }
+        return "redirect:/login";
+    }
+}
 
