@@ -174,9 +174,7 @@ public class UtilisateurController {
             utilisateurService.sendEmail(email);
             model.addAttribute("infoMessage", "eni-encheres.findPassword.infoMessage");
         } catch (BusinessException e) {
-            e.getKeys().forEach(key -> {
-                result.addError(new ObjectError("globalError", key));
-            });
+            e.getKeys().forEach(key -> result.addError(new ObjectError("globalError", key)));
         }
 
         return "utilisateur/find-password";
@@ -210,9 +208,7 @@ public class UtilisateurController {
             model.addAttribute("infoMessage", "eni-encheres.changePassword.infoMessage");
             return "utilisateur/reset-password";
         } catch (BusinessException e) {
-            e.getKeys().forEach(key -> {
-                result.addError(new ObjectError("globalError", key));
-            });
+            e.getKeys().forEach(key -> result.addError(new ObjectError("globalError", key)));
         }
         return "redirect:/login";
     }

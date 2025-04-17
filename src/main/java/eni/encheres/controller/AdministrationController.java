@@ -4,14 +4,11 @@ import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.enchere.EnchereService;
 import eni.encheres.bll.retrait.RetraitService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
-import eni.encheres.bo.ArticleVendu;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
-import java.util.List;
 
 @Controller
 public class AdministrationController {

@@ -38,12 +38,15 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
     @Override
     public void sendEmail(String email) throws BusinessException {
-        BusinessException businessException = new BusinessException();
+        BusinessException be = new BusinessException();
         Utilisateur utilisateur = getUserByEmail(email);
         if (utilisateur != null) {
-            utilisateurDAO.sendEmail(utilisateur.getEmail()) ;
+            utilisateurDAO.sendEmail(utilisateur.getEmail());
             System.out.println("lien de réinitialisation : http://localhost:8080/reset-password/"+ utilisateur.getNoUtilisateur()+" email envoyé avec succès!");
-            }
+        } else {
+            be.addKey(BusinessCode.VALIDATION_EMAIL_NOT_FOUND);
+            throw be;
+        }
     }
 
     @Override
@@ -105,8 +108,8 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     @Override
     public void changePassword(Utilisateur utilisateur, String confirmationMdp, Utilisateur userForm) throws BusinessException {
         BusinessException businessException = new BusinessException();
-        boolean isValid = true;
-        isValid &= checkPassword(userForm.getMotDePasse(), confirmationMdp, businessException);
+        boolean isValid;
+        isValid = checkPassword(userForm.getMotDePasse(), confirmationMdp, businessException);
         System.out.println(utilisateur.getMotDePasse());
         if (isValid) {
             PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
