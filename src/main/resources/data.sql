@@ -169,7 +169,13 @@ IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 6) IS NULL
 IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 4) IS NULL
                                            UPDATE ARTICLES_VENDUS SET prix_vente = 35 WHERE no_article = 4;
 
+INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur)
+VALUES ('jdoe', 'Doe', 'John', 'jdoe@example.com', '0123456789', '1 rue de Paris', '75001', 'Paris', '{bcrypt}$2y$10$gwUjKPP0YsCqozDhddF4P.v2cGFB0WSaUfqkVWuOMNI16oxZ8Z936', 100, 0);
+
 INSERT INTO UTILISATEURS_MESSAGES (from_no_utilisateur, to_no_utilisateur, date_envoi, message, sujet)
 VALUES
     (1, 2, GETDATE(), 'test envoi', 'test sujet'),
-    (2, 1, GETDATE(), N'test envoi réponse', 'Re : test sujet');
+    (2, 1, GETDATE(), N'test envoi réponse', 'Re : test sujet'),
+    (3, 2, GETDATE(), 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur nisi sem, efficitur a consectetur at, feugiat vitae urna. Cras egestas ex id accumsan porta. Nunc venenatis velit ac faucibus suscipit. Quisque sit amet lacus dictum, finibus lectus eu, consequat leo. In vehicula orci id accumsan consequat. Ut rhoncus lacus a justo ultrices pellentesque. Phasellus placerat vel urna sit amet commodo. Maecenas cursus tellus purus, a varius ex porta quis. Ut ullamcorper, sem et lacinia tempor, magna ipsum porttitor ipsum, at volutpat enim metus nec nulla. Fusce venenatis ac ex at facilisis. Donec nibh risus, euismod ac euismod vitae, dapibus a quam. Ut sit amet aliquam orci, consequat elementum felis. Quisque at tortor ut dolor ornare molestie et nec augue. Integer luctus vel nibh vel viverra. Proin efficitur iaculis orci ac dapibus. 
+Donec feugiat eros turpis, a consectetur eros ornare nec. Etiam egestas tristique nisl non pretium. Cras iaculis sapien ac semper interdum. Duis ultrices viverra diam, sed laoreet urna malesuada sit amet. Curabitur sit amet fermentum erat, a faucibus eros. Vivamus fermentum sollicitudin eros pulvinar maximus. Nam pretium dignissim fringilla. Nunc faucibus ex vitae orci dignissim, a cursus turpis vestibulum. Sed urna tellus, gravida eu ex at, finibus scelerisque neque. Morbi in tellus consequat, dignissim ligula nec, gravida urna. Suspendisse tincidunt ultrices quam, sed commodo elit tempus ac. ', 'Eiusmod quas libero');
+

@@ -11,8 +11,8 @@
         </thead>
         <tbody>
         <tr th:each="message : ${messages}"
-            th:style="${type == 'received' && !message.isLu() ? 'font-weight: bold;' : ''}"
-            th:onclick="'document.location = \'/messagerie/message?id='+${message.getId()}+'\';'"
+            th:style="'cursor: pointer;' + ${type == 'received' && !message.isLu() ? 'font-weight: bold;' : ''}"
+            th:onclick="'readMessage('+${message.id}+')'"
         >
             <th th:text="${type == 'received' && !message.isLu() ? '✉️' : ' '}"></th>
             <td th:if="${type == 'received'}" th:text="${message.getSender().getPseudo()}"></td>
@@ -22,4 +22,9 @@
         </tr>
         </tbody>
     </table>
+<script>
+    function readMessage(id) {
+        document.location = "/messagerie/message?id=" + id;
+    }
+</script>
 </div>

@@ -3,7 +3,6 @@ package eni.encheres.dao.messages.impl;
 import eni.encheres.bo.Message;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.messages.MessageDAO;
-import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -12,7 +11,6 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
@@ -20,10 +18,10 @@ public class MessageDAOImpl implements MessageDAO {
     private static final String SELECTED = "id, from_no_utilisateur, to_no_utilisateur, lu, date_envoi, message, sujet, " +
             "T.no_utilisateur as recipient_no_utilisateur, T.pseudo as recipient_pseudo, T.nom as recipient_nom, T.prenom as recipient_prenom, T.email as recipient_email, T.telephone as recipient_telephone, T.rue as recipient_rue, T.code_postal as recipient_code_postal, T.ville as recipient_ville, T.credit as recipient_credit, T.administrateur as recipient_administrateur, " +
             "F.no_utilisateur as sender_no_utilisateur, F.pseudo as sender_pseudo, F.nom as sender_nom, F.prenom as sender_prenom, F.email as sender_email, F.telephone as sender_telephone, F.rue as sender_rue, F.code_postal as sender_code_postal, F.ville as sender_ville, F.credit as sender_credit, F.administrateur as sender_administrateur";
-    private static final String FIND_ALL = "SELECT "+ SELECTED +" FROM UTILISATEURS_MESSAGES INNER JOIN UTILISATEURS AS F ON from_no_utilisateur = F.no_utilisateur INNER JOIN UTILISATEURS AS T ON to_no_utilisateur = T.no_utilisateur;";
-    private static final String FIND_BY_ID = "SELECT "+ SELECTED +" FROM UTILISATEURS_MESSAGES INNER JOIN UTILISATEURS AS F ON from_no_utilisateur = F.no_utilisateur INNER JOIN UTILISATEURS AS T ON to_no_utilisateur = T.no_utilisateur WHERE ID = ?;";
-    private static final String SELECT_BY_SENDER = "SELECT "+ SELECTED +" FROM UTILISATEURS_MESSAGES INNER JOIN UTILISATEURS AS F ON from_no_utilisateur = F.no_utilisateur INNER JOIN UTILISATEURS AS T ON to_no_utilisateur = T.no_utilisateur WHERE from_no_utilisateur = ?;";
-    private static final String SELECT_BY_RECIPIENT = "SELECT "+ SELECTED +" FROM UTILISATEURS_MESSAGES INNER JOIN UTILISATEURS AS F ON from_no_utilisateur = F.no_utilisateur INNER JOIN UTILISATEURS AS T ON to_no_utilisateur = T.no_utilisateur WHERE to_no_utilisateur = ?;";
+    private static final String FIND_ALL = "SELECT "+ SELECTED +" FROM UTILISATEURS_MESSAGES INNER JOIN UTILISATEURS AS F ON from_no_utilisateur = F.no_utilisateur INNER JOIN UTILISATEURS AS T ON to_no_utilisateur = T.no_utilisateur ORDER BY date_envoi DESC;";
+    private static final String SELECT_BY_ID = "SELECT "+ SELECTED +" FROM UTILISATEURS_MESSAGES INNER JOIN UTILISATEURS AS F ON from_no_utilisateur = F.no_utilisateur INNER JOIN UTILISATEURS AS T ON to_no_utilisateur = T.no_utilisateur WHERE ID = ? ORDER BY date_envoi DESC;";
+    private static final String SELECT_BY_SENDER = "SELECT "+ SELECTED +" FROM UTILISATEURS_MESSAGES INNER JOIN UTILISATEURS AS F ON from_no_utilisateur = F.no_utilisateur INNER JOIN UTILISATEURS AS T ON to_no_utilisateur = T.no_utilisateur WHERE from_no_utilisateur = ? ORDER BY date_envoi DESC;";
+    private static final String SELECT_BY_RECIPIENT = "SELECT "+ SELECTED +" FROM UTILISATEURS_MESSAGES INNER JOIN UTILISATEURS AS F ON from_no_utilisateur = F.no_utilisateur INNER JOIN UTILISATEURS AS T ON to_no_utilisateur = T.no_utilisateur WHERE to_no_utilisateur = ? ORDER BY date_envoi DESC;";
     private static final String SELECT_TO_READ_BY_RECIPIENT = "SELECT COUNT(*) FROM UTILISATEURS_MESSAGES WHERE to_no_utilisateur = ? AND lu = '0';";
     private static final String UPDATE_MESSAGE_LU = "UPDATE UTILISATEURS_MESSAGES SET lu = 1 WHERE id = ?";
     private static final String INSERT_NEW_MESSAGE = "INSERT INTO UTILISATEURS_MESSAGES (from_no_utilisateur, to_no_utilisateur, date_envoi, message, sujet) VALUES (:sender, :recipient, GETDATE(), :message, :sujet)";
@@ -38,7 +36,7 @@ public class MessageDAOImpl implements MessageDAO {
 
     @Override
     public Message read(long id) {
-        return jdbcTemplate.queryForObject(FIND_BY_ID, new MessageRowMapper(), id);
+        return jdbcTemplate.queryForObject(SELECT_BY_ID, new MessageRowMapper(), id);
     }
 
     @Override
