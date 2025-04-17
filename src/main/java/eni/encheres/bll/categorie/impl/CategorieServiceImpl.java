@@ -137,7 +137,7 @@ public class CategorieServiceImpl implements CategorieService {
 
     private boolean validerLibelleCategorie(String libelle, BusinessException be) {
         if (libelle == null || libelle.isBlank()) {
-            be.addKey(BusinessCode.VALIDATION_ARTICLEC_ATEGORIE_LIBELLE_NULL);
+            be.addKey(BusinessCode.VALIDATION_ARTICLE_CATEGORIE_LIBELLE_NULL);
             return false;
         }
         return true;
