@@ -117,7 +117,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     @Override
     @Transactional
     public void modifierArticleVendu(ArticleVendu articleVendu) throws BusinessException {
-        articleVendu.getRetrait().setArticleVendu(consulterArticleVenduParId(articleVendu.getNoArticle()));
+        articleVendu.getRetrait().setArticleVendu(articleVendu);
         verifierArticleVendu(articleVendu);
         articleVendu.setPrixVente(0);
         articleVenduDAO.updateArticleVendu(articleVendu);
