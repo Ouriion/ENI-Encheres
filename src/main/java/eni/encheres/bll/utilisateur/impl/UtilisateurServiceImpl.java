@@ -1,6 +1,7 @@
 package eni.encheres.bll.utilisateur.impl;
 
 import eni.encheres.bll.utilisateur.UtilisateurService;
+import eni.encheres.bo.CarteBancaire;
 import eni.encheres.bo.Utilisateur;
 import eni.encheres.dao.utilisateur.UtilisateurDAO;
 import eni.encheres.exception.BusinessCode;
@@ -88,9 +89,19 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
-    public void updateUserCreditAfterPaiement(Utilisateur utilisateur, float montant) {
-        utilisateur.setCredit(utilisateur.getCredit()+montant);
-        utilisateurDAO.updateUserCredit(utilisateur);
+    public void updateUserCreditAfterPaiement(Utilisateur utilisateur, CarteBancaire carteBancaire, float montant) throws BusinessException {
+        BusinessException businessException = new BusinessException();
+        boolean isValid = true;
+        isValid &= checkCardNumber(carteBancaire.getNumeroCarte(), businessException);
+        isValid &= checkCvv(carteBancaire.getCryptogramme(), businessException);
+        isValid &= checkPaymentNotNull((carteBancaire.getMontant()), businessException);
+
+        if(isValid) {
+            utilisateur.setCredit(utilisateur.getCredit()+montant);
+            utilisateurDAO.updateUserCredit(utilisateur);
+        } else {
+            throw businessException;
+        }
     }
 
     @Override
@@ -173,6 +184,30 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     private boolean checkPassword(String password, String confirmationMdp, BusinessException businessException) {
         if(!password.equals(confirmationMdp)) {
             businessException.addKey(BusinessCode.VALIDATION_USER_PASSWORD_NOT_MATCH);
+            return false;
+        }
+        return true;
+    }
+
+    private boolean checkCardNumber(String numeroCarte, BusinessException businessException) {
+        if (numeroCarte.length() != 16) {
+            businessException.addKey(BusinessCode.VALIDATION_CARTECREDIT_NUMERO_CARTE);
+            return false;
+        }
+        return true;
+    }
+
+    private boolean checkCvv(String cvv, BusinessException businessException) {
+        if (cvv.length() != 3) {
+            businessException.addKey(BusinessCode.VALIDATION_CARTECREDIT_CRYPTOGRAMME);
+            return false;
+        }
+        return true;
+    }
+
+    private boolean checkPaymentNotNull(float montant, BusinessException businessException) {
+        if (montant <= 0 ) {
+            businessException.addKey(BusinessCode.VALIDATION_CARTECREDIT_MONTANT_NOT_NULL);
             return false;
         }
         return true;

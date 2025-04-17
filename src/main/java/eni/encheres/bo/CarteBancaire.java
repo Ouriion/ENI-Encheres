@@ -1,17 +1,32 @@
 package eni.encheres.bo;
 
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
+import static eni.encheres.exception.BusinessCode.*;
+
 public class CarteBancaire {
     private String nomTitulaire;
+
+    @NotNull
+    @Pattern(regexp = "\\d{16}", message = VALIDATION_CARTECREDIT_NUMERO_CARTE)
     private String numeroCarte;
     private String dateExpiration;
+
+    @NotNull
+    @Pattern(regexp = "\\d{3}", message = VALIDATION_CARTECREDIT_CRYPTOGRAMME)
     private String cryptogramme;
-    private Utilisateur utilisateur;
+
+    @NotNull(message = VALIDATION_CARTECREDIT_MONTANT_NOT_NULL)
+    @Positive(message = VALIDATION_CARTECREDIT_MONTANT_POSITIVE)
     private float montant;
 
     public CarteBancaire() {
     }
 
-    public CarteBancaire(String nomTitulaire, String numeroCarte, String dateExpiration, String cryptogramme, Utilisateur utilisateur, float montant) {
+    public CarteBancaire(String nomTitulaire, String numeroCarte, String dateExpiration, String cryptogramme, float montant) {
         this.nomTitulaire = nomTitulaire;
         this.numeroCarte = numeroCarte;
         this.dateExpiration = dateExpiration;
@@ -50,19 +65,22 @@ public class CarteBancaire {
         this.cryptogramme = cryptogramme;
     }
 
-    public Utilisateur getUtilisateur() {
-        return utilisateur;
-    }
-
-    public void setUtilisateur(Utilisateur utilisateur) {
-        this.utilisateur = utilisateur;
-    }
-
-    public float getMontant() {
+        public float getMontant() {
         return montant;
     }
 
     public void setMontant(float montant) {
         this.montant = montant;
+    }
+
+    @Override
+    public String toString() {
+        return "CarteBancaire{" +
+                "nomTitulaire='" + nomTitulaire + '\'' +
+                ", numeroCarte='" + numeroCarte + '\'' +
+                ", dateExpiration='" + dateExpiration + '\'' +
+                ", cryptogramme='" + cryptogramme + '\'' +
+                ", montant débité=" + montant +
+                '}';
     }
 }
