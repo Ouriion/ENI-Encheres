@@ -49,7 +49,10 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     public void initializeArticlesVenduList() {
         LocalDate TODAY = LocalDate.now();
         articlesVenduList = consulterArticles()
-                .stream().filter(articleVendu -> articleVendu.getDateFinEncheres().isAfter(TODAY) || articleVendu.getDateFinEncheres().isEqual(TODAY)).toList();
+                .stream().filter(articleVendu ->
+                        (articleVendu.getDateDebutEncheres().isAfter(TODAY) || articleVendu.getDateDebutEncheres().isEqual(TODAY)) &&
+                        (articleVendu.getDateFinEncheres().isBefore(TODAY) || articleVendu.getDateFinEncheres().isEqual(TODAY)))
+                .toList();
     }
 
     @Override
