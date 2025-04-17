@@ -9,9 +9,7 @@ import eni.encheres.bo.Retrait;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import eni.encheres.exception.BusinessCode;
 import eni.encheres.exception.BusinessException;
-import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
-import eni.encheres.bo.Categorie;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
@@ -50,8 +48,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         LocalDate TODAY = LocalDate.now();
         articlesVenduList = consulterArticles()
                 .stream().filter(articleVendu ->
-                        (articleVendu.getDateDebutEncheres().isAfter(TODAY) || articleVendu.getDateDebutEncheres().isEqual(TODAY)) &&
-                        (articleVendu.getDateFinEncheres().isBefore(TODAY) || articleVendu.getDateFinEncheres().isEqual(TODAY)))
+                        (articleVendu.getDateDebutEncheres().isAfter(TODAY) || articleVendu.getDateDebutEncheres().isEqual(TODAY)))
                 .toList();
     }
 
