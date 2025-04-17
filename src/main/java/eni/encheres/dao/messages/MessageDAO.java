@@ -14,5 +14,5 @@ public interface MessageDAO extends Dao<Message> {
     List<Message> findAllBySender(long senderId);
     int findMessageToReadByRecipient(long recipientId);
     void updateMessageLu(long idMessage);
-
+    void insertMessage(Message message);
 }

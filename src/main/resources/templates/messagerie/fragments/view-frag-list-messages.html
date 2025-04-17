@@ -11,13 +11,13 @@
         </thead>
         <tbody>
         <tr th:each="message : ${messages}"
-            th:style="${!message.isLu() ? 'font-weight: bold;' : ''}"
+            th:style="${type == 'Reçus' && !message.isLu() ? 'font-weight: bold;' : ''}"
             th:onclick="'document.location = \'/messagerie/message?id='+${message.getId()}+'\'; document.getElementById(\'v-pills-read\').click();'"
         >
-            <th th:text="${message.isLu() ? ' ' : '✉️'}"></th>
+            <th th:text="${type == 'Reçus' && !message.isLu() ? '✉️' : ' '}"></th>
             <td th:text="${message.getSender().getPseudo()}"></td>
             <td th:text="${message.getSujet()}"></td>
-            <td th:text="${#temporals.format(message.getDateEnvoi(), 'dd-MM-yyyy HH:mm:ss')}"></td>
+            <td th:text="${#temporals.format(message.getDateEnvoi(), 'dd-MM-yyyy, HH:mm')}"></td>
         </tr>
         </tbody>
     </table>

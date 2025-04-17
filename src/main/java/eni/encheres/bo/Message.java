@@ -4,17 +4,17 @@ import java.time.LocalDateTime;
 
 public class Message {
     private long id;
-    private Utilisateur from_utilisateur;
-    private Utilisateur to_utilisateur;
+    private Utilisateur sender;
+    private Utilisateur recipient;
     private boolean lu;
     private LocalDateTime date_envoi;
     private String sujet;
     private String message;
 
-    public Message(long id, Utilisateur from_utilisateur, Utilisateur to_utilisateur, boolean lu, LocalDateTime date_envoi, String sujet, String message) {
+    public Message(long id, Utilisateur sender, Utilisateur recipient, boolean lu, LocalDateTime date_envoi, String sujet, String message) {
         this.id = id;
-        this.from_utilisateur = from_utilisateur;
-        this.to_utilisateur = to_utilisateur;
+        this.sender = sender;
+        this.recipient = recipient;
         this.lu = lu;
         this.date_envoi = date_envoi;
         this.sujet = sujet;
@@ -32,19 +32,19 @@ public class Message {
     }
 
     public Utilisateur getSender() {
-        return from_utilisateur;
+        return sender;
     }
 
     public void setSender(Utilisateur from_utilisateur) {
-        this.from_utilisateur = from_utilisateur;
+        this.sender = from_utilisateur;
     }
 
     public Utilisateur getRecipient() {
-        return to_utilisateur;
+        return recipient;
     }
 
     public void setRecipient(Utilisateur to_utilisateur) {
-        this.to_utilisateur = to_utilisateur;
+        this.recipient = to_utilisateur;
     }
 
     public boolean isLu() {
@@ -82,8 +82,8 @@ public class Message {
     @Override
     public String toString() {
         return "Message{" +
-                "from_utilisateur=" + from_utilisateur +
-                ", to_utilisateur=" + to_utilisateur +
+                "from_utilisateur=" + sender +
+                ", to_utilisateur=" + recipient +
                 ", lu=" + lu +
                 ", date_envoi=" + date_envoi +
                 ", sujet='" + sujet + '\'' +

@@ -4,12 +4,11 @@ import eni.encheres.bll.message.MessageService;
 import eni.encheres.bll.utilisateur.UtilisateurService;
 import eni.encheres.bo.Message;
 import eni.encheres.bo.Utilisateur;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -41,11 +40,27 @@ public class MessagerieController {
         return "redirect:/messagerie";
     }
 
+    @PostMapping("nouveau-message")
+    public String nouveauMessage(
+            @ModelAttribute("utilisateurConnecte") Utilisateur connected,
+            @ModelAttribute("newMessage") Message newMessage
+    ) {
+        Utilisateur expediteur = utilisateurService.getUserById(connected.getNoUtilisateur());
+        newMessage.setSender(expediteur);
+        messageService.sendMessage(newMessage);
+        System.out.println("Message envoyé : '" + newMessage.getSujet() + "' de " + newMessage.getSender().getPseudo() + " à " + newMessage.getRecipient().getPseudo());
+        return "redirect:/messagerie";
+    }
+
     @GetMapping("message")
     public String getMessage(
             RedirectAttributes redirectAttributes,
-            @RequestParam("id") String idMessage
+            @RequestParam("id") String idMessage,
+            @ModelAttribute("countMessage") int countMessage
     ) {
+        if(idMessage == null || idMessage.isEmpty()) {
+            return "redirect:/messagerie";
+        }
         messageService.setLu(Integer.parseInt(idMessage));
         redirectAttributes.addFlashAttribute("readMessage", messageService.getMessageById(Integer.parseInt(idMessage)));
         return "redirect:/messagerie";

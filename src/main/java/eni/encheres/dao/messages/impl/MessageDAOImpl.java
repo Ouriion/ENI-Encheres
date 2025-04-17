@@ -6,6 +6,7 @@ import eni.encheres.dao.messages.MessageDAO;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -23,13 +24,16 @@ public class MessageDAOImpl implements MessageDAO {
     private static final String FIND_BY_ID = "SELECT "+ SELECTED +" FROM UTILISATEURS_MESSAGES INNER JOIN UTILISATEURS AS F ON from_no_utilisateur = F.no_utilisateur INNER JOIN UTILISATEURS AS T ON to_no_utilisateur = T.no_utilisateur WHERE ID = ?;";
     private static final String SELECT_BY_SENDER = "SELECT "+ SELECTED +" FROM UTILISATEURS_MESSAGES INNER JOIN UTILISATEURS AS F ON from_no_utilisateur = F.no_utilisateur INNER JOIN UTILISATEURS AS T ON to_no_utilisateur = T.no_utilisateur WHERE from_no_utilisateur = ?;";
     private static final String SELECT_BY_RECIPIENT = "SELECT "+ SELECTED +" FROM UTILISATEURS_MESSAGES INNER JOIN UTILISATEURS AS F ON from_no_utilisateur = F.no_utilisateur INNER JOIN UTILISATEURS AS T ON to_no_utilisateur = T.no_utilisateur WHERE to_no_utilisateur = ?;";
-    private static final String SELECT_TO_READ_BY_RECIPIENT = "SELECT COUNT(*) FROM UTILISATEURS_MESSAGES WHERE from_no_utilisateur = ? AND lu = '0';";
+    private static final String SELECT_TO_READ_BY_RECIPIENT = "SELECT COUNT(*) FROM UTILISATEURS_MESSAGES WHERE to_no_utilisateur = ? AND lu = '0';";
     private static final String UPDATE_MESSAGE_LU = "UPDATE UTILISATEURS_MESSAGES SET lu = 1 WHERE id = ?";
+    private static final String INSERT_NEW_MESSAGE = "INSERT INTO UTILISATEURS_MESSAGES (from_no_utilisateur, to_no_utilisateur, date_envoi, message, sujet) VALUES (:sender, :recipient, GETDATE(), :message, :sujet)";
 
     private final JdbcTemplate jdbcTemplate;
+    private final NamedParameterJdbcTemplate namedParameterJdbcTemplate;
 
-    public MessageDAOImpl(JdbcTemplate jdbcTemplate) {
+    public MessageDAOImpl(JdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedParameterJdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
+        this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
     }
 
     @Override
@@ -62,6 +66,17 @@ public class MessageDAOImpl implements MessageDAO {
     @Override
     public void updateMessageLu(long idMessage) {
         jdbcTemplate.update(UPDATE_MESSAGE_LU, idMessage);
+    }
+
+    @Override
+    public void insertMessage(Message message) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("sender", message.getSender().getNoUtilisateur());
+        params.addValue("recipient", message.getRecipient().getNoUtilisateur());
+        params.addValue("message", message.getMessage());
+        params.addValue("sujet", message.getSujet());
+
+        namedParameterJdbcTemplate.update(INSERT_NEW_MESSAGE, params);
     }
 
     static class MessageRowMapper implements RowMapper<Message> {

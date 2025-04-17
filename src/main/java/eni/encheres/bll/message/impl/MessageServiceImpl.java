@@ -45,4 +45,9 @@ public class MessageServiceImpl implements MessageService {
     public void setLu(long idMessage) {
         messageDAO.updateMessageLu(idMessage);
     }
+
+    @Override
+    public void sendMessage(Message newMessage) {
+        messageDAO.insertMessage(newMessage);
+    }
 }
