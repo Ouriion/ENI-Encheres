@@ -173,7 +173,7 @@ IF (SELECT prix_vente FROM ARTICLES_VENDUS WHERE no_article = 4) IS NULL
                                            UPDATE ARTICLES_VENDUS SET prix_vente = 35 WHERE no_article = 4;
 
 INSERT INTO UTILISATEURS (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur)
-VALUES ('jdoe', 'Doe', 'John', 'jdoe@example.com', '0123456789', '1 rue de Paris', '75001', 'Paris', '{bcrypt}$2y$10$gwUjKPP0YsCqozDhddF4P.v2cGFB0WSaUfqkVWuOMNI16oxZ8Z936', 100, 0);
+VALUES ('dingo', 'Goof', 'Dingo', 'jdoe@example.com', '0123456789', '1 rue de Paris', '75001', 'Paris', '{bcrypt}$2y$10$zFK1jvO.cZYa6lMOpvFfIeIrgq67izgtepaEz5fK5mQSxSmUQHiOy', 100, 0);
 
 INSERT INTO UTILISATEURS_MESSAGES (from_no_utilisateur, to_no_utilisateur, date_envoi, message, sujet)
 VALUES

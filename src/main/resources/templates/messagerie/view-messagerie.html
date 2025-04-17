@@ -10,7 +10,7 @@
     <div style="text-align: right; margin: 10px">
         <a role="button" class="btn btn-secondary justify-content-center" href="messagerie/nouveau-message" th:text="#{eni-encheres.messagerie.nouveau}"></a>
     </div>
-    <div class="d-flex align-items-start">
+    <div class="d-flex align-items-start" id="messagerie">
         <div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
             <button th:text="#{eni-encheres.messagerie.messages}"
                     th:class="'nav-link ' + ${readMessage == null && newMessage == null ? 'active' : ''}"
