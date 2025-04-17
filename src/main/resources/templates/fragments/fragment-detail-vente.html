@@ -136,28 +136,44 @@
             </div>
         </div>
         <div class="mt-5 mx-auto text-align-center">
+            <!-- Bouton pour tout le monde à n'importe quel moment : retourne à la liste des ventes -->
             <a data-th-href="@{/}"
                data-th-text="#{eni-encheres.details-vente.bouton-back}"
                class="btn btn-primary btn-back m-2"
             ></a>
+            <!-- Bouton pour le vendeur avant le début de la vente : modifier la vente -->
             <a data-th-href="@{/modifier-vente(id=${articleVendu.noArticle})}"
                class="btn btn-warning m-2"
                data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}"
                data-th-text="#{eni-encheres.details-vente.bouton-modifier-vente}">
             </a>
+            <!-- Bouton pour le vendeur avant le début de la vente : annuler la vente -->
             <a data-th-href="'annuler-vente?id='+${articleVendu.noArticle}"
                class="btn btn-danger m-2"
                data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}"
                data-th-text="#{eni-encheres.details-vente.bouton-annuler-vente}">
             </a>
+            <!-- Bouton pour l'acheteur qui a fait l'enchère la plus haute : valider le retrait -->
             <a data-th-href="@{/finaliser-vente(id=${articleVendu.noArticle})}"
                class="btn btn-success m-2"
                data-th-if="${
+               derniereEnchere != null &&
                articleVendu.getDateFinEncheres() < dateDuJour &&
                utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur() &&
                articleVendu.getEtatVente() != 'terminée'
                }"
                data-th-text="#{eni-encheres.details-vente.bouton-valider-retrait}">
+            </a>
+            <!-- Bouton pour le vendeur quand pas d'enchères : terminer la vente -->
+            <a data-th-href="@{/finaliser-vente(id=${articleVendu.noArticle})}"
+               class="btn btn-success m-2"
+               data-th-if="${
+               derniereEnchere == null &&
+               articleVendu.getDateFinEncheres() < dateDuJour &&
+               utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur() &&
+               articleVendu.getEtatVente() != 'terminée'
+               }"
+               data-th-text="#{eni-encheres.details-vente.bouton-terminer-vente}">
             </a>
         </div>
         <output></output>
