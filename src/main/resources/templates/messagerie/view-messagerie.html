@@ -22,10 +22,10 @@
         </div>
         <div class="tab-content" id="v-pills-tabContent">
             <div th:class="'tab-pane fade ' + ${readMessage == null && newMessage == null ? 'show active' : ''}" id="v-pills-list-messages" role="tabpanel" aria-labelledby="v-pills-list-messages-tab" tabindex="0">
-                <span th:replace="~{/messagerie/fragments/view-frag-list-messages :: list-messages(${received}, 'Reçus')}"></span>
+                <span th:replace="~{/messagerie/fragments/view-frag-list-messages :: list-messages(${received}, 'received')}"></span>
             </div>
             <div class="tab-pane fade" id="v-pills-envoyes" role="tabpanel" aria-labelledby="v-pills-envoyes-tab" tabindex="0">
-                <span th:replace="~{/messagerie/fragments/view-frag-list-messages :: list-messages(${sent}, 'Envoyés')}"></span>
+                <span th:replace="~{/messagerie/fragments/view-frag-list-messages :: list-messages(${sent}, 'sent')}"></span>
             </div>
             <div th:if="${readMessage != null || newMessage != null}" th:class="'tab-pane fade ' + ${readMessage != null || newMessage != null ? 'show active' : ''}" id="v-pills-read" role="tabpanel" aria-labelledby="v-pills-read-tab" tabindex="0">
                 <span th:replace="~{/messagerie/fragments/view-frag-message}"></span>

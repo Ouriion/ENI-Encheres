@@ -30,7 +30,7 @@ public class MessagerieController {
     ) {
         model.addAttribute("sent", messageService.getMessagesBySender(utilisateurConnecte.getNoUtilisateur()));
         model.addAttribute("received", messageService.getMessagesByRecipient(utilisateurConnecte.getNoUtilisateur()));
-        return "messagerie/view-list-messages.html";
+        return "messagerie/view-messagerie.html";
     }
 
     @GetMapping("nouveau-message")
