@@ -3,19 +3,27 @@
     <h1 data-th-if="${articleVendu.getDateFinEncheres() >= dateDuJour}" class="mb-5 mt-5" data-th-text="#{eni-encheres.details-vente.h1-vente-non-finie}"></h1>
     <h1 data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour &&
                     derniereEnchere != null &&
-                    utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur()}"
+                    utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur() &&
+                    articleVendu.getEtatVente() == 'en cours'
+                    }"
         class="mb-5 mt-5"
         data-th-text="#{eni-encheres.details-vente.h1-vente-finie-remportee}">
     </h1>
     <h1 data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour &&
                     derniereEnchere != null &&
-                    utilisateur.getNoUtilisateur() != derniereEnchere.getUtilisateur().getNoUtilisateur()}"
+                    utilisateur.getNoUtilisateur() != derniereEnchere.getUtilisateur().getNoUtilisateur() &&
+                    articleVendu.getEtatVente() == 'en cours'
+                    }"
         class="mb-5 mt-5"
         data-th-text="${derniereEnchere.getUtilisateur().getPseudo()} + ' ' + #{eni-encheres.details-vente.h1-vente-finie-non-remportee}">
     </h1>
     <h1 data-th-if="${articleVendu.getDateFinEncheres() < dateDuJour && derniereEnchere == null}"
         class="mb-5 mt-5"
         data-th-text="#{eni-encheres.details-vente.h1-vente-finie-aucune-enchere}">
+    </h1>
+    <h1 data-th-if="${articleVendu.getEtatVente() == 'terminée'}"
+        class="mb-5 mt-5"
+        data-th-text="#{eni-encheres.details-vente.h1-vente-finalisee}">
     </h1>
     <p class="alert alert-primary text-center mb-4"
        data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour}"
@@ -30,7 +38,7 @@
                      class="img-fluid rounded shadow-sm" style="max-height: 300px;">
             </div>
 
-            <div class="col-md-5col-xl-5">
+            <div class="col-md-5 col-xl-5">
                 <div class="mb-3 text-align-center">
                     <h3 data-th-text="${articleVendu.getNomArticle()}"></h3>
                 </div>
@@ -141,6 +149,15 @@
                class="btn btn-danger m-2"
                data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}"
                data-th-text="#{eni-encheres.details-vente.bouton-annuler-vente}">
+            </a>
+            <a data-th-href="@{/finaliser-vente(id=${articleVendu.noArticle})}"
+               class="btn btn-success m-2"
+               data-th-if="${
+               articleVendu.getDateFinEncheres() < dateDuJour &&
+               utilisateur.getNoUtilisateur() == derniereEnchere.getUtilisateur().getNoUtilisateur() &&
+               articleVendu.getEtatVente() != 'terminée'
+               }"
+               data-th-text="#{eni-encheres.details-vente.bouton-valider-retrait}">
             </a>
         </div>
         <output></output>
