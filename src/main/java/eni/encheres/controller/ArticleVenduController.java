@@ -17,7 +17,6 @@ import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bll.enchere.EnchereService;
 import eni.encheres.bo.*;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -36,7 +35,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import java.sql.SQLOutput;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -350,6 +348,8 @@ public class ArticleVenduController {
             Model model
     ) {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
+        List<Categorie> categories = categorieService.consulterCategories();
+        model.addAttribute("categories", categories);
         model.addAttribute("utilisateur", utilisateurConnecte);
         model.addAttribute("dateDuJour", LocalDate.now());
         model.addAttribute("articleVendu", articleVendu);
@@ -369,6 +369,9 @@ public class ArticleVenduController {
     ) {
         articleVendu.setUtilisateur(utilisateurConnecte);
         articleVendu.setNoArticle(idArticleVendu);
+
+        List<Categorie> categories = categorieService.consulterCategories();
+        model.addAttribute("categories", categories);
 
         if (photo != null && !photo.isEmpty()) {
             try {
@@ -436,6 +439,8 @@ public class ArticleVenduController {
     }
 
     private void addAttributesToModelForDetailsVente(Model model, List<EncherisseurDTO> encherisseurDTOList, Utilisateur utilisateurConnecte, float minValue, ArticleVendu articleVendu, Enchere derniereEnchere) {
+        List<Categorie> categories = categorieService.consulterCategories();
+        model.addAttribute("categories", categories);
         model.addAttribute("encherisseurs", encherisseurDTOList);
         model.addAttribute("minValue", minValue);
         model.addAttribute("articleVendu", articleVendu);
