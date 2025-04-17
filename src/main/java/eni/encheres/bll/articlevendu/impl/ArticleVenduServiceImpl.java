@@ -196,6 +196,12 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
             be.addKey(BusinessCode.VALIDATION_ARTICLE_DDENCH_NULL);
             return false;
         }
+
+        if (dateDebutEncheres.isBefore(LocalDate.now())) {
+            be.addKey(BusinessCode.VALIDATION_ARTICLE_DDENCH_BEFORE_TODAY);
+            return false;
+        }
+
         return true;
     }
 
