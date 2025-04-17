@@ -1,7 +1,6 @@
 package eni.encheres.dao.utilisateur.impl;
 
 import eni.encheres.bo.Utilisateur;
-import eni.encheres.dao.articlevendu.impl.ArticleVenduDAOImpl;
 import eni.encheres.dao.utilisateur.UtilisateurDAO;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.RowMapper;
@@ -78,40 +77,15 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
 
 @Override
 public void insertUser(Utilisateur utilisateur) {
-    MapSqlParameterSource params = new MapSqlParameterSource();
-    params.addValue("pseudo", utilisateur.getPseudo());
-    params.addValue("nom", utilisateur.getNom());
-    params.addValue("prenom", utilisateur.getPrenom());
-    params.addValue("email", utilisateur.getEmail());
-    params.addValue("telephone", utilisateur.getTelephone());
-        params.addValue("rue", utilisateur.getRue());
-        params.addValue("code_postal", utilisateur.getCodePostal());
-        params.addValue("ville", utilisateur.getVille());
-        params.addValue("mot_de_passe", utilisateur.getMotDePasse());
-        params.addValue("credit", utilisateur.getCredit());
-        params.addValue("administrateur", utilisateur.isAdministrateur());
-
+        MapSqlParameterSource params = getUserMapRow(utilisateur);
         jdbcTemplate.update(INSERT_USER, params);
     }
 
     @Override
     public void updateUser(Utilisateur utilisateur) {
-        MapSqlParameterSource params = new MapSqlParameterSource();
-        params.addValue("pseudo", utilisateur.getPseudo());
-        params.addValue("nom", utilisateur.getNom());
-        params.addValue("prenom", utilisateur.getPrenom());
-        params.addValue("email", utilisateur.getEmail());
-        params.addValue("telephone", utilisateur.getTelephone());
-        params.addValue("rue", utilisateur.getRue());
-        params.addValue("code_postal", utilisateur.getCodePostal());
-        params.addValue("ville", utilisateur.getVille());
-        params.addValue("mot_de_passe", utilisateur.getMotDePasse());
-        params.addValue("administrateur", utilisateur.isAdministrateur());
-
+        MapSqlParameterSource params = getUserMapRow(utilisateur);
         params.addValue("id", utilisateur.getNoUtilisateur());
-
         jdbcTemplate.update(UPDATE_USER_PROFILE, params);
-
     }
 
     @Override
@@ -176,5 +150,21 @@ public void insertUser(Utilisateur utilisateur) {
 
             return user;
         }
+    }
+
+    private MapSqlParameterSource getUserMapRow(Utilisateur utilisateur) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("pseudo", utilisateur.getPseudo());
+        params.addValue("nom", utilisateur.getNom());
+        params.addValue("prenom", utilisateur.getPrenom());
+        params.addValue("email", utilisateur.getEmail());
+        params.addValue("telephone", utilisateur.getTelephone());
+        params.addValue("rue", utilisateur.getRue());
+        params.addValue("code_postal", utilisateur.getCodePostal());
+        params.addValue("ville", utilisateur.getVille());
+        params.addValue("mot_de_passe", utilisateur.getMotDePasse());
+        params.addValue("administrateur", utilisateur.isAdministrateur());
+
+        return params;
     }
 }

@@ -20,8 +20,11 @@ import javax.sql.DataSource;
 @Profile("dev")
 public class SpringSecurityConfiguration {
 
-    @Autowired
-    private CustomAuthenticationSuccessHandler successHandler;
+    private final CustomAuthenticationSuccessHandler successHandler;
+
+    public SpringSecurityConfiguration(CustomAuthenticationSuccessHandler successHandler) {
+        this.successHandler = successHandler;
+    }
 
     @Bean
     UserDetailsManager userDetailsManager(DataSource dataSource) {

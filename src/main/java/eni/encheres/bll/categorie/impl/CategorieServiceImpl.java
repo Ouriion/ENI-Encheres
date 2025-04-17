@@ -11,8 +11,11 @@ import java.util.List;
 @Service
 public class CategorieServiceImpl implements CategorieService {
 
-    @Autowired
-    private CategorieDAO categorieDAO;
+    private final CategorieDAO categorieDAO;
+
+    public CategorieServiceImpl(CategorieDAO categorieDAO) {
+        this.categorieDAO = categorieDAO;
+    }
 
     @Override
     public List<Categorie> consulterCategories() {

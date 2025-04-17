@@ -4,7 +4,6 @@ import eni.encheres.bo.Utilisateur;
 import eni.encheres.exception.BusinessException;
 
 import java.util.List;
-import java.util.Map;
 
 public interface UtilisateurDAO {
     Utilisateur findUserByPseudo(String pseudo);
