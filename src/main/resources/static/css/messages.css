@@ -1,0 +1,18 @@
+
+.tab-content {
+    width: 100%;
+    background-color: #ffffff73;
+    padding: 1em;
+    border-radius: 8px;
+}
+
+#messagerie {
+    .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+        color: var(--selective-yellow) !important;
+        background-color: var(--prussian-blue) !important;
+    }
+
+    .nav-pills .nav-link {
+        color: var(--prussian-blue) !important;
+    }
+}
