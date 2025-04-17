@@ -5,3 +5,12 @@
     padding: 1em;
     border-radius: 8px;
 }
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    color: var(--selective-yellow);
+    background-color: var(--prussian-blue);
+}
+
+.nav-pills .nav-link {
+    color: var(--prussian-blue);
+}

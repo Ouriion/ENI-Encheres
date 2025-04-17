@@ -1,12 +1,12 @@
 <div class="container mb-3" data-th-fragment="list-messages(messages, type)">
-    <h2  th:text="${type == 'received' ? 'Reçus' : 'Envoyés'}"></h2>
+    <h2  th:text="${type == 'received'} ? #{eni-encheres.messagerie.recus} : #{eni-encheres.messagerie.envois}"></h2>
     <table class="table">
         <thead>
         <tr>
             <th scope="col"></th>
-            <th scope="col" th:text="${type == 'received' ? 'Expéditeur' : 'Destinataire'}"></th>
-            <th scope="col">Sujet</th>
-            <th scope="col" th:text="'Date d' + ${type == 'received' ? 'e réception' : '&#x27;'envoi'}"></th>
+            <th scope="col" th:text="${type == 'received'} ? #{eni-encheres.messagerie.expediteur} : #{eni-encheres.messagerie.destinataire}"></th>
+            <th scope="col" th:text="#{eni-encheres.messagerie.subject}"></th>
+            <th scope="col" th:text="${type == 'received'} ? #{eni-encheres.messagerie.date-reception} : #{eni-encheres.messagerie.date-envoi}"></th>
         </tr>
         </thead>
         <tbody>

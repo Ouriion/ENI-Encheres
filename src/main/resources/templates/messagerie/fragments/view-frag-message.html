@@ -5,9 +5,9 @@
         data-th-object="${newMessage}"
         method="POST">
     <fieldset>
-      <legend th:if="${newMessage != null}">Envoyer un message</legend>
+      <legend th:if="${newMessage != null}" th:text="#{eni-encheres.messagerie.nouveau.legend}"></legend>
       <div class="mb-3">
-        <label th:if="${newMessage != null}" for="sentMessageSelect" class="form-label" style="font-weight: bold">Destinataire</label>
+        <label th:if="${newMessage != null}" for="sentMessageSelect" class="form-label" style="font-weight: bold" th:text="#{eni-encheres.messagerie.destinataire}"></label>
         <select th:if="${newMessage != null}" id="sentMessageSelect" name="sentMessageDestinataire" class="form-select">
           <option th:each="destinataire : ${destinataires}"
                   th:value="${destinataire.noUtilisateur}"
@@ -16,28 +16,29 @@
                   th:if="${destinataire.getNoUtilisateur() != utilisateurConnecte.getNoUtilisateur()}"></option>
         </select>
         <p th:if="${readMessage != null}">
-          <span style="font-weight: bold" th:text="'De '"></span>
+          <span style="font-weight: bold" th:text="#{eni-encheres.messagerie.nouveau.de} + ' '"></span>
           <a th:href="'/profile?user=' + ${readMessage.getSender().getPseudo()}" th:text="${readMessage.getSender().getPseudo()} + (${readMessage.getSender().getNoUtilisateur() == utilisateurConnecte.getNoUtilisateur()} ? ' (moi)' : '')"></a>
-          <span style="font-weight: bold" th:text="' à '"></span>
+          <span style="font-weight: bold" th:text="' '+ #{eni-encheres.messagerie.nouveau.a} + ' '"></span>
           <a th:href="'/profile?user=' + ${readMessage.getRecipient().getPseudo()}" th:text="${readMessage.getRecipient().getPseudo()} + (${readMessage.getRecipient().getNoUtilisateur() == utilisateurConnecte.getNoUtilisateur()} ? ' (moi)' : '')"></a>
         </p>
       </div>
       <div class="mb-3">
-        <label th:if="${newMessage != null}" for="sentMessageTextInput" class="form-label" style="font-weight: bold">Sujet</label>
-        <input th:if="${newMessage != null}" type="text" id="sentMessageTextInput" class="form-control" th:field="*{sujet}" required placeholder="Ecrivez le sujet ici...">
+        <label th:if="${newMessage != null}" for="sentMessageTextInput" class="form-label" style="font-weight: bold" th:text="#{eni-encheres.messagerie.nouveau.sujet}"></label>
+        <input th:if="${newMessage != null}" type="text" id="sentMessageTextInput" class="form-control" th:field="*{sujet}" required th:placeholder="#{eni-encheres.messagerie.nouveau.sujet.placeholder}">
         <p th:if="${readMessage != null}">
-          <span style="font-weight: bold" th:text="'Sujet : '"></span>
+          <span style="font-weight: bold" th:text="#{eni-encheres.messagerie.nouveau.sujet} + ' : '"></span>
           <span th:text="${readMessage.getSujet()}"></span>
         </p>
       </div>
       <div class="mb-3">
-        <label for="sentMessageTextarea" style="font-weight: bold" class="form-label">Message</label>
-        <textarea th:if="${newMessage != null}" style="min-height: 15rem" id="sentMessageTextarea" required th:field="*{message}" class="form-control" placeholder="Ecrivez le message ici..."></textarea>
+        <label for="sentMessageTextarea" style="font-weight: bold" class="form-label" th:text="#{eni-encheres.messagerie.nouveau.message}"></label>
+        <textarea th:if="${newMessage != null}" style="min-height: 15rem" id="sentMessageTextarea" required th:field="*{message}" class="form-control" th:placeholder="#{eni-encheres.messagerie.nouveau.message.placeholder}"></textarea>
         <textarea th:if="${readMessage != null}" readonly style="min-height: 15rem" class="form-control" th:text="${readMessage.getMessage()}"></textarea>
       </div>
-        <button th:if="${newMessage != null}" type="submit" class="btn btn-primary">Envoyer</button>
-        <a role="button" th:if="${readMessage != null}" class="btn btn-primary"
-           th:href="'messagerie/nouveau-message?sujet=' + ${readMessage.getSujet()} + '&destinataire=' + ${readMessage.getSender().getNoUtilisateur()} + '&type=re'">Répondre</a>
+        <button th:if="${newMessage != null}" type="submit" class="btn btn-success" th:text="#{eni-encheres.messagerie.nouveau.btn.envoi}"></button>
+        <a role="button" th:if="${readMessage != null}" class="btn btn-success"
+           th:href="'messagerie/nouveau-message?sujet=' + ${readMessage.getSujet()} + '&destinataire=' + ${readMessage.getSender().getNoUtilisateur()} + '&type=re'"
+           th:text="#{eni-encheres.messagerie.nouveau.btn.reponse}"></a>
     </fieldset>
   </form>
 </div>

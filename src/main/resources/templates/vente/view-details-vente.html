@@ -153,6 +153,12 @@
                     data-th-if="${articleVendu.getDateDebutEncheres() > dateDuJour && utilisateur.getNoUtilisateur() == articleVendu.getUtilisateur().getNoUtilisateur()}"
                     data-th-text="#{eni-encheres.details-vente.annuler-vente}">
             </a>
+            <a
+                    class="btn btn-primary"
+                    data-th-if="${utilisateur.getNoUtilisateur() != articleVendu.getUtilisateur().getNoUtilisateur()}"
+                    th:href="'messagerie/nouveau-message?sujet=' + ${articleVendu.getNomArticle()} + '&destinataire=' + ${articleVendu.getUtilisateur().getNoUtilisateur()} + '&type=apropos'"
+                    th:text="#{eni-encheres.details-vente.contact}">
+            </a>
         </div>
         <output></output>
     </div>
