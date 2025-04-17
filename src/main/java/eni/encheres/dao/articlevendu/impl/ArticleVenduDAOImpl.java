@@ -19,7 +19,7 @@ import java.util.List;
 @Repository
 public class ArticleVenduDAOImpl implements ArticleVenduDAO {
 
-    private static final String SELECTED = "A.no_article, nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, C.no_categorie, C.libelle, U.no_utilisateur, pseudo, nom, prenom, email, telephone, rue, code_postal, ville, U.credit, administrateur";
+    private static final String SELECTED = "A.no_article, nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, etat_vente, prix_vente, C.no_categorie, C.libelle, U.no_utilisateur, pseudo, nom, prenom, email, telephone, rue, code_postal, ville, U.credit, administrateur";
     private static final String SELECT_ALL = "SELECT " + SELECTED + " FROM ARTICLES_VENDUS A INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie ORDER BY date_fin_encheres;";
     private static final String SELECT_BY_ID = "SELECT * FROM ARTICLES_VENDUS A INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie INNER JOIN RETRAITS R ON A.no_article = R.no_article WHERE A.no_article = :id";
     private static final String SELECT_ONGOING_BY_ENCHEREUR = "SELECT DISTINCT " + SELECTED + " FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie WHERE E.no_utilisateur = :enchereur AND (date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE));";
@@ -27,13 +27,13 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     private static final String SELECT_BY_VENDEUR_TERMINE = "SELECT "+ SELECTED + " FROM ARTICLES_VENDUS A INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie WHERE A.no_utilisateur = :vendeur AND date_fin_encheres < CAST(GETDATE() AS DATE);";
     private static final String SELECT_BY_VENDEUR_ENCOURS = "SELECT " + SELECTED + " FROM ARTICLES_VENDUS A INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie WHERE A.no_utilisateur = :vendeur AND (date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE));";
     private static final String SELECT_BY_VENDEUR_NONDEBUTE = "SELECT "+ SELECTED + " FROM ARTICLES_VENDUS A INNER JOIN UTILISATEURS U ON A.no_utilisateur = U.no_utilisateur INNER JOIN CATEGORIES C ON A.no_categorie = C.no_categorie WHERE A.no_utilisateur = :vendeur AND date_debut_encheres > CAST(GETDATE() AS DATE);";
-    private static final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente,  no_utilisateur, no_categorie) VALUES (:nomArticle, :description, :dateDebutEncheres, :dateFinEncheres, :miseAPrix, :prixVente, :noUtilisateur,:noCategorie)";
+    private static final String INSERT = "INSERT INTO ARTICLES_VENDUS(nom_article, description, date_debut_encheres, date_fin_encheres, prix_initial, prix_vente, etat_vente, no_utilisateur, no_categorie) VALUES (:nomArticle, :description, :dateDebutEncheres, :dateFinEncheres, :miseAPrix, :prixVente, :etatVente , :noUtilisateur,:noCategorie)";
     private static final String UPDATE_PRICE = "UPDATE ARTICLES_VENDUS SET prix_vente = :prix_vente WHERE no_article = :no_article";
     private static final String UPDATE_ARTICLE = "UPDATE ARTICLES_VENDUS SET nom_article = :nomArticle, description = :description, date_debut_encheres = :dateDebutEncheres, date_fin_encheres = :dateFinEncheres, prix_initial = :miseAPrix, prix_vente = :prixVente, no_utilisateur = :noUtilisateur, no_categorie = :noCategorie WHERE no_article = :idArticle";
     private static final String DELETE_ENCOURS_BY_VENDEUR = "DELETE FROM ARTICLES_VENDUS WHERE no_utilisateur = :no_utilisateur AND (date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE))";
     private static final String DELETE_BY_NUM = "DELETE FROM ARTICLES_VENDUS WHERE no_article = :no_article";
     private static final String DELETE_BY_VENDEUR = "DELETE FROM ARTICLES_VENDUS WHERE no_utilisateur = :no_utilisateur";
-    private static final String SELECT_ALL_BY_VENDEUR = "SELECT no_article FROM ARTICLES_VENDUS WHERE no_utilisateur = :no_utilisateur";
+    private static final String UPDATE_ETAT_VENTE = "UPDATE ARTICLES_VENDUS SET etat_vente = :etatVente WHERE no_article = :idArticle";
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -137,10 +137,11 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
     }
 
     @Override
-    public List<ArticleVendu> getAllArticlesByVendeur(long idVendeur) {
+    public void updateStateVente(ArticleVendu articleVendu) {
         MapSqlParameterSource params = new MapSqlParameterSource();
-        params.addValue("no_utilisateur", idVendeur);
-        return this.namedParameterJdbcTemplate.query(SELECT_ALL_BY_VENDEUR, params, new ArticleVenduCourtRowMapper());
+        params.addValue("idArticle", articleVendu.getNoArticle());
+        params.addValue("etatVente", articleVendu.getEtatVente());
+        this.namedParameterJdbcTemplate.update(UPDATE_ETAT_VENTE, params);
     }
 
     @Override
@@ -162,6 +163,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
             articleVendu.setDateFinEncheres(rs.getDate(5).toLocalDate());
             articleVendu.setMiseAPrix(rs.getInt("prix_initial"));
             articleVendu.setPrixVente(rs.getInt("prix_vente"));
+            articleVendu.setEtatVente(rs.getString("etat_vente"));
 
             Utilisateur utilisateur = new Utilisateur();
             utilisateur.setNoUtilisateur(rs.getInt("no_utilisateur"));
@@ -212,6 +214,7 @@ public class ArticleVenduDAOImpl implements ArticleVenduDAO {
         params.addValue("dateFinEncheres", articleVendu.getDateFinEncheres());
         params.addValue("miseAPrix", articleVendu.getMiseAPrix());
         params.addValue("prixVente", articleVendu.getPrixVente());
+        params.addValue("etatVente", articleVendu.getEtatVente());
         params.addValue("noUtilisateur", articleVendu.getUtilisateur().getNoUtilisateur());
         params.addValue("noCategorie", articleVendu.getCategorie().getNoCategorie());
         return params;

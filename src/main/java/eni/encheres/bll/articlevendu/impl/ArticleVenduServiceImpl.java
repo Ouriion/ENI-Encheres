@@ -4,6 +4,7 @@ import eni.encheres.bll.articlevendu.ArticleVenduService;
 import eni.encheres.bll.categorie.CategorieService;
 import eni.encheres.bll.retrait.RetraitService;
 import eni.encheres.bo.ArticleVendu;
+import eni.encheres.bo.EtatVente;
 import eni.encheres.bo.Retrait;
 import eni.encheres.dao.articlevendu.ArticleVenduDAO;
 import eni.encheres.exception.BusinessCode;
@@ -106,6 +107,7 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
         verifierArticleVendu(articleVendu);
 
         articleVendu.setPrixVente(0);
+        articleVendu.setEtatVente(EtatVente.ONGOING.getLibelle());
         articleVenduDAO.creer(articleVendu);
 
         long noArticle = articleVendu.getNoArticle();
@@ -129,8 +131,8 @@ public class ArticleVenduServiceImpl implements ArticleVenduService {
     }
 
     @Override
-    public List<ArticleVendu> consulterTousArticlesParVendeur(long vendeurId) {
-        return articleVenduDAO.getAllArticlesByVendeur(vendeurId);
+    public void updateEtatVente(ArticleVendu articleVendu) {
+        this.articleVenduDAO.updateStateVente(articleVendu);
     }
 
     /**
