@@ -11,10 +11,16 @@
     </div>
     <div class="div-nav-credit">
         <div class="div-container-credit">
-            <div class="credit-user text-center gap-1" data-th-if="${utilisateurConnecte != null && utilisateurConnecte.getPseudo() != null}">
-                <div data-th-text="#{eni-encheres.navigation.solde}"></div>
-                <div data-th-text="${utilisateurConnecte.getCredit()}"></div>
-                <div data-th-text="#{eni-encheres.navigation.points}"></div>
+            <div class="d-flex flex-column justify-content-center text-secondary text-center gap-1" data-th-if="${utilisateurConnecte != null && utilisateurConnecte.getPseudo() != null}">
+                <div class="d-flex gap-1">
+                    <div><i class="bi bi-person"></i></div>
+                    <div data-th-text="${': ' + utilisateurConnecte.getPseudo()}"></div>
+                </div>
+                <div class="d-flex gap-1">
+                    <div><i class="bi bi-gem"></i></div>
+                    <div data-th-text="${': ' + utilisateurConnecte.getCredit()}"></div>
+                    <div data-th-text="#{eni-encheres.navigation.points}"></div>
+                </div>
             </div>
         </div>
         <div class="navbar navbar-expand-md bg-body-tertiary">
