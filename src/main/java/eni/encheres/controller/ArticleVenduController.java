@@ -244,7 +244,6 @@ public class ArticleVenduController {
                         try {
                             System.out.println("creation de l'image");
                             saveImage(photo, articleVendu.getNoArticle());
-                            articleVendu.setPhoto(photo);
                         } catch (IOException e) {
                             throw new BusinessException("Erreur lors de l'enregistrement de l'image");
                         }
@@ -308,8 +307,7 @@ public class ArticleVenduController {
             @RequestParam("id") Long idArticleVendu
     ) {
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
-
-        if (articleVendu != null && articleVendu.getDateDebutEncheres().isBefore(LocalDate.now())) {
+        if (articleVendu != null && articleVendu.getDateDebutEncheres().isAfter(LocalDate.now())) {
             retraitService.supprimerRetraitParNoArticle(idArticleVendu);
             articleVenduService.supprimerArticleParNoArticle(idArticleVendu);
             redirectAttributes.addFlashAttribute("success", true);
@@ -351,16 +349,7 @@ public class ArticleVenduController {
             @ModelAttribute("utilisateurConnecte") Utilisateur utilisateurConnecte,
             Model model
     ) {
-        String fileName = idArticleVendu.toString();
-        Path uploadPath = Paths.get(uploadDir);
-        Path filePath = uploadPath.resolve(fileName);
         ArticleVendu articleVendu = articleVenduService.consulterArticleVenduParId(idArticleVendu);
-        try {
-            MultipartFile photo = createMultipartFile(filePath);
-            articleVendu.setPhoto(photo);
-        } catch (IOException e) {
-            articleVendu.setPhoto(null);
-        }
         model.addAttribute("utilisateur", utilisateurConnecte);
         model.addAttribute("dateDuJour", LocalDate.now());
         model.addAttribute("articleVendu", articleVendu);
@@ -384,7 +373,6 @@ public class ArticleVenduController {
         if (photo != null && !photo.isEmpty()) {
             try {
                 saveImage(photo, articleVendu.getNoArticle());
-                articleVendu.setPhoto(photo);
             } catch (IOException e) {
                 throw new BusinessException("Erreur lors de la mise à jour de l'image");
             }
@@ -400,15 +388,7 @@ public class ArticleVenduController {
                 return "vente/view-modifier-vente";
             }
         }
-        return "redirect:/details-vente";
-    }
-
-    private MultipartFile createMultipartFile(Path filePath) throws IOException {
-        String filename = filePath.getFileName().toString();
-        String contentType = Files.probeContentType(filePath); // par exemple "image/jpeg"
-        byte[] content = Files.readAllBytes(filePath);
-
-        return new MockMultipartFile(filename, filename, contentType, content);
+        return "redirect:/details-vente?id=" + idArticleVendu;
     }
 
     @GetMapping("/finaliser-vente")

@@ -8,7 +8,9 @@
          class="alert alert-secondary"></div>
     <form method="POST"
           data-th-object="${articleVendu}"
-          data-th-action="@{/modifier-vente(id=${articleVendu.noArticle})}">
+          data-th-action="@{/modifier-vente(id=${articleVendu.noArticle})}"
+          enctype="multipart/form-data"
+    >
         <div data-th-replace="~{fragments/fragment-vente-form :: venteForm(${articleVendu}, 'modify')}"></div>
     </form>
 

@@ -11,7 +11,6 @@ public class ArticleVendu {
     private long noArticle;
     private String nomArticle;
     private String description;
-    private MultipartFile photo;
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate dateDebutEncheres;
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
@@ -28,8 +27,7 @@ public class ArticleVendu {
                         LocalDate dateDebutEncheres, LocalDate dateFinEncheres,
                         float miseAPrix, float prixVente, String etatVente,
                         Categorie categorie, Retrait retrait,
-                        Enchere enchere, Utilisateur utilisateur,
-                        MultipartFile photo) {
+                        Enchere enchere, Utilisateur utilisateur) {
         this.noArticle = noArticle;
         this.nomArticle = nomArticle;
         this.description = description;
@@ -42,11 +40,9 @@ public class ArticleVendu {
         this.retrait = retrait;
         this.enchere = enchere;
         this.utilisateur = utilisateur;
-        this.photo = photo;
     }
 
-    public ArticleVendu() {
-    }
+    public ArticleVendu() {    }
 
     @Override
     public boolean equals(Object o) {
@@ -71,14 +67,6 @@ public class ArticleVendu {
 
     public String getNomArticle() {
         return nomArticle;
-    }
-
-    public MultipartFile getPhoto() {
-        return photo;
-    }
-
-    public void setPhoto(MultipartFile photo) {
-        this.photo = photo;
     }
 
     public void setNomArticle(String nomArticle) {
