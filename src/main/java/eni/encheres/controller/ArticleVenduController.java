@@ -87,6 +87,9 @@ public class ArticleVenduController {
             return "redirect:/";
         }
 
+        List<Categorie> categories = categorieService.consulterCategories();
+        model.addAttribute("categories", categories);
+
         List<ArticleVendu> articles = todayArticles.subList((pageNum - 1) * 6, Math.min(todayArticles.size(), pageNum * 6));
 
         model.addAttribute("pagination", new PaginationHelper(pagination, pageNum));
@@ -120,6 +123,9 @@ public class ArticleVenduController {
             @RequestParam(value = "typeArticleRadio", required = false) String typeArticleRadio,
             @RequestParam(value = "status", required = false) String[] status
     ) {
+        List<Categorie> categories = categorieService.consulterCategories();
+        model.addAttribute("categories", categories);
+
         articleVenduService.initializeArticlesVenduList();
         List<ArticleVendu> todayArticles = articleVenduService.getArticlesVendu();
 
