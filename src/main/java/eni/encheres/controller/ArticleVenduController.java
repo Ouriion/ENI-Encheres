@@ -445,7 +445,6 @@ public class ArticleVenduController {
         model.addAttribute("minValue", minValue);
         model.addAttribute("articleVendu", articleVendu);
         model.addAttribute("derniereEnchere", derniereEnchere);
-        model.addAttribute("utilisateur", utilisateurConnecte);
         model.addAttribute("dateDuJour", LocalDate.now());
         model.addAttribute("enchere", new Enchere());
         model.addAttribute("errorMessage", "");

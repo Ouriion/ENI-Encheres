@@ -18,7 +18,7 @@ import java.util.List;
 public class EnchereDAOImpl implements EnchereDAO {
 
     private static final String INSERT_ENCHERE = "INSERT INTO ENCHERES (no_utilisateur, no_article, date_enchere, montant_enchere) VALUES (:no_utilisateur, :no_article, :date_enchere, :montant_enchere);";
-    private static final String GET_HIGHER_MONTANT_ENCHERE_BY_NO_ARTICLE = "SELECT TOP 1 MAX(montant_enchere), E.no_utilisateur FROM ENCHERES AS E INNER JOIN UTILISATEURS AS U ON E.no_utilisateur = U.no_utilisateur WHERE no_article = :no_article GROUP BY E.no_utilisateur";
+    private static final String GET_HIGHER_MONTANT_ENCHERE_BY_NO_ARTICLE = "SELECT TOP 1 MAX(montant_enchere), E.no_utilisateur FROM ENCHERES AS E INNER JOIN UTILISATEURS AS U ON E.no_utilisateur = U.no_utilisateur WHERE no_article = :no_article GROUP BY E.no_utilisateur ORDER BY MAX(montant_enchere) DESC";
     private static final String DELETE_EN_COURS_BY_ENCHEREUR = "DELETE E FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON A.no_article = E.no_article WHERE E.no_utilisateur = :no_utilisateur AND (date_fin_encheres > CAST(GETDATE() AS DATE) OR date_fin_encheres = CAST(GETDATE() AS DATE))";
     private static final String DELETE_BY_ENCHEREUR = "DELETE E FROM ENCHERES E WHERE E.no_utilisateur = :no_utilisateur";
     private static final String DELETE_BY_VENDEUR = "DELETE E FROM ENCHERES E INNER JOIN ARTICLES_VENDUS A ON E.no_article = A.no_article WHERE A.no_utilisateur = :no_utilisateur";
