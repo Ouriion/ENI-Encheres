@@ -16,6 +16,7 @@ import java.util.List;
 public class UtilisateurDAOImpl implements UtilisateurDAO {
 
     private final static String SELECT_ALL = "SELECT * FROM UTILISATEURS";
+    private final static String SELECT_ALL_ADMINS = "SELECT * FROM UTILISATEURS WHERE administrateur = '1'";
     private final static String SELECT_USER_BY_USERNAME = "SELECT * FROM UTILISATEURS WHERE pseudo=:pseudo";
     private final static String SELECT_USER_BY_ID = "SELECT * FROM UTILISATEURS WHERE no_utilisateur=:id";
     private final static String SELECT_ALL_USERNAMES = "SELECT pseudo FROM UTILISATEURS";
@@ -73,6 +74,11 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     @Override
     public List<Utilisateur> findAll() {
         return this.jdbcTemplate.query(SELECT_ALL, new UtilisateurRowMapper());
+    }
+
+    @Override
+    public List<Utilisateur> findAllAdmins() {
+        return this.jdbcTemplate.query(SELECT_ALL_ADMINS, new UtilisateurRowMapper());
     }
 
     @Override

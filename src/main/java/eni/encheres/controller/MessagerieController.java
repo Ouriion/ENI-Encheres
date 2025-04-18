@@ -36,7 +36,8 @@ public class MessagerieController {
             RedirectAttributes redirectAttributes,
             @RequestParam(value = "sujet", required = false) String sujet,
             @RequestParam(value = "destinataire", required = false) String destinataireId,
-            @RequestParam(value = "type", required = false) String typeSujet
+            @RequestParam(value = "type", required = false) String typeSujet,
+            @RequestParam(value = "list", required = false) String listDestinataires
     ) {
         Message message = new Message();
         if(sujet != null) {
@@ -54,7 +55,14 @@ public class MessagerieController {
             message.setRecipient(utilisateurService.getUserById(Integer.parseInt(destinataireId)));
         }
         redirectAttributes.addFlashAttribute("newMessage", message);
-        redirectAttributes.addFlashAttribute("destinataires", utilisateurService.getAllUsers());
+        if(listDestinataires != null) {
+            if(listDestinataires.equals("admins")) {
+                redirectAttributes.addFlashAttribute("list", listDestinataires);
+                redirectAttributes.addFlashAttribute("destinataires", utilisateurService.getAllAdmins());
+            }
+        } else {
+            redirectAttributes.addFlashAttribute("destinataires", utilisateurService.getAllUsers());
+        }
         return "redirect:/messagerie";
     }
 
