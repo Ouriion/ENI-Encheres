@@ -11,7 +11,7 @@ public interface UtilisateurService {
     Utilisateur getUserById(long noUtilisateur);
     Utilisateur getUserByEmail(String email);
     List<Utilisateur> getAllUsers();
-
+    List<Utilisateur> getAllAdmins();
     void createUser(Utilisateur utilisateur, String confirmationMdp) throws BusinessException;
     void updateUserCredit(Utilisateur utilisateur, float nouveauCredit);
     void updateUserCreditAfterPaiement(Utilisateur utilisateur, CarteBancaire carteBancaire) throws BusinessException;

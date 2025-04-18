@@ -146,6 +146,11 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         return utilisateurDAO.findAll();
     }
 
+    @Override
+    public List<Utilisateur> getAllAdmins() {
+        return utilisateurDAO.findAllAdmins();
+    }
+
     private boolean checkUsername(String pseudo, BusinessException businessException) {
         List<String> usernameList = utilisateurDAO.getAllUsernames();
 

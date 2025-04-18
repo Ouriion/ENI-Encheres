@@ -19,5 +19,6 @@ public interface UtilisateurDAO {
     void desactivateUser(long userId);
     void reactivateUser(long userId);
     List<Utilisateur> findAll();
+    List<Utilisateur> findAllAdmins();
     void sendEmail(String email) throws BusinessException;
 }
