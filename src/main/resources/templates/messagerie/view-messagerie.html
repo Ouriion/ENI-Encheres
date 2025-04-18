@@ -22,7 +22,7 @@
                     th:text="${newMessage != null} ? #{eni-encheres.messagerie.nouveau} : #{eni-encheres.messagerie.lecture}"
                     id="v-pills-read-tab" data-bs-toggle="pill" data-bs-target="#v-pills-read" type="button" role="tab" aria-controls="v-pills-read" aria-selected="false"></button>
         </div>
-        <div class="tab-content" id="v-pills-tabContent">
+        <div class="tab-content table-responsive" id="v-pills-tabContent">
             <div th:class="'tab-pane fade ' + ${readMessage == null && newMessage == null ? 'show active' : ''}" id="v-pills-list-messages" role="tabpanel" aria-labelledby="v-pills-list-messages-tab" tabindex="0">
                 <span th:replace="~{/messagerie/fragments/view-frag-list-messages :: list-messages(${received}, 'received')}"></span>
             </div>
