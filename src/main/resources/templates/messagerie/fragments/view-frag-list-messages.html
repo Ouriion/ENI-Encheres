@@ -1,0 +1,30 @@
+<div class="container mb-3" data-th-fragment="list-messages(messages, type)">
+    <h2  th:text="${type == 'received'} ? #{eni-encheres.messagerie.recus} : #{eni-encheres.messagerie.envois}"></h2>
+    <table class="table">
+        <thead>
+        <tr>
+            <th scope="col"></th>
+            <th scope="col" th:text="${type == 'received'} ? #{eni-encheres.messagerie.expediteur} : #{eni-encheres.messagerie.destinataire}"></th>
+            <th scope="col" th:text="#{eni-encheres.messagerie.subject}"></th>
+            <th scope="col" th:text="${type == 'received'} ? #{eni-encheres.messagerie.date-reception} : #{eni-encheres.messagerie.date-envoi}"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="message : ${messages}"
+            th:style="'cursor: pointer;' + ${type == 'received' && !message.isLu() ? 'font-weight: bold;' : ''}"
+            th:onclick="'readMessage('+${message.id}+')'"
+        >
+            <th th:text="${type == 'received' && !message.isLu() ? '✉️' : ' '}"></th>
+            <td th:if="${type == 'received'}" th:text="${message.getSender().getPseudo()}"></td>
+            <td th:if="${type != 'received'}" th:text="${message.getRecipient().getPseudo()}"></td>
+            <td th:text="${message.getSujet()}"></td>
+            <td th:text="${#temporals.format(message.getDateEnvoi(), 'dd-MM-yyyy, HH:mm')}"></td>
+        </tr>
+        </tbody>
+    </table>
+<script>
+    function readMessage(id) {
+        document.location = "/messagerie/message?id=" + id;
+    }
+</script>
+</div>

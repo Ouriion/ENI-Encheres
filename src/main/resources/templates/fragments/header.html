@@ -23,7 +23,7 @@
                 </div>
             </div>
         </div>
-        <div class="navbar navbar-expand-md bg-body-tertiary">
+        <div class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container-fluid">
                 <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -36,12 +36,12 @@
                     <div class="offcanvas-body">
                         <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
                             <li class="nav-item">
-                                <a href="/?language=fr">
+                                <a href="?language=fr">
                                     <img data-th-src="@{/images/French.webp}" alt="Drapeau français" width="20">
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="/?language=en">
+                                <a href="?language=en">
                                     <img data-th-src="@{/images/English.webp}" alt="Drapeau anglais" width="20">
                                 </a>
                             </li>
@@ -53,6 +53,9 @@
                             </li>
                             <li class="nav-item" th:if="${#authorization.expression('isAuthenticated()')}">
                                 <a th:href="'/my-profile'" data-th-text="#{eni-encheres.navigation.profil}"></a>
+                            </li>
+                            <li class="nav-item" th:if="${#authorization.expression('isAuthenticated()')}">
+                                <a th:href="'/messagerie'" data-th-text="#{eni-encheres.navigation.messagerie} + ' [' + ${countMessage == null ? 0 : countMessage} + ']'"></a>
                             </li>
                             <li class="nav-item" th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
                                 <a th:href="'/administration'" data-th-text="#{eni-encheres.navigation.administration}"></a>
