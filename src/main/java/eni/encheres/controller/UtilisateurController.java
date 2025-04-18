@@ -57,7 +57,7 @@ public class UtilisateurController {
             return "utilisateur/register";
         } else {
             try {
-                utilisateur.setCredit(10);
+                utilisateur.setCredit(100);
                 utilisateur.setAdministrateur(false);
                 utilisateurService.createUser(utilisateur, confirmationMdp);
 

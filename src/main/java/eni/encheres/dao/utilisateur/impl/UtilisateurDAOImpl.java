@@ -75,8 +75,8 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         return this.jdbcTemplate.query(SELECT_ALL, new UtilisateurRowMapper());
     }
 
-@Override
-public void insertUser(Utilisateur utilisateur) {
+    @Override
+    public void insertUser(Utilisateur utilisateur) {
         MapSqlParameterSource params = getUserMapRow(utilisateur);
         jdbcTemplate.update(INSERT_USER, params);
     }
@@ -157,6 +157,7 @@ public void insertUser(Utilisateur utilisateur) {
         params.addValue("pseudo", utilisateur.getPseudo());
         params.addValue("nom", utilisateur.getNom());
         params.addValue("prenom", utilisateur.getPrenom());
+        params.addValue("credit", utilisateur.getCredit());
         params.addValue("email", utilisateur.getEmail());
         params.addValue("telephone", utilisateur.getTelephone());
         params.addValue("rue", utilisateur.getRue());
