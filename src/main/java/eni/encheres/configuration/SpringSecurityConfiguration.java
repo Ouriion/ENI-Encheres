@@ -40,7 +40,7 @@ public class SpringSecurityConfiguration {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/my-profile").authenticated()
                 .requestMatchers("/messagerie", "/messagerie/*").authenticated()
-                .requestMatchers("/administration").hasRole("ADMIN")
+                .requestMatchers("/administration", "/administration/*").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/details-vente").hasRole("MEMBRE")
                 .anyRequest().permitAll()
         );
