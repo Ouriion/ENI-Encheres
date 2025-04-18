@@ -69,6 +69,10 @@ CREATE TABLE UTILISATEURS_MESSAGES (
     sujet                          VARCHAR(50) NOT NULL
 );
 
+IF (COL_LENGTH('UTILISATEURS', 'actif') IS NULL)
+ALTER TABLE UTILISATEURS
+    ADD actif bit NOT NULL DEFAULT 1;
+
 ALTER TABLE ARTICLES_VENDUS
     ADD CONSTRAINT encheres_utilisateur_fk FOREIGN KEY ( no_utilisateur ) REFERENCES UTILISATEURS ( no_utilisateur )
         ON DELETE NO ACTION
@@ -130,22 +134,33 @@ VALUES
     ('Vélo de montagne', 'Vélo tout terrain en excellent état.', '2023-09-01', '2025-09-10', 300, 'en cours', NULL, 1, 4),
     ('Montre connectée', 'Montre avec suivi dactivité et notifications.', '2023-09-05', '2025-04-30', 150, 'en cours', NULL, 1, 1),
     ('Chaise de bureau', 'Chaise ergonomique pour le télétravail.', '2023-09-10', '2025-04-12', 80, 'en cours', NULL, 2, 2),
-    ('Console de jeux', 'Console de jeux dernière génération.', '2023-09-12', '2025-05-02', 400, 'en cours', NULL, 2, 1);
-
-IF (COL_LENGTH('UTILISATEURS', 'actif') IS NULL)
-ALTER TABLE UTILISATEURS
-    ADD actif bit NOT NULL DEFAULT 1;
+    ('Console de jeux', 'Console de jeux dernière génération.', '2023-09-12', '2025-05-02', 400, 'en cours', NULL, 2, 1),
+    ('Table de Salle à Manger', 'Table en bois massif, 6 places.', '2025-06-12', '2025-06-19', 250, 'en cours', NULL, 2, 2),
+    ('Pantalon de Sport', 'Pantalon de sport, taille L.', '2025-06-05', '2025-06-12', 30, 'en cours', NULL, 2, 3),
+    ('Tennis de Table', 'Table de tennis de table pliable.', '2025-06-15', '2025-06-22', 150, 'en cours', NULL, 2, 4),
+    ('Smartphone', 'Smartphone de marque Z, 128 Go.', '2025-06-20', '2025-06-27', 600, 'en cours', NULL, 2, 1),
+    ('Canapé Convertible', 'Canapé convertible en tissu, couleur gris.', '2025-06-10', '2025-06-17', 400, 'en cours', NULL, 2, 2),
+    ('Tente de Camping', 'Tente 4 places, imperméable.', '2025-06-15', '2025-06-22', 80, 'en cours', NULL, 2, 4),
+    ('Casque Audio', 'Casque audio sans fil, réduction de bruit.', '2025-06-20', '2025-06-27', 100, 'en cours', NULL, 2, 1),
+    ('Bureau en Bois', 'Bureau en bois avec tiroirs.', '2025-06-12', '2025-06-19', 200, 'en cours', NULL, 2, 2);
 
 INSERT INTO RETRAITS (no_article, rue, code_postal, ville)
 VALUES
-    (1, '1 rue de Paris', '75001', 'Paris'),
-    (2, '1 rue de Paris', '75001', 'Paris'),
-    (3, '1 rue de Brest', '29200', 'Brest'),
-    (4, '1 rue de Brest', '29200', 'Brest'),
-    (5, '1 rue de Paris', '75001', 'Paris'),
-    (6, '1 rue de Paris', '75001', 'Paris'),
-    (7, '1 rue de Brest', '29200', 'Brest'),
-    (8, '1 rue de Brest', '29200', 'Brest');
+    (1, '59 rue de la Télévision', '75001', 'Paris'),
+    (2, '13 rue du T-Shirt', '75001', 'Paris'),
+    (3, '15 rue du Canapé', '29200', 'Brest'),
+    (4, '91 rue du Jeu-Vidéo', '29200', 'Brest'),
+    (5, '53 rue du Vélo', '75001', 'Paris'),
+    (6, '21 rue de la Montre', '75001', 'Paris'),
+    (7, '153 rue de la Chaise', '29200', 'Brest'),
+    (8, '152 rue de la Console', '29200', 'Brest'),
+    (9, '987 Chemin des Tables', '69006', 'Lyon'),            -- Table de Salle à Manger
+    (10, '135 Rue du Sport', '13007', 'Marseille'),            -- Pantalon de Sport
+    (12, '246 Avenue des Loisirs', '31008', 'Toulouse'),       -- Tennis de Table
+    (13, '369 Rue des Smartphones', '75009', 'Paris'),         -- Smartphone
+    (14, N'147 Boulevard des Canapés', '69010', 'Lyon'),      -- Canapé Convertible
+    (15, '369 Chemin des Tentes', '31012', 'Toulouse'),       -- Tente de Camping
+    (16, '159 Rue des Casques', '75013', 'Paris');
 
 INSERT INTO ENCHERES (no_utilisateur, no_article, date_enchere, montant_enchere)
 VALUES
