@@ -7,7 +7,9 @@
     <fieldset>
       <legend th:if="${newMessage != null}" th:text="#{eni-encheres.messagerie.nouveau.legend}"></legend>
       <div class="mb-3">
-        <label th:if="${newMessage != null}" for="sentMessageSelect" class="form-label" style="font-weight: bold" th:text="#{eni-encheres.messagerie.destinataire}"></label>
+        <label th:if="${newMessage != null}" for="sentMessageSelect" class="form-label" style="font-weight: bold"
+               th:text="#{eni-encheres.messagerie.destinataire} + (${list != null && list == 'admins'} ? ' (' + #{eni-encheres.messagerie.destinataire.admins} + ')' : '')"
+        ></label>
         <select th:if="${newMessage != null}" id="sentMessageSelect" name="sentMessageDestinataire" class="form-select">
           <option th:each="destinataire : ${destinataires}"
                   th:value="${destinataire.noUtilisateur}"
