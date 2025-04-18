@@ -61,7 +61,7 @@
     </div>
     <div th:if="${user != null
                 && user.getNoUtilisateur() != utilisateurConnecte.getNoUtilisateur()}"
-         class="d-grid gap-2 col-3 mx-auto">
+         class="d-grid gap-2 col-3 mx-auto mb-3">
         <a class="btn btn-primary"
            th:href="'messagerie/nouveau-message?destinataire=' + ${user.getNoUtilisateur()}"
            th:text="#{eni-encheres.profile.envoi-message}"></a>
