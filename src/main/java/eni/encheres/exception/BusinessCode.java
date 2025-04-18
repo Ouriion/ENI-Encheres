@@ -2,18 +2,19 @@ package eni.encheres.exception;
 
 public class BusinessCode {
 
-    public static final String VALIDATION_USER_PSEUDO_ALREADY_EXISTS = "Le pseudo existe déjà";
-    public static final String VALIDATION_USER_EMAIL_ALREADY_EXISTS = "L'email existe déjà";
-    public static final String VALIDATION_USER_INVALID_PSEUDO = "Le pseudo doit être constitué uniquement de lettres et de chiffres";
-    public static final String VALIDATION_USER_INVALID_EMAIL = "Le format de l'email est incorrect (xxx@xxx.xx)";
-    public static final String VALIDATION_USER_PASSWORD_NOT_MATCH = "Les mot de passes ne sont pas identiques";
+    public static final String VALIDATION_USER_PSEUDO_ALREADY_EXISTS = "eni-encheres.register.error.pseudo.exists";
+    public static final String VALIDATION_USER_EMAIL_ALREADY_EXISTS = "eni-encheres.register.error.email.exists";
+    public static final String VALIDATION_USER_INVALID_PSEUDO = "eni-encheres.register.error.pseudo.invalid";
+    public static final String VALIDATION_USER_INVALID_EMAIL = "eni-encheres.register.error.email.invalid";
+    public static final String VALIDATION_USER_PASSWORD_NOT_MATCH = "eni-encheres.register.error.password.match";
 
-    public static final String VALIDATION_USER_ACTUAL_PASSWORD_NOT_MATCH = "Le mot de passe actuel est incorrect";
 
-    public static final String VALIDATION_EMAIL_NOT_FOUND = "Le mail renseigné est inconnu";
+    public static final String VALIDATION_USER_ACTUAL_PASSWORD_NOT_MATCH = "eni-encheres.profile.error.password.match";
 
-    public static final String VALIDATION_ENCHERE_NOT_ENOUGH_CREDIT = "Vous n'avez pas assez de points pour réaliser cette enchère";
-    public static final String VALIDATION_ENCHERE_UNDER_MINIMAL_PRICE = "Le prix renseigné est inférieur au prix de la plus haute enchère sur cet article";
+    public static final String VALIDATION_EMAIL_NOT_FOUND = "eni-encheres.register.error.email.found";
+
+    public static final String VALIDATION_ENCHERE_NOT_ENOUGH_CREDIT = "   eni-encheres.credit.error.credit";
+    public static final String VALIDATION_ENCHERE_UNDER_MINIMAL_PRICE = "eni-encheres.enchere.error.price";
 
     public static final String VALIDATION_UTILISATEUR = "eni-encheres.form-vente.error.utilisateur";
     public static final String VALIDATION_ARTICLE_NULL = "eni-encheres.form-vente.error.article";
