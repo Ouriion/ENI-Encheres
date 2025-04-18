@@ -65,7 +65,7 @@ dialog::backdrop {
 
 .pagination > .active > a
 {
-    color: white;
+    color: white !important;
     background-color: var(--prussian-blue) !Important;
     border: solid 1px var(--prussian-blue) !Important;
 }
